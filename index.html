@@ -358,6 +358,8 @@ body[data-role="emp"] .stage{grid-template-columns:minmax(360px,640px);justify-c
 .room.ok{border-color:var(--blue-line)}
 .room .rh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .room .rh .sp{flex:1}
+.room .rn{min-width:0}.room .rn b{display:block;white-space:nowrap}.room .rn .sub{display:block}
+.room .rh .btn,.room .rh .st{white-space:nowrap;flex:none}
 .tl{position:relative;height:10px;background:var(--bar-track);border-radius:99px;overflow:hidden}
 .tl i{position:absolute;top:0;bottom:0;border-radius:99px}
 .tl i.b{background:var(--bar-before)}
@@ -607,7 +609,7 @@ const REGS = [
   {k:['복지','포인트','복지카드','복지포인트','자기계발'], t:'복지포인트', i:['연 120만원 · 1월 일괄 지급 · 중도 입사 월할','복지몰 · 복지카드 사용','12월 20일 이후 미사용분 소멸'], s:'선택적 복리후생 규정 제3조'},
   {k:['건강검진','검진','종합검진'], t:'건강검진', i:['연 1회 지정 병원 종합검진','본인 전액 · 배우자 50%','검진 당일 공가'], s:'복리후생 규정 제14조'},
   {k:['재직증명','경력증명','원천징수','증명서','갑근세'], t:'증명서 발급', i:['재직·경력증명서 · 원천징수영수증 — 그룹웨어 › 인사 › 증명서 발급 · 즉시 PDF','외부 제출용 직인본 — 인사총무팀 요청'], s:'인사관리 지침 제21조'},
-  {k:['회의실','예약','대관'], t:'회의실 예약', i:['그룹웨어 › 자원예약 · 최대 2주 전','3시간 초과 · 40층 대회의실 — 인사총무팀 승인 ⚠'], s:'시설관리 지침 제8조'},
+  {k:['회의실','예약','대관'], t:'회의실 예약', i:['사내 캘린더 예약 링크 · 최대 2주 전','3시간 초과 · 본사 미팅룸3 — 인사총무팀 승인 ⚠'], s:'시설관리 지침 제8조'},
   {k:['택배','우편','등기','퀵'], t:'택배·우편', i:['업무용 — 1층 우편실 · 평일 9–17시','개인 택배 회사 수령 ✕'], s:'시설관리 지침 제15조'},
   {k:['도서지원','도서 지원','도서규정','책지원'], t:'도서 지원', i:['대상 — 정규직 · 신청 회차 1일 기준 수습(입사 3개월 미만) 제외','한도 — 1인 1권 · 권당 3만원 이하 (YES24 판매가)','구입 불가 — 만화 · 동화 · 잡지 · 유흥 관련 · 절판 · 세트(2권 이상)','홀수달 1–21일 신청 · YES24 링크 접수'], s:'도서 지원 기준 · 구매 기준 YES24'}
 ];
@@ -781,7 +783,7 @@ const ico = (n,sz=22) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" 
 /* 메뉴 타일 — g: 묶음 · st(): 상태 표시 {t, al(알림 강조), n(정렬용 D-day)} */
 const TILES = [
   {id:'book', l:'도서 신청', g:'신청 · 제출', ic:'book-open', f:()=>flowBook(), st:()=>{ const c=campaign(); if(S.books.some(b=>b.name===ME.name)) return {t:'신청 완료'}; return c.open?{t:`마감 D-${c.dday}`, al:c.dday<=5, n:c.dday}:null; }},
-  {id:'room', l:'회의실 예약', g:'신청 · 제출', ic:'door-open', f:()=>flowRoom(), st:()=>{ const n=S.resv.filter(r=>r.by===ME.name&&r.date===ymd(dayAdd(0))).length; return n?{t:`오늘 ${n}건`}:null; }},
+  {id:'room', l:'회의실 예약', g:'신청 · 제출', ic:'door-open', f:()=>flowRoom(), st:()=>null},
   {id:'supply', l:'비품 신청', g:'신청 · 제출', ic:'package', f:()=>flowSupply(), st:()=>{ const n=S.supReq.filter(r=>r.by===ME.name&&r.status!=='반려').length; return n?{t:`진행 ${n}`}:null; }},
   {id:'cert', l:'증명서 발급', g:'신청 · 제출', ic:'file-check', f:()=>flowCert(), st:()=>null},
   {id:'trip', l:'출장 정산', g:'신청 · 제출', ic:'receipt', f:()=>flowTrip(), st:()=>{ const t=(LF().trips[ME.name]||[]).find(x=>x.st!=='제출'); if(!t) return null; const n=ddays(ymd(new Date(new Date(t.to+'T00:00:00').getTime()+7*86400000))); return {t:ddl(n), al:true, n}; }},
@@ -1085,7 +1087,7 @@ function flowFacility(text){
         <label>층 <span class="req">필수</span><select name="floor"><option value="">선택</option>${FLOORS.map(f=>`<option ${f===fl?'selected':''}>${f}</option>`).join('')}</select></label>
         <label>유형 <span class="req">필수</span><select name="type"><option value="">선택</option>${FTYPES.map(f=>`<option ${f===ty?'selected':''}>${f}</option>`).join('')}</select></label>
       </div>
-      <label>상세 위치<input name="spot" value="${esc(sp)}" placeholder="예) 탕비실 싱크대 · 중회의실 · PO-07 자리"></label>
+      <label>상세 위치<input name="spot" value="${esc(sp)}" placeholder="예) 탕비실 싱크대 · 미팅룸2 · PO-07 자리"></label>
       <label>내용 <span class="req">필수</span><textarea name="desc" placeholder="예) 의자 높이 조절 고장 · 교체 요청">${esc(text)}</textarea></label>
       <div class="photo"><label class="pick">사진 첨부<input type="file" accept="image/*" hidden data-file></label><img data-prev hidden alt="첨부 사진 미리보기"><span class="sub" data-fname>선택 사항</span></div>
       <div class="err" data-err></div>
@@ -1137,20 +1139,20 @@ const OFFICES = {
     {c:'COO',l:'COO',x:178,y:15,w:122,h:80,k:'exec',seat:[239,66]},
     {c:'CTO',l:'CTO',x:15,y:178,w:115,h:87,k:'exec',seat:[72,236]},
     {c:'OD1',l:'오픈 데스크',x:305,y:20,w:195,h:80,k:'open'},
-    {c:'M1',l:'소회의실',x:508,y:38,w:67,h:57,k:'meet'},
+    {c:'M1',l:'미팅룸1',x:508,y:38,w:67,h:57,k:'meet'},
     {c:'LG',l:'라운지',x:580,y:25,w:110,h:70,k:'open'},
     {c:'PO',l:'플랫폼운영팀',x:707,y:28,w:258,h:222,k:'team',cols:6,rows:4,area:[715,92,242,150]},
     {c:'NB',l:'뉴비즈팀',x:845,y:28,w:112,h:50,k:'team',cols:3,rows:1},
     {c:'SS',l:'사업전략실',x:167,y:193,w:78,h:57,k:'team',cols:2,rows:1,area:[175,222,62,22]},
     {c:'FA',l:'재무회계팀',x:250,y:135,w:115,h:115,k:'team',cols:3,rows:2},
     {c:'HR',l:'인사총무팀',x:370,y:135,w:100,h:115,k:'team',cols:3,rows:2},
-    {c:'M2',l:'중회의실',x:473,y:135,w:87,h:65,k:'meet'},
+    {c:'M2',l:'미팅룸2',x:473,y:135,w:87,h:65,k:'meet'},
     {c:'OD2',l:'오픈 데스크',x:15,y:270,w:140,h:62,k:'open'},
     {c:'SP',l:'서비스기획팀',x:20,y:340,w:118,h:92,k:'team',cols:4,rows:2},
     {c:'DEV',l:'개발 그룹',x:163,y:332,w:134,h:116,k:'team',cols:4,rows:4},
     {c:'DS',l:'디자인팀',x:167,y:452,w:130,h:41,k:'team',cols:3,rows:1},
     {c:'EM',l:'윤리경영실',x:428,y:305,w:60,h:93,k:'exec',seat:[458,368]},
-    {c:'M3',l:'대회의실',x:435,y:402,w:120,h:61,k:'meet'},
+    {c:'M3',l:'미팅룸3',x:435,y:402,w:120,h:61,k:'meet'},
     {c:'WCM',l:'남자화장실',x:715,y:363,w:66,h:112,k:'rest'},
     {c:'WCF',l:'여자화장실',x:783,y:378,w:72,h:97,k:'rest'}
   ]},
@@ -1160,8 +1162,8 @@ const OFFICES = {
     {c:'SL',l:'영업팀',x:200,y:15,w:420,h:210,k:'team',cols:6,rows:3},
     {c:'BD',l:'사업개발팀',x:650,y:15,w:325,h:150,k:'team',cols:4,rows:2},
     {c:'BM',l:'브랜드마케팅팀',x:650,y:180,w:325,h:145,k:'team',cols:4,rows:2},
-    {c:'MA',l:'회의실 A',x:15,y:160,w:150,h:90,k:'meet'},
-    {c:'MB',l:'회의실 B',x:15,y:265,w:150,h:90,k:'meet'},
+    {c:'MA',l:'미팅룸1',x:15,y:160,w:150,h:90,k:'meet'},
+    {c:'MB',l:'미팅룸2',x:15,y:265,w:150,h:90,k:'meet'},
     {c:'LG',l:'라운지',x:200,y:245,w:420,h:110,k:'open'},
     {c:'HD',l:'핫데스크',x:200,y:375,w:420,h:115,k:'team',cols:6,rows:2},
     {c:'PT',l:'탕비실',x:15,y:375,w:150,h:115,k:'open'},
@@ -1309,81 +1311,33 @@ function newAppr(type, title, detail, extra={}){
   S.appr.push(a); renderAdmin(); ping('appr'); return a;
 }
 
-/* ---------- 07 회의실 예약 ---------- */
+/* ---------- 07 회의실 예약 — 실제 예약은 사내 캘린더 예약 링크 (데모: 가상 링크) ---------- */
+const CAL_LINK = 'https://calendar.example.com/doublemedia/rooms';
 const ROOMS = {
-  busan:[{c:'M1',l:'소회의실',cap:4,eq:'TV'},{c:'M2',l:'중회의실',cap:8,eq:'TV · 화상회의'},{c:'M3',l:'대회의실',cap:16,eq:'빔프로젝터 · 화상회의'}],
-  seoul:[{c:'MA',l:'회의실 A',cap:6,eq:'TV'},{c:'MB',l:'회의실 B',cap:10,eq:'TV · 화상회의'}]
+  busan:[{c:'M1',l:'미팅룸1',cap:4,eq:'TV'},{c:'M2',l:'미팅룸2',cap:8,eq:'TV · 화상회의'},{c:'M3',l:'미팅룸3',cap:16,eq:'빔프로젝터 · 화상회의'}],
+  seoul:[{c:'MA',l:'미팅룸1',cap:6,eq:'TV'},{c:'MB',l:'미팅룸2',cap:10,eq:'TV · 화상회의'}]
 };
-const DURS = [[30,'30분'],[60,'1시간'],[90,'1시간 30분'],[120,'2시간'],[180,'3시간']];
-function parseRoomQuery(t){
-  const o={};
-  if(/모레/.test(t)) o.date=ymd(dayAdd(2)); else if(/내일/.test(t)) o.date=ymd(dayAdd(1)); else if(/오늘/.test(t)) o.date=ymd(dayAdd(0));
-  const md=t.match(/(\d{1,2})\s?[\/.월]\s?(\d{1,2})\s?일?/); if(md){ const d=dayAdd(0); d.setMonth(+md[1]-1, +md[2]); if(d<dayAdd(0)) d.setFullYear(d.getFullYear()+1); o.date=ymd(d); }
-  const tm=t.match(/(오전|오후)?\s?(\d{1,2})\s?시\s?(반|(\d{1,2})\s?분)?/);
-  if(tm){ let h=+tm[2]; if(tm[1]==='오후'&&h<12) h+=12; else if(!tm[1]&&h<8) h+=12; const m=tm[3]==='반'?30:(+tm[4]||0); o.start=fromMin(h*60+(m>=30?30:0)); }
-  const pp=t.match(/(\d{1,2})\s?(명|인)/); if(pp) o.ppl=+pp[1];
-  const du=t.match(/(\d(?:\.\d)?)\s?시간/); if(du) o.dur=Math.round(parseFloat(du[1])*60/30)*30; else if(/30\s?분\s?(동안|만)/.test(t)) o.dur=30;
-  return o;
-}
-function roomBusy(office, c, date, s, e){ return S.resv.filter(r=>r.office===office&&r.c===c&&r.date===date&&toMin(r.start)<e&&s<toMin(r.end)); }
-function timeline(office, c, date, s, e, ok){
-  const L=8*60, W=12*60, pct=m=>((m-L)/W*100).toFixed(2);
-  const blocks=S.resv.filter(r=>r.office===office&&r.c===c&&r.date===date).map(r=>`<i class="b" style="left:${pct(toMin(r.start))}%;width:${(toMin(r.end)-toMin(r.start))/W*100}%" title="${esc(r.start)}–${esc(r.end)} ${esc(r.mt)} · ${esc(r.by)}"></i>`).join('');
-  const req=s!=null?`<i class="q ${ok?'':'x'}" style="left:${pct(s)}%;width:${(e-s)/W*100}%"></i>`:'';
-  return `<div class="tl">${blocks}${req}</div><div class="tl-ax"><span>08</span><span>12</span><span>16</span><span>20</span></div>`;
-}
+const OFF_SHORT = {busan:'본사', seoul:'지사'};
+const roomName = (o,r) => `${OFF_SHORT[o]} ${r.l}`;
+function parseRoomQuery(t){ const o={}, pp=t.match(/(\d{1,2})\s?(명|인)/); if(pp) o.ppl=+pp[1]; if(/지사|서울/.test(t)) o.office='seoul'; else if(/본사|부산/.test(t)) o.office='busan'; return o; }
+function openCal(o, r){ toast(`데모 — 사내 캘린더 예약 링크 연결 위치${r?` · ${roomName(o,r)}`:''}`); }
 function flowRoom(pre={}){
-  const mine=dirOf(ME.name), office=pre.office||mine?.o||'busan';
-  const p={date:pre.date||ymd(dayAdd(0)), start:pre.start||'14:00', dur:pre.dur||60, ppl:pre.ppl||4};
-  const times=[]; for(let m=8*60;m<=19*60;m+=30) times.push(fromMin(m));
-  const b=bot(`<div class="k">MEETING ROOM</div><div class="h">회의실 예약</div><div class="sub">${pre.date||pre.start?'입력 내용 기반 조건 설정 · 빈 회의실 자동 조회':'날짜 · 시간 · 인원 → 빈 회의실 조회'}</div>
-    <form class="f" data-room>
-      <div class="two"><label>근무지<select name="office">${Object.entries(ROOMS).map(([k])=>`<option value="${k}" ${k===office?'selected':''}>${OFFICES[k].label}</option>`).join('')}</select></label>
-        <label>날짜<input type="date" name="date" value="${p.date}" min="${ymd(dayAdd(0))}"></label></div>
-      <div class="three"><label>시작<select name="start">${times.map(x=>`<option ${x===p.start?'selected':''}>${x}</option>`).join('')}</select></label>
-        <label>시간<select name="dur">${DURS.map(([m,l])=>`<option value="${m}" ${m===p.dur?'selected':''}>${l}</option>`).join('')}</select></label>
-        <label>인원<input type="number" name="ppl" min="1" max="30" value="${p.ppl}"></label></div>
-      <label>회의명<input name="mt" placeholder="예) 주간 기획 리뷰"></label>
-      <button class="btn" type="submit">빈 회의실 조회</button>
-    </form><div data-rr></div>`, {wide:true});
-  const f=b.querySelector('[data-room]'), out=b.querySelector('[data-rr]'), E=n=>f.elements[n];
-  const search=()=>{
-    const o=E('office').value, d=E('date').value, s=toMin(E('start').value), e=s+(+E('dur').value), n=+E('ppl').value||1;
-    if(!d){ out.innerHTML=`<div class="band danger">${mk('no','✕')}<div>날짜 미입력</div></div>`; return; }
-    if(e>20*60){ out.innerHTML=`<div class="band danger">${mk('no','✕')}<div>예약 가능 시간 08:00–20:00 초과</div></div>`; return; }
-    if(d===ymd(dayAdd(0))){ const now=new Date(); if(s < now.getHours()*60+now.getMinutes()-10){ out.innerHTML=`<div class="band danger">${mk('no','✕')}<div>지난 시간 — 시작 시간 재선택</div></div>`; return; } }
-    out.innerHTML=`<div class="sub" style="margin-top:12px">${OFFICES[o].label} · ${mdLabel(d)} ${fromMin(s)}–${fromMin(e)} · ${n}명</div>`+ROOMS[o].map(r=>{
-      const busy=roomBusy(o,r.c,d,s,e), small=r.cap<n, ok=!busy.length&&!small;
-      return `<div class="room ${ok?'ok':''}"><div class="rh"><b>${r.l}</b><span class="sub">${r.cap}인 · ${r.eq}</span><span class="sp"></span>
-        ${ok?`<button type="button" class="btn sm" data-book="${r.c}">예약</button>`:`<span class="st ${small?'done':'warn'}">${small?'수용 인원 부족':'⚠ 예약 중'}</span>`}</div>
-        ${timeline(o,r.c,d,s,e,ok)}${busy.length?`<div class="sub">${busy.map(x=>`${x.start}–${x.end} ${esc(x.mt)} · ${esc(x.by)}`).join(' / ')}</div>`:''}</div>`;
-    }).join('');
-    out.querySelectorAll('[data-book]').forEach(x=>x.onclick=()=>{
-      const r=ROOMS[o].find(z=>z.c===x.dataset.book);
-      if(roomBusy(o,r.c,d,s,e).length){ toast('방금 예약됨 — 다시 조회'); search(); return; }
-      const mt=E('mt').value.trim()||`${ME.team} 회의`;
-      const rv={id:'R-'+(S.resvSeq++), office:o, c:r.c, date:d, start:fromMin(s), end:fromMin(e), ppl:n, mt, by:ME.name};
-      S.resv.push(rv); out.querySelectorAll('button').forEach(z=>z.disabled=true);
-      me(`${r.l} 예약`);
-      botLater(()=>roomDone(rv));
-    });
+  const mine=dirOf(ME.name); let office=pre.office||mine?.o||'busan';
+  const b=bot(`<div class="k">MEETING ROOM</div><div class="h">회의실 예약 · 사내 캘린더</div><div class="sub">예약 · 변경 · 취소 모두 사내 캘린더에서 진행</div>
+    <div class="sf-seg" style="margin-top:10px;display:inline-flex">${Object.keys(ROOMS).map(k=>`<button type="button" data-ro="${k}">${OFF_SHORT[k]}<span>${ROOMS[k].length}</span></button>`).join('')}</div>
+    <div data-rl></div>
+    <div class="btns"><button type="button" class="btn sm" data-cal>사내 캘린더 열기</button></div>`, {wide:true});
+  const out=b.querySelector('[data-rl]');
+  const draw=()=>{
+    b.querySelectorAll('[data-ro]').forEach(x=>x.classList.toggle('on', x.dataset.ro===office));
+    out.innerHTML=(pre.ppl?`<div class="sub" style="margin-top:10px">${pre.ppl}명 기준 · 수용 가능 회의실 표시</div>`:'')+ROOMS[office].map(r=>{ const small=pre.ppl&&r.cap<pre.ppl;
+      return `<div class="room ${small?'':'ok'}"><div class="rh" style="margin:0"><div class="rn"><b>${roomName(office,r)}</b><span class="sub">${r.cap}인 · ${r.eq}</span></div><span class="sp"></span>
+        ${small?'<span class="st done">수용 인원 부족</span>':`<button type="button" class="btn sm line" data-rb="${r.c}">캘린더에서 예약</button>`}</div></div>`; }).join('');
+    out.querySelectorAll('[data-rb]').forEach(x=>x.onclick=()=>openCal(office, ROOMS[office].find(z=>z.c===x.dataset.rb)));
   };
-  f.onsubmit=e=>{ e.preventDefault(); search(); };
-  if(pre.date||pre.start) search();
-}
-function roomDone(rv){
-  const r=ROOMS[rv.office].find(z=>z.c===rv.c);
-  const b=bot(`<div class="k">RESERVED</div><div class="h">${mk('ok','✓')} 예약 완료 · ${r.l}</div>
-    <dl class="kv"><dt>일시</dt><dd>${mdLabel(rv.date)} ${rv.start}–${rv.end}</dd><dt>장소</dt><dd>${OFFICES[rv.office].label} ${r.l} · ${r.cap}인 · ${r.eq}</dd><dt>회의</dt><dd>${esc(rv.mt)} · ${rv.ppl}명</dd><dt>예약번호</dt><dd style="font-family:var(--mono)">${rv.id}</dd></dl>
-    <div class="sf-map" style="margin-top:10px">${officeSVG(rv.office,{team:rv.c})}</div>
-    <div class="btns"><button class="chip sm" data-cancel>예약 취소</button><button class="chip sm" data-my>내 예약</button></div>`, {wide:true});
-  b.querySelector('[data-cancel]').onclick=e=>{ e.target.disabled=true; S.resv=S.resv.filter(x=>x.id!==rv.id); say('예약 취소', ()=>bot(`<div class="h">예약 취소 · ${r.l} ${mdLabel(rv.date)} ${rv.start}</div>`)); };
-  b.querySelector('[data-my]').onclick=()=>say('내 회의실 예약', myRooms);
-}
-function myRooms(){
-  const list=S.resv.filter(r=>r.by===ME.name && r.date>=ymd(dayAdd(0))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
-  if(!list.length){ const b=bot('<div class="h">예정된 회의실 예약 없음</div><div class="btns"><button class="chip sm" data-n>회의실 예약</button></div>'); b.querySelector('[data-n]').onclick=()=>say('회의실 예약', ()=>flowRoom()); return; }
-  bot(`<div class="k">MY RESERVATIONS</div><div class="h">내 회의실 예약 · ${list.length}건</div><ul class="ul">${list.map(r=>`<li><b>${mdLabel(r.date)} ${r.start}–${r.end}</b> · ${OFFICES[r.office].label} ${ROOMS[r.office].find(z=>z.c===r.c).l} · ${esc(r.mt)}</li>`).join('')}</ul>`);
+  b.querySelectorAll('[data-ro]').forEach(x=>x.onclick=()=>{ if(office===x.dataset.ro) return; office=x.dataset.ro; fadeThrough(out, draw); });
+  b.querySelector('[data-cal]').onclick=()=>openCal(office);
+  draw();
 }
 
 /* ---------- 08 비품 신청 ---------- */
@@ -1867,12 +1821,10 @@ function renderAdmin(){
 function adminAppr(){
   const A=S.appr, today=stamp().slice(0,5), pend=A.filter(a=>a.status==='대기');
   const list=(S.apprFilter==='pending'?pend:A).slice().reverse();
-  const todayR=S.resv.filter(r=>r.date===ymd(dayAdd(0))).sort((a,b)=>a.start.localeCompare(b.start));
   const chip=a=>a.status==='대기'?'<span class="st warn">⚠ 대기</span>':a.status==='승인'?'<span class="st active">승인</span>':'<span class="st" style="background:var(--red-tint);color:var(--red);border:1px solid var(--red-line)">✕ 반려</span>';
   return `<div class="stats">
       <div class="stat hl"><small>결재 대기</small><b>${pend.length}<span>건</span></b><div class="cap">비품 · 증명서 원본 · 휴가</div></div>
       <div class="stat"><small>오늘 처리</small><b>${A.filter(a=>a.done&&a.done.startsWith(today)).length}<span>건</span></b></div>
-      <div class="stat"><small>오늘 회의실 예약</small><b>${todayR.length}<span>건</span></b></div>
       <div class="stat"><small>입고 알림 신청</small><b>${S.stockAlarm.length}<span>건</span></b><div class="cap">노트북 거치대 등 품절 비품</div></div></div>
     <div class="toolbar"><div class="filter"><button data-af="pending" class="${S.apprFilter==='pending'?'on':''}">대기</button><button data-af="all" class="${S.apprFilter==='all'?'on':''}">전체</button></div><span class="sp"></span><span class="sub">승인 · 반려 → 신청자 채팅방 자동 알림 · 휴가는 데모용 대리 결재</span></div>
     ${list.length?list.map(a=>`<div class="tk ${a.status==='대기'?'':'done'}">
@@ -1882,8 +1834,6 @@ function adminAppr(){
         <button class="btn sm line" data-apno="${a.id}">반려</button><button class="btn sm" data-apok="${a.id}">승인</button></div>`
         :`<div class="hist"><span><b>${a.status}</b> ${a.done||''}${a.memo?` — ${esc(a.memo)}`:''}</span></div>`}
     </div>`).join(''):'<div class="empty">결재 대기 없음</div>'}
-    <h3>오늘 회의실 예약</h3><p class="hint">${mdLabel(ymd(dayAdd(0)))} · 부산본사 · 서울지사</p>
-    ${todayR.length?`<div class="tablewrap"><table><thead><tr><th>시간</th><th>회의실</th><th>회의</th><th>예약자</th><th style="text-align:right">인원</th></tr></thead><tbody>${todayR.map(r=>`<tr><td class="mono">${r.start}–${r.end}</td><td><b>${ROOMS[r.office].find(z=>z.c===r.c).l}</b><div class="sub">${OFFICES[r.office].label}</div></td><td>${esc(r.mt)}</td><td>${esc(r.by)}</td><td class="num">${r.ppl}명</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">오늘 예약 없음</div>'}
     <h3>증명서 발급 이력</h3><p class="hint">전자직인 PDF 즉시 발급분</p>
     ${S.certLog.length?`<div class="tablewrap"><table><thead><tr><th>발급번호</th><th>종류</th><th>신청자</th><th>용도</th><th>일시</th></tr></thead><tbody>${S.certLog.slice().reverse().map(c=>`<tr><td class="mono">${c.no}</td><td><b>${c.kind}</b></td><td>${esc(c.by)}<div class="sub">${esc(c.team)}</div></td><td>${esc(c.use)}</td><td class="mono">${c.t}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">발급 이력 없음</div>'}`;
 }
