@@ -263,6 +263,22 @@ h3{font-size:16px;font-weight:800;margin:24px 0 4px;letter-spacing:-0.02em}
 .lci .t{font-weight:600;color:var(--ink)}
 .lci.done .t{color:var(--ink-3);text-decoration:line-through}
 .lci .o{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.bhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--blue);color:#fff;font-family:var(--mono)}
+.pill.n{background:var(--chip-bg);color:var(--ink-2)}
+.bok{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--blue-tint);border:1px solid var(--blue-line);border-radius:var(--r-band);padding:9px 12px;margin-top:8px;font-size:13.5px}
+.bok b{color:var(--blue-ink);font-weight:700}.bok span{color:var(--ink-3);font-size:12.5px}
+.bstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 8px}
+.bstat div{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 11px;min-width:0}
+.bstat small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600}
+.bstat b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-top:2px}
+.bstat span{display:block;font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brule{margin-top:8px;font-size:13px}
+.brule summary{cursor:pointer;color:var(--blue-ink);font-weight:700;font-size:12.5px;list-style:none}
+.brule summary::-webkit-details-marker{display:none}
+.brule summary::after{content:' ▾'}.brule[open] summary::after{content:' ▴'}
+.brule dl{display:grid;grid-template-columns:44px 1fr;gap:5px 10px;margin:8px 0 0}
+.brule dt{color:var(--ink-3);font-weight:600}.brule dd{margin:0;color:var(--ink-2)}
 .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s var(--ease);z-index:20;max-width:90vw}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -860,22 +876,32 @@ function handle(t){
 }
 
 /* ---------- 01 도서신청 ---------- */
-function bookNotice(){
-  const c=campaign();
-  return `<div class="k">BOOK REQUEST · 홀수달 정기</div><div class="h">${c.label}${c.pre?' · 다음 회차':c.closed?' · 마감':' · 접수 중'}</div>
-    <ul class="ul"><li>신청 기간 <b>${c.period}</b>${c.open?` · 마감 D-${c.dday}`:''}</li><li>정규직 · <b>${c.baseLabel} 기준 수습</b> 제외</li><li>1인 <b>1권</b> · 권당 <b>3만원</b> 이하 (YES24 판매가)</li><li>만화 · 동화 · 잡지 · 유흥 · 절판 · 세트 구입 불가</li></ul>`;
+/* 안내 = A(자격 한 줄 + 기준 접기) + C(숫자 카드) · el 없으면 전 직원 공지용 */
+function bookNotice(el){
+  const c=campaign(), fail=el?el.filter(r=>!r.ok):[], used=el&&S.books.find(b=>b.name===ME.name);
+  const pill=c.open?`<span class="pill">마감 ${ddl(c.dday)}</span>`:c.pre?'<span class="pill n">다음 회차</span>':'<span class="pill n">마감</span>';
+  const left=!el?'1권':fail.length?'—':used?'0권':'1권';
+  const me=!el?'':fail.length
+    ? `<div class="band danger">${mk('no','✕')}<div><b>신청 불가</b> — ${fail.map(r=>`${r.k} · ${esc(r.m)}`).join(' / ')}</div></div>`
+    : `<div class="bok">${mk('ok','✓')}<b>신청 가능</b><span>${ME.emp} · ${c.baseLabel} 기준 수습 종료 확인</span></div>`;
+  return `<div class="k">BOOK REQUEST</div><div class="h bhd">${c.label}${pill}</div>${me}
+    <div class="bstat"><div><small>신청 기간</small><b>${c.open?ddl(c.dday):'—'}</b><span>${c.period}</span></div><div><small>권당 한도</small><b>3만원</b><span>YES24 판매가</span></div><div><small>${el?'내 잔여':'1인 한도'}</small><b>${left}</b><span>${used?`「${esc(used.title)}」`:'단권만'}</span></div></div>
+    <div class="sub">만화 · 동화 · 잡지 · 유흥 · 절판 · 세트 구입 불가</div>
+    <details class="brule"${fail.length?' open':''}><summary>신청 기준 보기</summary>
+      <dl><dt>대상</dt><dd>정규직 · ${c.baseLabel} 기준 수습(입사 3개월 미만) 제외</dd><dt>기간</dt><dd>홀수달 1일 – 21일 · 이번 회차 ${c.period}</dd><dt>한도</dt><dd>1인 1권 · 권당 3만원 이하 (YES24 판매가)</dd><dt>불가</dt><dd>만화 · 동화 · 잡지 · 유흥 · 절판 · 세트</dd></dl>
+      ${el?chkList(el):''}</details>`;
 }
 function flowBook(){
   const el=eligibility(ME), fail=el.filter(r=>!r.ok);
   if(fail.length){
     const alt=PEOPLE.find(p=>eligibility(p).every(r=>r.ok));
-    const b=bot(`${bookNotice()}<div class="band danger">${mk('no','✕')}<div><b>${ME.name} 님 신청 불가</b> — ${fail.map(r=>r.k).join(' · ')}</div></div>${chkList(el)}
+    const b=bot(`${bookNotice(el)}
       ${alt&&alt!==ME?`<div class="btns"><button class="chip sm" data-alt>데모 — ${alt.name}(정규직) 로그인 전환</button></div>`:''}`, {wide:true});
     const a=b.querySelector('[data-alt]'); if(a) a.onclick=()=>{ a.disabled=true; switchPersona(PEOPLE.indexOf(alt)); botLater(()=>{ me('도서신청'); botLater(flowBook); },200); };
     return;
   }
-  const b=bot(`${bookNotice()}${chkList(el)}
-    <div class="sub" style="margin-top:12px">YES24 상품 링크 입력 → 도서 정보 · ISBN 자동 확인</div>
+  const b=bot(`${bookNotice(el)}
+    <div class="sub" style="margin-top:12px">YES24 상품 링크 입력</div>
     <form class="link" data-y><input name="u" placeholder="https://www.yes24.com/product/goods/…" aria-label="YES24 상품 링크"><button class="btn sm" type="submit">확인</button></form>
     <div class="sub" style="margin-top:10px">데모 링크</div>${chips(DEMO_LINKS.map(d=>d[0]))}`, {wide:true});
   const f=b.querySelector('[data-y]');
@@ -887,7 +913,7 @@ function verifyLink(url){
   const el=eligibility(ME), fail=el.filter(r=>!r.ok);
   if(fail.length){ botLater(flowBook); return; }
   const row=document.createElement('div'); row.className='row bot';
-  row.innerHTML='<div class="av">HD</div><div class="bub"><div class="sub">YES24 상품 조회 · ISBN 확인 중</div><div class="typing" style="padding:6px 0 0"><span></span><span></span><span></span></div></div>';
+  row.innerHTML='<div class="av">HD</div><div class="bub"><div class="sub">YES24 상품 조회 중</div><div class="typing" style="padding:6px 0 0"><span></span><span></span><span></span></div></div>';
   msgs.appendChild(row); scrollDown();
   setTimeout(()=>{ row.remove();
     if(!id){ bot(`<div class="band danger">${mk('no','✕')}<div><b>YES24 상품 링크 아님</b> — yes24.com/product/goods/상품번호 형식만 접수</div></div>`); return; }
@@ -895,7 +921,7 @@ function verifyLink(url){
     if(!y){ pendingForm(id, url); return; }
     const pc=productChecks(y), bad=pc.filter(r=>!r.ok);
     const card=`<dl class="book"><dt>도서명</dt><dd><b style="color:var(--ink)">${esc(y.t)}</b></dd><dt>저자</dt><dd>${esc(y.a)}</dd><dt>출판사</dt><dd>${esc(y.p)}</dd>
-      <dt>ISBN13</dt><dd class="isbn">${y.isbn||'— 세트 상품 · 개별 ISBN 없음'}</dd><dt>가격</dt><dd>판매가 <b style="color:var(--ink)">${won(y.sale)}</b> · 정가 ${won(y.list)}</dd><dt>분류</dt><dd>${esc(y.cat)}</dd><dt>상품번호</dt><dd style="font-family:var(--mono)">${id}</dd></dl>`;
+      <dt>가격</dt><dd>판매가 <b style="color:var(--ink)">${won(y.sale)}</b> · 정가 ${won(y.list)}</dd><dt>분류</dt><dd>${esc(y.cat)}</dd><dt>상품번호</dt><dd style="font-family:var(--mono)">${id}</dd></dl>`;
     if(bad.length){
       S.rejects.push({name:ME.name, team:ME.team, title:y.t, link:y24url(id), reason:bad.map(r=>r.k==='가격 한도'?'3만원 초과':r.m.split(' — ')[0]).join(' · '), t:stamp()});
       renderAdmin(); ping('book');
@@ -904,25 +930,25 @@ function verifyLink(url){
       r.querySelector('[data-again]').onclick=()=>say('다른 도서 링크', flowBook);
       return;
     }
-    const r=bot(`<div class="k">YES24 VERIFIED</div><div class="h">${mk('ok','✓')} 지원 기준 충족 · ISBN 확인</div>${card}${chkList(pc)}
+    const r=bot(`<div class="k">YES24 VERIFIED</div><div class="h">${mk('ok','✓')} 지원 기준 충족</div>${card}${chkList(pc)}
       <form class="f" data-c><label>신청 사유<input name="why" placeholder="예) 팀 스터디 · 직무 역량"></label><button class="btn" type="submit">신청 확정</button></form>`, {wide:true});
     const f=r.querySelector('[data-c]');
     f.onsubmit=e=>{ e.preventDefault(); if(S.books.some(b=>b.name===ME.name)){ toast('1인 1권 — 이미 신청 완료'); return; }
       const row=bookRow(ME, id, f.elements.why.value.trim(), stamp()); row.fresh=true; row.link=url.startsWith('http')?url:y24url(id); S.books.push(row);
       f.querySelectorAll('input,button').forEach(x=>x.disabled=true); me('신청 확정');
-      botLater(()=>{ bot(`<div class="h">${mk('ok','✓')} 접수 완료 · 「${esc(y.t)}」</div><div class="sub">ISBN ${y.isbn} · 인사총무팀 취합표 자동 반영 · ${campaign().m}월 말 일괄 구매</div>`); renderAdmin(); ping('book'); });
+      botLater(()=>{ bot(`<div class="h">${mk('ok','✓')} 접수 완료 · 「${esc(y.t)}」</div><div class="sub">인사총무팀 취합표 자동 반영 · ${campaign().m}월 말 일괄 구매</div>`); renderAdmin(); ping('book'); });
     };
   }, 900);
 }
 function pendingForm(id, url){
   const r=bot(`<div class="k">YES24</div><div class="h">상품번호 ${id} · 자동 조회 대기</div>
-    <div class="band note">${mk('warn','!')}<div>데모 캐시에 없는 상품 — 운영 환경에서는 서버가 YES24 페이지 조회 후 ISBN 자동 기입</div></div>
+    <div class="band note">${mk('warn','!')}<div>데모 캐시에 없는 상품 — 운영 환경에서는 서버가 YES24 페이지 자동 조회</div></div>
     <form class="f" data-p><label>도서명 <span class="req">필수</span><input name="title" placeholder="YES24 상품명 그대로"></label><label>신청 사유<input name="why"></label><button class="btn" type="submit">확인 대기로 접수</button></form>`, {wide:true});
   const f=r.querySelector('[data-p]');
   f.onsubmit=e=>{ e.preventDefault(); const t=f.elements.title.value.trim(); if(!t){ toast('도서명 미입력'); return; }
     S.books.push({name:ME.name, team:ME.team, goods:id, link:url, title:t, author:'', pub:'', isbn:'', list:0, sale:0, why:f.elements.why.value.trim(), t:stamp(), status:'확인 대기', fresh:true});
     f.querySelectorAll('input,button').forEach(x=>x.disabled=true); me('확인 대기로 접수');
-    botLater(()=>{ bot(`<div class="h">접수 · ISBN 확인 대기</div><div class="sub">인사총무팀 확인 후 승인 · 반려 결과 알림</div>`); renderAdmin(); ping('book'); });
+    botLater(()=>{ bot(`<div class="h">접수 · 인사총무팀 확인 대기</div><div class="sub">인사총무팀 확인 후 승인 · 반려 결과 알림</div>`); renderAdmin(); ping('book'); });
   };
 }
 
