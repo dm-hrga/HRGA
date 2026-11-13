@@ -103,6 +103,7 @@ td input.isbnin{width:140px;border:1px solid var(--line);border-radius:999px;pad
 .composer input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--bg-soft);outline:none;min-width:0}
 .composer input:focus{border-color:var(--blue);background:#fff}
 .btn{border:0;background:var(--blue);color:#fff;border-radius:999px;padding:9px 18px;font-weight:700;transition:background .15s var(--ease),transform .1s var(--ease)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn:hover{background:var(--blue-deep)}
 .btn:active{transform:scale(.98)}
 .btn:disabled{background:var(--chip-bg);color:var(--ink-3);cursor:default;transform:none}
@@ -673,10 +674,9 @@ function freshState(){
       {id:'R-0905', office:'busan', c:'M1', date:ymd(dayAdd(1)), start:'13:00', end:'14:00', ppl:4, mt:'채용 면접', by:'정다은'},
       {id:'R-0906', office:'seoul', c:'MA', date:ymd(dayAdd(1)), start:'10:00', end:'11:00', ppl:5, mt:'고객사 미팅', by:'최민재'}
     ], resvSeq:910,
-    stock:{mouse:12, kbd:8, stand:0, head:5, arm:3, mon:2, tap:20, pen:50}, supReq:[], supSeq:301, stockAlarm:[],
+    
     certSeq:41, certLog:[{no:'DM-2026-4009', kind:'재직증명서', by:'최유나', team:'재무회계팀', use:'금융기관 제출', t:'11/09 16:20', how:'PDF'}],
     appr:[
-      {id:'A-0201', type:'비품', title:'27인치 모니터 × 1', detail:'신규 지급 · 듀얼 모니터 작업', by:'고은채', team:'서비스기획팀', t:'11/10 09:42', status:'대기'},
       {id:'A-0202', type:'휴가', title:'연차 · 11/20(금) · 1일', detail:'개인 사유 · 승인자 플랫폼운영팀 팀장', by:'박민아', team:'플랫폼운영팀', t:'11/10 10:15', status:'대기', days:1, dates:['2026-11-20'], kind:'연차', label:'11/20(금)'},
       {id:'A-0203', type:'증명서', title:'재직증명서 (영문) 원본', detail:'용도 비자 · 출입국 · 발급번호 DM-2026-4008', by:'배수아', team:'영업팀', t:'11/09 11:02', status:'승인', done:'11/09 14:30', memo:'11/10 수령'}
     ], apprSeq:204, apprFilter:'pending',
@@ -804,7 +804,7 @@ const ico = (n,sz=22) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" 
 const TILES = [
   {id:'book', l:'도서 신청', g:'신청 · 제출', ic:'book-open', f:()=>flowBook(), st:()=>{ const c=campaign(); if(S.books.some(b=>b.name===ME.name)) return {t:'신청 완료'}; return c.open?{t:`마감 D-${c.dday}`, al:c.dday<=5, n:c.dday}:null; }},
   {id:'room', l:'회의실 예약', g:'신청 · 제출', ic:'door-open', f:()=>flowRoom(), st:()=>null},
-  {id:'supply', l:'비품 신청', g:'신청 · 제출', ic:'package', f:()=>flowSupply(), st:()=>{ const n=S.supReq.filter(r=>r.by===ME.name&&r.status!=='반려').length; return n?{t:`진행 ${n}`}:null; }},
+  {id:'supply', l:'비품 · 자산관리 신청', g:'신청 · 제출', ic:'package', f:()=>flowSupply(), st:()=>null},
   {id:'cert', l:'증명서 발급', g:'신청 · 제출', ic:'file-check', f:()=>flowCert(), st:()=>null},
   {id:'trip', l:'출장 정산', g:'신청 · 제출', ic:'receipt', f:()=>flowTrip(), st:()=>{ const t=(LF().trips[ME.name]||[]).find(x=>x.st!=='제출'); if(!t) return null; const n=ddays(ymd(new Date(new Date(t.to+'T00:00:00').getTime()+7*86400000))); return {t:ddl(n), al:true, n}; }},
   {id:'condo', l:'경조사 접수', g:'신청 · 제출', ic:'heart-handshake', f:()=>flowCondo(), st:()=>{ const n=LF().condo.filter(c=>c.by===ME.name&&c.step<3).length; return n?{t:`진행 ${n}`, al:true, n:50}:null; }},
@@ -881,7 +881,7 @@ function detect(t){
   if(/수습|디데이|D-?day|생일|기념일/i.test(t)) return 'dday';
   if(/증명서|원천징수|재직\s?증명|경력\s?증명/.test(t) && !/규정|기준/.test(t)) return 'cert';
   if(/(연차|휴가|반차).*(신청|조회|며칠|남|잔여|쓰고|쓸래|낼|내고)|(남은|잔여)\s?(연차|휴가)/.test(t)) return 'leave';
-  if(/비품|마우스|키보드|모니터\s?암|거치대|헤드셋|멀티탭|필기구/.test(t) && !/고장|수리|깨|안\s?(돼|켜|됨)|교체|파손/.test(t)) return 'supply';
+  if(/비품|자산|셀리즈|마우스|키보드|모니터\s?암|거치대|헤드셋|멀티탭|필기구/.test(t) && !/고장|수리|깨|안\s?(돼|켜|됨)|교체|파손/.test(t)) return 'supply';
   if(/고장|교체|나갔|구멍|새요|샙니다|누수|막혔|고쳐|수리|전등|형광등|조명|에어컨|히터|냉난방|환기|추워|춥|더워|덥|고무장갑|휴지|종이컵|정수기|프린터|복합기|깨졌|부서|파손|냄새|청소|민원|의자|모니터|책상|소음|시끄|콘센트/.test(t)) return 'fac';
   if(/회의실|미팅룸|회의\s?(잡|예약)/.test(t)) return 'room';
   if(seatIntent(t)) return 'seat';
@@ -892,7 +892,7 @@ function handle(t){
   me(t);
   const it=detect(t);
   if(it==='y24'){ verifyLink(t); return; }
-  const route=()=>({condoIntro, condo:()=>flowCondo(condoType(t)), trip:flowTrip, checkup:flowCheckup, who:()=>flowWho(t), dday:flowDday, cert:()=>flowCert(/경력/.test(t)?'car':/원천/.test(t)?'tax':'emp'), leave:flowLeave, supply:()=>flowSupply(supFocus(t)), room:()=>flowRoom(parseRoomQuery(t)), seat:()=>flowSeat(seatIntent(t)||{}), book:()=>flowBook(), mytk:flowMyTickets, onb:flowOnboard, fac:()=>flowFacility(t), reg:()=>flowRegAnswer(t)})[it]();
+  const route=()=>({condoIntro, condo:()=>flowCondo(condoType(t)), trip:flowTrip, checkup:flowCheckup, who:()=>flowWho(t), dday:flowDday, cert:()=>flowCert(/경력/.test(t)?'car':/원천/.test(t)?'tax':'emp'), leave:flowLeave, supply:()=>flowSupply(), room:()=>flowRoom(parseRoomQuery(t)), seat:()=>flowSeat(seatIntent(t)||{}), book:()=>flowBook(), mytk:flowMyTickets, onb:flowOnboard, fac:()=>flowFacility(t), reg:()=>flowRegAnswer(t)})[it]();
   NAV.push({label:t.length>14?t.slice(0,14)+'…':t, fn:route}); updBack();
   botLater(route);
 }
@@ -1371,49 +1371,14 @@ function flowRoom(pre={}){
   draw();
 }
 
-/* ---------- 08 비품 신청 ---------- */
-const SUPPLIES = [
-  {id:'mouse',t:'무선 마우스',lim:1,ap:false},{id:'kbd',t:'무선 키보드',lim:1,ap:false},{id:'stand',t:'노트북 거치대',lim:1,ap:false,eta:'11/14 입고 예정'},
-  {id:'head',t:'헤드셋',lim:1,ap:false},{id:'arm',t:'모니터 암',lim:1,ap:true},{id:'mon',t:'27인치 모니터',lim:1,ap:true},
-  {id:'tap',t:'멀티탭 (6구)',lim:2,ap:false},{id:'pen',t:'필기구 세트',lim:3,ap:false}
-];
-const pickupOf = () => (dirOf(ME.name)?.o==='seoul') ? '서울지사 탕비실 비품장 · 평일 10–17시' : '부산본사 인사총무팀 · 평일 10–17시';
-function supFocus(t){ const K=[['arm',/모니터\s?암/],['mouse',/마우스/],['kbd',/키보드/],['stand',/거치대/],['head',/헤드셋/],['mon',/모니터/],['tap',/멀티탭/],['pen',/필기구/]]; const h=K.find(([,r])=>r.test(t)); return h?h[0]:undefined; }
-function flowSupply(focus){
-  const b=bot(`<div class="k">SUPPLIES</div><div class="h">비품 신청</div><div class="sub">⚠ 표시 — 인사총무팀 승인 후 지급 · 그 외 즉시 승인</div>
-    <div class="sup">${SUPPLIES.map(s=>{ const st=S.stock[s.id]; return `<button type="button" data-sup="${s.id}" class="${focus===s.id?'on':''}"><b>${s.t}${s.ap?' <span class="mkw">⚠</span>':''}</b><span class="${st?'':'out'}">${st?`재고 ${st}`:(s.eta||'품절')}</span></button>`; }).join('')}</div><div data-sd></div>`, {wide:true});
-  const pick=id=>{ b.querySelectorAll('[data-sup]').forEach(x=>x.classList.toggle('on',x.dataset.sup===id)); supplyForm(b.querySelector('[data-sd]'), id); };
-  b.querySelectorAll('[data-sup]').forEach(x=>x.onclick=()=>pick(x.dataset.sup));
-  if(focus) pick(focus);
-}
-function supplyForm(box, id){
-  const s=SUPPLIES.find(x=>x.id===id), st=S.stock[id];
-  const used=S.supReq.filter(r=>r.by===ME.name&&r.item===id&&r.status!=='반려').reduce((a,r)=>a+r.qty,0), left=Math.max(0,s.lim-used);
-  if(!st){
-    box.innerHTML=`<div class="band note">${mk('warn','!')}<div><b>${s.t} 품절</b> — ${s.eta||'입고 일정 미정'}</div></div><div class="btns"><button type="button" class="chip sm" data-alarm>입고 알림 신청</button></div>`;
-    box.querySelector('[data-alarm]').onclick=e=>{ e.target.disabled=true; e.target.textContent='✓ 입고 알림 신청 완료'; S.stockAlarm.push({by:ME.name,item:id,t:stamp()}); renderAdmin(); };
-    return;
-  }
-  if(!left){ box.innerHTML=`<div class="band danger">${mk('no','✕')}<div>${s.t} 1인 한도 ${s.lim}개 사용 완료</div></div>`; return; }
-  box.innerHTML=`<form class="f" data-sf2>
-    <div class="two"><label>수량<select name="qty">${Array.from({length:Math.min(left,st)},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label>
-      <label>사유<select name="why"><option>신규 지급</option><option>고장 · 파손 교체</option><option>추가 필요</option></select></label></div>
-    <label>메모<input name="memo" placeholder="예) 기존 마우스 휠 고장"></label>
-    <div class="sub">수령 — ${pickupOf()}${s.ap?' · 인사총무팀 승인 후':''}</div>
-    <button class="btn" type="submit">${s.t} 신청</button></form>`;
-  const f=box.querySelector('[data-sf2]');
-  f.onsubmit=e=>{ e.preventDefault(); const qty=+f.elements.qty.value, why=f.elements.why.value, memo=f.elements.memo.value.trim();
-    if(S.stock[id]<qty){ toast('재고 부족 — 다시 선택'); return; }
-    const r={id:'S-'+(S.supSeq++), item:id, qty, why, memo, by:ME.name, team:ME.team, t:stamp(), status:s.ap?'승인 대기':'수령 대기'};
-    S.supReq.push(r);
-    if(s.ap) newAppr('비품', `${s.t} × ${qty}`, `${why}${memo?` · ${memo}`:''}`, {ref:r.id});
-    else { S.stock[id]-=qty; renderAdmin(); }
-    f.querySelectorAll('select,input,button').forEach(x=>x.disabled=true);
-    me(`${s.t} ${qty}개 신청`);
-    botLater(()=>bot(s.ap
-      ? `<div class="h">접수 · ${s.t} × ${qty}</div><div class="sub">인사총무팀 승인 대기 · 결과 알림 예정</div>`
-      : `<div class="h">${mk('ok','✓')} 승인 · ${s.t} × ${qty}</div><div class="sub">수령 — ${pickupOf()} · 신청번호 ${r.id}</div>`));
-  };
+/* ---------- 08 비품 · 자산관리 신청 — 셀리즈(Sellease)로 연결 ---------- */
+const SELLEASE = 'https://www.sellease.io/ko/';
+function flowSupply(){
+  bot(`<div class="k">SUPPLIES · ASSETS</div><div class="h">비품 · 자산관리 신청 · 셀리즈</div>
+    <div class="sub">비품 신청 · 지급 자산 조회 · 교체 · 반납 모두 셀리즈에서 진행</div>
+    <ul class="ul"><li>노트북 · 모니터 · 주변기기 등 비품 신청</li><li>내게 지급된 자산 목록 확인</li><li>고장 · 파손 교체 · 퇴사 시 반납</li></ul>
+    <div class="btns"><a class="btn sm" href="${SELLEASE}" target="_blank" rel="noopener noreferrer">셀리즈에서 신청</a></div>
+    <div class="sub" style="margin-top:8px">셀리즈 계정 — 입사 시 인사총무팀 생성 · 로그인 문제는 인사총무팀 문의</div>`, {wide:true});
 }
 
 /* ---------- 09 증명서 발급 ---------- */
@@ -1827,9 +1792,8 @@ function adminAppr(){
   const list=(S.apprFilter==='pending'?pend:A).slice().reverse();
   const chip=a=>a.status==='대기'?'<span class="st warn">⚠ 대기</span>':a.status==='승인'?'<span class="st active">승인</span>':'<span class="st" style="background:var(--red-tint);color:var(--red);border:1px solid var(--red-line)">✕ 반려</span>';
   return `<div class="stats">
-      <div class="stat hl"><small>결재 대기</small><b>${pend.length}<span>건</span></b><div class="cap">비품 · 증명서 원본 · 휴가</div></div>
+      <div class="stat hl"><small>결재 대기</small><b>${pend.length}<span>건</span></b><div class="cap">증명서 원본 · 휴가 · 경조</div></div>
       <div class="stat"><small>오늘 처리</small><b>${A.filter(a=>a.done&&a.done.startsWith(today)).length}<span>건</span></b></div>
-      <div class="stat"><small>입고 알림 신청</small><b>${S.stockAlarm.length}<span>건</span></b><div class="cap">노트북 거치대 등 품절 비품</div></div></div>
     <div class="toolbar"><div class="filter"><button data-af="pending" class="${S.apprFilter==='pending'?'on':''}">대기</button><button data-af="all" class="${S.apprFilter==='all'?'on':''}">전체</button></div><span class="sp"></span><span class="sub">승인 · 반려 → 신청자 채팅방 자동 알림 · 휴가는 데모용 대리 결재</span></div>
     ${list.length?list.map(a=>`<div class="tk ${a.status==='대기'?'':'done'}">
       <div><span class="id">${a.id}</span><span class="st new">${a.type}</span> ${chip(a)}${a.by===ME.name?'<span class="tagm">DEMO USER</span>':''}
@@ -1843,16 +1807,12 @@ function adminAppr(){
 }
 function decide(id, ok, memo){
   const a=S.appr.find(x=>x.id===id); if(!a||a.status!=='대기') return;
-  if(a.type==='비품'){ const r=S.supReq.find(x=>x.id===a.ref)||null, it=r?SUPPLIES.find(x=>x.id===r.item):SUPPLIES.find(x=>a.title.startsWith(x.t)), q=r?r.qty:1;
-    if(ok){ if(S.stock[it.id]<q){ toast(`${it.t} 재고 부족 — 승인 불가`); return; } S.stock[it.id]-=q; }
-    if(r) r.status=ok?'수령 대기':'반려'; }
   if(a.type==='휴가' && ok && a.kind!=='경조휴가'){ const L=leaveOf(a.by); L.used+=a.days; L.hist.push({label:a.label, kind:a.kind, days:a.days, dates:a.dates}); }
   if(a.type==='공가 증빙'){ const ck=LF().checkup[a.by]; if(ck) ck.st=ok?'공가 처리 완료':'미제출'; }
   a.status=ok?'승인':'반려'; a.done=stamp(); a.memo=memo||'';
   renderAdmin();
   if(a.by===ME.name){
     let tail='';
-    if(ok&&a.type==='비품') tail=`수령 — ${pickupOf()}`;
     if(ok&&a.type==='증명서') tail='수령 — 인사총무팀 · 신분증 지참';
     if(ok&&a.type==='공가 증빙') tail='근태 공가 반영 · 연차 차감 없음';
     if(ok&&a.type==='경조품 배송') tail='업체 발주 · 배송 전날 알림';
