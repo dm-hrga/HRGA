@@ -279,6 +279,17 @@ h3{font-size:16px;font-weight:800;margin:24px 0 4px;letter-spacing:-0.02em}
 .brule summary::after{content:' ▾'}.brule[open] summary::after{content:' ▴'}
 .brule dl{display:grid;grid-template-columns:44px 1fr;gap:5px 10px;margin:8px 0 0}
 .brule dt{color:var(--ink-3);font-weight:600}.brule dd{margin:0;color:var(--ink-2)}
+.fac .fl{display:grid;gap:6px;font-size:12px;color:var(--ink-3);font-weight:600}
+.fac .sf-seg{display:inline-flex;width:fit-content}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.fchips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ftiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ftiles button{display:grid;justify-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);border-radius:var(--r-sm);padding:10px 4px 8px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.ftiles button svg{color:var(--ink-3)}
+.ftiles button.on{border-color:var(--blue);background:var(--blue-tint);color:var(--blue-ink)}
+.ftiles button.on svg{color:var(--blue)}
+.ftiles button:disabled,.fchips button:disabled{cursor:default}
 .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s var(--ease);z-index:20;max-width:90vw}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -475,7 +486,7 @@ body[data-role="emp"] .stage{grid-template-columns:minmax(360px,640px);justify-c
       <div id="mpBody"></div></div></div>
     <form class="composer" id="composer">
       <button type="button" class="ibtn" id="menuBtn" aria-label="전체 메뉴" aria-expanded="false" title="전체 메뉴"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <input id="inp" placeholder="예) 연차 이월 · 38층 전등 고장 · YES24 링크" autocomplete="off" aria-label="메시지 입력">
+      <input id="inp" placeholder="예) 연차 이월 · 34층 전등 고장 · YES24 링크" autocomplete="off" aria-label="메시지 입력">
       <button class="btn" type="submit">전송</button>
     </form>
   </section>
@@ -514,8 +525,10 @@ const ACCOUNTS = [
 ];
 let SESSION = null;
 const STEPS = ['접수','확인','처리중','완료'];
-const FLOORS = ['1층 로비','35층','36층','37층','38층','39층','40층'];
+const FLOORS = ['본사 34층','본사 42층','본사 기타','지사 지하1층','지사 1층','지사 4층','지사 기타'];
 const FTYPES = ['비품 교체·보충','전기·조명','냉난방·환기','청소·위생','시설 파손·수리','사무가구·업무환경','기타'];
+const FTICON = {'비품 교체·보충':'package','전기·조명':'lightbulb','냉난방·환기':'thermometer','청소·위생':'spray-can','시설 파손·수리':'wrench','사무가구·업무환경':'armchair','기타':'ellipsis'};
+const FTSHORT = {'비품 교체·보충':'비품','냉난방·환기':'냉난방','시설 파손·수리':'파손·수리','사무가구·업무환경':'사무가구'};
 const ASSIGNEES = ['총무 정다은','총무 오세훈'];
 
 /* YES24 상품 조회 결과 — 2026-11-09 YES24 상품 페이지 기준 (데모용 캐시) */
@@ -547,7 +560,7 @@ const LC = [
   {id:'i_s1',      ph:'in', g:'인사', t:'에스원 등록',            who:'adm', d:0,  how:'에스원 출입 시스템 › 사원 등록'},
   {id:'i_bot',     ph:'in', g:'인사', t:'근태봇 동기화',          who:'adm', d:0,  how:'근태봇 › 구성원 동기화'},
   {id:'i_contract',ph:'in', g:'인사', t:'근로계약서 서명',        who:'emp', d:0,  how:'전자계약 링크 — 개인 메일 발송 · 입사 당일 서명'},
-  {id:'i_card',    ph:'in', g:'인사', t:'법인카드 수령 · 서명',   who:'emp', d:7,  tgt:'card', how:'38층 인사총무팀 수령 · 사용 서약서 서명'},
+  {id:'i_card',    ph:'in', g:'인사', t:'법인카드 수령 · 서명',   who:'emp', d:7,  tgt:'card', how:'인사총무팀 수령 · 사용 서약서 서명'},
   {id:'i_docs',    ph:'in', g:'인사', t:'입사 서류 제출',         who:'emp', d:3,  ex:true, how:'주민등록등본 · 통장사본 · 졸업증명서 — 전자결재 입사서류 양식'},
   {id:'i_bank',    ph:'in', g:'인사', t:'급여 계좌 등록',         who:'emp', d:3,  ex:true, how:'그룹웨어 › 인사 › 내 정보 › 급여계좌 · 매월 25일 지급'},
   {id:'i_sec',     ph:'in', g:'인사', t:'정보보안 교육 이수',     who:'emp', d:7,  ex:true, how:'OJT 「정보보안 서약 및 교육」 15분 · 시청 후 서약서 서명'},
@@ -556,9 +569,9 @@ const LC = [
   {id:'i_seat',    ph:'in', g:'총무', t:'좌석 세팅',              who:'adm', d:-1, how:'자리배치도 반영 · 모니터 · 의자 · 사물함', en:{t:'내 자리 확인', g:'자리배치도 확인 · 사물함 키 — 인사총무팀'}},
   {id:'i_mail',    ph:'in', g:'총무', t:'자산 안내 메일',          who:'adm', d:-1, how:'자산 목록 · 사용 규정 · 반납 기준 메일 발송', en:{t:'자산 안내 메일 확인', g:'회사 메일함 · 자산 사용 규정 · 반납 기준'}},
   {id:'i_namecard',ph:'in', g:'총무', t:'명패 · 명함 제작',        who:'adm', d:5,  how:'명함 발주 · 명패 제작 → 자리 배송', en:{t:'명함 수령', g:'제작 완료 시 자리 배송'}},
-  {id:'i_it',      ph:'in', g:'총무', t:'전산장비 수령',          who:'emp', d:0,  how:'37층 IT지원실 · 노트북 · 모니터 · 주변기기'},
-  {id:'i_office',  ph:'in', g:'총무', t:'사무용품 수령',          who:'emp', d:0,  how:'38층 인사총무팀 · 기본 사무용품 키트'},
-  {id:'i_badge',   ph:'in', g:'총무', t:'사원증 수령',            who:'emp', d:0,  ex:true, how:'38층 인사총무팀 · 평일 10–17시 · 신분증 지참'},
+  {id:'i_it',      ph:'in', g:'총무', t:'전산장비 수령',          who:'emp', d:0,  how:'IT지원실 · 노트북 · 모니터 · 주변기기'},
+  {id:'i_office',  ph:'in', g:'총무', t:'사무용품 수령',          who:'emp', d:0,  how:'인사총무팀 · 기본 사무용품 키트'},
+  {id:'i_badge',   ph:'in', g:'총무', t:'사원증 수령',            who:'emp', d:0,  ex:true, how:'인사총무팀 · 평일 10–17시 · 신분증 지참'},
   {id:'i_finger',  ph:'in', g:'총무', t:'출입 지문 등록',         who:'emp', d:0,  how:'1층 보안데스크 방문 · 사원증 지참'},
   {id:'i_park',    ph:'in', g:'총무', t:'고정 주차 등록',         who:'emp', d:7,  tgt:'park', how:'차량번호 · 차량등록증 제출 — 인사총무팀'},
   {id:'i_cellys',  ph:'in', g:'총무', t:'셀리즈 멤버 생성',        who:'adm', d:-1, how:'셀리즈 › 멤버 초대'},
@@ -571,14 +584,14 @@ const LC = [
   {id:'o_irp',     ph:'out', g:'인사', t:'IRP 계좌 사본 제출',     who:'emp', d:-7,  how:'퇴직금 수령용 IRP 계좌 사본 · 전자결재 첨부'},
   {id:'o_works',   ph:'out', g:'인사', t:'웍스 삭제',             who:'adm', d:1,   how:'웍스 관리자 › 구성원 삭제 · 메일 보관 확인'},
   {id:'o_9hire',   ph:'out', g:'인사', t:'나인하이어 삭제',        who:'adm', d:1,   how:'나인하이어 › 구성원 비활성화'},
-  {id:'o_card',    ph:'out', g:'인사', t:'법인카드 반납',          who:'emp', d:-1,  tgt:'card', how:'38층 인사총무팀 반납 · 미정산 내역 정리'},
-  {id:'o_it',      ph:'out', g:'총무', t:'전산장비 반납',          who:'emp', d:0,   how:'37층 IT지원실 · 데이터 백업 후 반납'},
+  {id:'o_card',    ph:'out', g:'인사', t:'법인카드 반납',          who:'emp', d:-1,  tgt:'card', how:'인사총무팀 반납 · 미정산 내역 정리'},
+  {id:'o_it',      ph:'out', g:'총무', t:'전산장비 반납',          who:'emp', d:0,   how:'IT지원실 · 데이터 백업 후 반납'},
   {id:'o_finger',  ph:'out', g:'총무', t:'출입 지문 삭제',         who:'adm', d:1,   how:'보안데스크 › 지문 삭제 요청'},
   {id:'o_cellys',  ph:'out', g:'총무', t:'셀리즈 멤버 삭제',        who:'adm', d:1,   how:'셀리즈 › 멤버 삭제'},
   {id:'o_acct',    ph:'out', g:'총무', t:'계정(SW · Tool) 삭제',    who:'adm', d:1,   how:'SW · Tool 라이선스 회수'},
   {id:'o_mfp',     ph:'out', g:'총무', t:'복합기 삭제',            who:'adm', d:1,   how:'복합기 관리자 › 사용자 삭제'},
   {id:'o_furn',    ph:'out', g:'총무', t:'가구 점검 · 회수',        who:'adm', d:1,   how:'의자 · 책상 · 사물함 점검 · 회수', en:{t:'자리 정리', g:'개인 물품 정리 · 사물함 키 반납 — 퇴사일까지'}},
-  {id:'o_park',    ph:'out', g:'총무', t:'주차 스티커 반납',        who:'emp', d:0,   tgt:'park', how:'38층 인사총무팀 반납'}
+  {id:'o_park',    ph:'out', g:'총무', t:'주차 스티커 반납',        who:'emp', d:0,   tgt:'park', how:'인사총무팀 반납'}
 ];
 const lcBase = p => p.ph==='out' ? p.end : p.start;
 function lcDue(it, p){ const b=new Date(lcBase(p)+'T00:00:00'); if(it.m15) return ymd(new Date(b.getFullYear(), b.getMonth()+1, 15)); b.setDate(b.getDate()+it.d); return ymd(b); }
@@ -623,9 +636,9 @@ const FAQ_CHIPS = ['연차 이월','결혼 경조금','민방위 공가 시간',
 function freshState(){
   return {
     tickets:[
-      {id:'F-1041', floor:'38층', spot:'탕비실 싱크대', type:'비품 교체·보충', desc:'고무장갑 구멍 · 교체 요청', photo:null, by:'이준호', team:'개발 그룹', status:2, assignee:'총무 정다은', hist:[{s:0,t:'11/09 09:12'},{s:1,t:'11/09 09:40'},{s:2,t:'11/09 10:05',m:'오후 비품 입고 후 교체'}]},
-      {id:'F-1040', floor:'38층', spot:'인사총무팀 회의실', type:'전기·조명', desc:'천장 전등 1개 꺼짐', photo:null, by:'박서연', team:'재무회계팀', status:1, assignee:'총무 오세훈', hist:[{s:0,t:'11/08 16:20'},{s:1,t:'11/09 09:02'}]},
-      {id:'F-1039', floor:'36층', spot:'C열 12번 자리', type:'사무가구·업무환경', desc:'의자 높이 조절 레버 고장', photo:null, by:'최민재', team:'영업팀', status:3, assignee:'총무 정다은', hist:[{s:0,t:'11/06 11:03'},{s:1,t:'11/06 11:20'},{s:2,t:'11/06 13:00'},{s:3,t:'11/06 15:42',m:'의자 교체 완료'}]}
+      {id:'F-1041', floor:'본사 34층', spot:'탕비실 싱크대', type:'비품 교체·보충', desc:'고무장갑 구멍 · 교체 요청', photo:null, by:'이준호', team:'개발 그룹', status:2, assignee:'총무 정다은', hist:[{s:0,t:'11/09 09:12'},{s:1,t:'11/09 09:40'},{s:2,t:'11/09 10:05',m:'오후 비품 입고 후 교체'}]},
+      {id:'F-1040', floor:'본사 42층', spot:'인사총무팀 회의실', type:'전기·조명', desc:'천장 전등 1개 꺼짐', photo:null, by:'박서연', team:'재무회계팀', status:1, assignee:'총무 오세훈', hist:[{s:0,t:'11/08 16:20'},{s:1,t:'11/09 09:02'}]},
+      {id:'F-1039', floor:'본사 34층', spot:'C열 12번 자리', type:'사무가구·업무환경', desc:'의자 높이 조절 레버 고장', photo:null, by:'최민재', team:'영업팀', status:3, assignee:'총무 정다은', hist:[{s:0,t:'11/06 11:03'},{s:1,t:'11/06 11:20'},{s:2,t:'11/06 13:00'},{s:3,t:'11/06 15:42',m:'의자 교체 완료'}]}
     ],
     seq:1042,
     books:[
@@ -779,6 +792,13 @@ const say = (label, fn) => { me(label); botLater(fn); };
 
 /* Lucide icons (ISC) — inline */
 const ICON={"book-open": "<svg class=\"lucide lucide-book-open\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5v16\"/> <path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"/>", "door-open": "<svg class=\"lucide lucide-door-open\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 21H2\"/> <path d=\"M10 3H7a2 2 0 00-2 2v16\"/> <path d=\"M14 12h.01\"/> <path d=\"M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z\"/> <path d=\"M22 21h-3\"/>", "package": "<svg class=\"lucide lucide-package\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/> <path d=\"M12 22V12\"/> <polyline points=\"3.29 7 12 12 20.71 7\"/> <path d=\"m7.5 4.27 9 5.15\"/>", "file-check": "<svg class=\"lucide lucide-file-check\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"m9 15 2 2 4-4\"/>", "receipt": "<svg class=\"lucide lucide-receipt\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 17V7\"/> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>", "heart-handshake": "<svg class=\"lucide lucide-heart-handshake\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\"/>", "calendar-days": "<svg class=\"lucide lucide-calendar-days\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/> <path d=\"M8 13h.01\"/> <path d=\"M12 13h.01\"/> <path d=\"M16 13h.01\"/> <path d=\"M8 17h.01\"/> <path d=\"M12 17h.01\"/> <path d=\"M16 17h.01\"/>", "stethoscope": "<svg class=\"lucide lucide-stethoscope\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 2v2\"/> <path d=\"M5 2v2\"/> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/> <path d=\"M8 15a6 6 0 0 0 12 0v-3\"/> <circle cx=\"20\" cy=\"10\" r=\"2\"/>", "calendar-clock": "<svg class=\"lucide lucide-calendar-clock\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 14v2.2l1.6 1\"/> <path d=\"M16 2v3\"/> <path d=\"M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338\"/> <path d=\"M3 9h5.859\"/> <path d=\"M8 2v3\"/> <circle cx=\"16\" cy=\"16\" r=\"6\"/>", "scroll-text": "<svg class=\"lucide lucide-scroll-text\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 12h-5\"/> <path d=\"M15 8h-5\"/> <path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>", "wrench": "<svg class=\"lucide lucide-wrench\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>", "user-search": "<svg class=\"lucide lucide-user-search\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "graduation-cap": "<svg class=\"lucide lucide-graduation-cap\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "map-pin": "<svg class=\"lucide lucide-map-pin\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "layout-grid": "<svg class=\"lucide lucide-layout-grid\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>"};
+Object.assign(ICON,{
+  'lightbulb':'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  'thermometer':'<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
+  'armchair':'<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/>',
+  'spray-can':'<path d="M3 3h.01"/><path d="M7 5h.01"/><path d="M11 7h.01"/><path d="M3 7h.01"/><path d="M7 9h.01"/><path d="M3 11h.01"/><rect width="4" height="4" x="15" y="5"/><path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2"/><path d="m13 14 8-2"/><path d="m13 19 8-2"/>',
+  'ellipsis':'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>'
+});
 const ico = (n,sz=22) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 /* 메뉴 타일 — g: 묶음 · st(): 상태 표시 {t, al(알림 강조), n(정렬용 D-day)} */
 const TILES = [
@@ -1066,7 +1086,7 @@ function showOJT(){
   b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>toast(`데모 — 「${OJT[+x.dataset.m].t}」 실제 자료 링크 연결 위치`));
 }
 /* ---------- 04 시설·업무환경 헬프 ---------- */
-function guessFloor(t){ const m=t.match(/(\d{1,2})\s*층/); if(!m) return ''; const f=m[1]+'층'; return FLOORS.includes(f)?f:''; }
+function guessFloor(t){ const ho=/지사|서울/.test(t)?'지사':/본사|부산/.test(t)?'본사':''; if(/지하\s?1\s?층|B1/i.test(t)) return '지사 지하1층'; const m=t.match(/(\d{1,2})\s*층/); if(!m) return ''; const f=m[1]+'층'; for(const o of (ho?[ho]:['본사','지사'])){ if(FLOORS.includes(`${o} ${f}`)) return `${o} ${f}`; } return ''; }
 function guessType(t){
   if(/전등|형광등|조명|전기|콘센트|불이/.test(t)) return '전기·조명';
   if(/에어컨|히터|냉난방|난방|냉방|환기|추워|춥|더워|덥/.test(t)) return '냉난방·환기';
@@ -1082,19 +1102,29 @@ function flowFacility(text){
   const b=bot(`<div class="k">FACILITY · WORKPLACE</div><div class="h">시설·업무환경 헬프 요청</div>
     <div class="sub">${pre?'입력 내용 기반 자동 작성 · 확인 후 접수':'시설 고장 · 비품 · 사무가구 · 냉난방 · 소음 등 업무환경 전반'}</div>
     ${S.tickets.some(t=>t.by===ME.name)?`<div class="btns"><button type="button" class="chip sm" data-mytk>내 요청 ${S.tickets.filter(t=>t.by===ME.name).length}건 보기</button></div>`:''}
-    <form class="f" data-fac>
-      <div class="two">
-        <label>층 <span class="req">필수</span><select name="floor"><option value="">선택</option>${FLOORS.map(f=>`<option ${f===fl?'selected':''}>${f}</option>`).join('')}</select></label>
-        <label>유형 <span class="req">필수</span><select name="type"><option value="">선택</option>${FTYPES.map(f=>`<option ${f===ty?'selected':''}>${f}</option>`).join('')}</select></label>
-      </div>
-      <label>상세 위치<input name="spot" value="${esc(sp)}" placeholder="예) 탕비실 싱크대 · 미팅룸2 · PO-07 자리"></label>
-      <label>내용 <span class="req">필수</span><textarea name="desc" placeholder="예) 의자 높이 조절 고장 · 교체 요청">${esc(text)}</textarea></label>
+    <form class="f fac" data-fac>
+      <input type="hidden" name="floor" value="${fl}"><input type="hidden" name="type" value="${ty}">
+      <div class="fl"><span>위치 <span class="req">필수</span></span>
+        <div class="sf-seg" data-fo>${['본사','지사'].map(o=>`<button type="button" data-o="${o}">${o}</button>`).join('')}</div>
+        <div class="fchips" data-fc></div></div>
+      <div class="fl"><span>유형 <span class="req">필수</span></span>
+        <div class="ftiles">${FTYPES.map(t=>`<button type="button" data-t="${t}" class="${t===ty?'on':''}">${ico(FTICON[t],20)}<span>${FTSHORT[t]||t}</span></button>`).join('')}</div></div>
+      <label>장소 (선택)<input name="spot" value="${esc(sp)}" placeholder="예) 탕비실 싱크대 · 미팅룸2 · PO-07 자리"></label>
+      <label><span>내용 <span class="req">필수</span></span><textarea name="desc" rows="2" placeholder="예) 의자 높이 조절 고장 · 교체 요청">${esc(text)}</textarea></label>
       <div class="photo"><label class="pick">사진 첨부<input type="file" accept="image/*" hidden data-file></label><img data-prev hidden alt="첨부 사진 미리보기"><span class="sub" data-fname>선택 사항</span></div>
       <div class="err" data-err></div>
       <button class="btn" type="submit">헬프 요청 접수</button>
     </form>`, {wide:true});
   const mt=b.querySelector('[data-mytk]'); if(mt) mt.onclick=()=>nav('내 헬프 요청', flowMyTickets);
   const f=b.querySelector('[data-fac]'); let photo=null;
+  let fo=fl?fl.split(' ')[0]:(dirOf(ME.name)?.o==='seoul'?'지사':'본사');
+  const drawFl=()=>{ b.querySelectorAll('[data-fo] button').forEach(x=>x.classList.toggle('on',x.dataset.o===fo));
+    const cur=f.elements.floor.value;
+    b.querySelector('[data-fc]').innerHTML=FLOORS.filter(x=>x.startsWith(fo+' ')).map(x=>`<button type="button" data-f="${x}" class="${x===cur?'on':''}">${x.slice(3)}</button>`).join('');
+    b.querySelectorAll('[data-fc] button').forEach(x=>x.onclick=()=>{ f.elements.floor.value=x.dataset.f; drawFl(); }); };
+  b.querySelectorAll('[data-fo] button').forEach(x=>x.onclick=()=>{ if(fo===x.dataset.o) return; fo=x.dataset.o; if(!f.elements.floor.value.startsWith(fo)) f.elements.floor.value=''; drawFl(); });
+  b.querySelectorAll('.ftiles button').forEach(x=>x.onclick=()=>{ f.elements.type.value=x.dataset.t; b.querySelectorAll('.ftiles button').forEach(y=>y.classList.toggle('on',y===x)); });
+  drawFl();
   b.querySelector('[data-file]').onchange=e=>{
     const file=e.target.files[0]; if(!file) return;
     const rd=new FileReader(); rd.onload=()=>{ const img=new Image(); img.onload=()=>{
@@ -1105,10 +1135,11 @@ function flowFacility(text){
   };
   f.onsubmit=e=>{
     e.preventDefault(); const d=Object.fromEntries(new FormData(f));
-    if(!d.floor||!d.type||!d.desc.trim()){ f.querySelector('[data-err]').innerHTML=`<div class="band danger">${mk('no','✕')}<div>필수 항목 누락 — 층 · 유형 · 내용</div></div>`; return; }
+    if(!d.floor||!d.type||!d.desc.trim()){ f.querySelector('[data-err]').innerHTML=`<div class="band danger">${mk('no','✕')}<div>필수 항목 누락 — 위치 · 유형 · 내용</div></div>`; return; }
+    f.querySelector('[data-err]').innerHTML='';
     const tk={id:'F-'+(S.seq++), floor:d.floor, spot:d.spot, type:d.type, desc:d.desc.trim(), photo, by:ME.name, team:ME.team, status:0, assignee:'', hist:[{s:0,t:stamp()}]};
     S.tickets.unshift(tk); S.newIds.add(tk.id);
-    f.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
+    f.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true); b.querySelectorAll('.ftiles button,[data-fo] button,[data-fc] button').forEach(x=>x.disabled=true);
     me('헬프 요청 접수');
     botLater(()=>{
       bot(`<div class="h">${mk('ok','✓')} 접수 완료 · #${tk.id}</div><div class="sub">단계 변경 시 이 채팅방으로 알림</div>${ticketCard(tk)}`, {wide:true});
