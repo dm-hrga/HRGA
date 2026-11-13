@@ -1470,41 +1470,14 @@ function flowLeave(){
       ${pend?`<li>결재 대기 <b>${pend}일</b></li>`:''}
       ${!en.first&&rem>0&&new Date().getMonth()>=9?`<li>⚠ 연말 소멸 예정 <b>${rem}일</b> — 사용 계획 등록 권장</li>`:''}</ul>
     ${L.hist.length?`<div class="sub" style="margin-top:10px">최근 사용</div><ul class="ul">${L.hist.slice(-3).reverse().map(h=>`<li>${h.label} · ${h.kind} · ${h.days}일</li>`).join('')}</ul>`:''}
-    <div class="btns"><button class="btn sm" data-req ${rem-pend>0?'':'disabled'}>휴가 신청</button><button class="chip sm" data-rule>연차 규정</button></div>`, {wide:true});
-  b.querySelector('[data-req]').onclick=()=>say('휴가 신청', leaveForm);
-  b.querySelector('[data-rule]').onclick=()=>handle('연차 규정');
+    <div class="sub" style="margin-top:10px">휴가 신청 · 연차 규정 — 회사 게시판에서 확인</div>
+    <div class="btns"><button class="btn sm" data-req>휴가 신청</button><button class="chip sm" data-rule>연차 규정</button></div>`, {wide:true});
+  b.querySelector('[data-req]').onclick=()=>openBoard('휴가 신청');
+  b.querySelector('[data-rule]').onclick=()=>openBoard('연차 규정');
 }
-function leaveForm(){
-  const en=entitlement(ME), L=leaveOf(ME.name), avail=en.total-L.used-pendingDays(ME.name);
-  const t1=ymd(dayAdd(1));
-  const b=bot(`<div class="k">LEAVE REQUEST</div><div class="h">휴가 신청 · 사용 가능 ${avail}일</div>
-    <form class="f" data-lv>
-      <label>종류<select name="kind"><option value="1">연차</option><option value="0.5a">오전 반차 (09–13시)</option><option value="0.5p">오후 반차 (14–18시)</option></select></label>
-      <div class="two"><label>시작일<input type="date" name="s" value="${t1}" min="${ymd(dayAdd(0))}"></label><label data-e>종료일<input type="date" name="e" value="${t1}" min="${ymd(dayAdd(0))}"></label></div>
-      <label>사유 (선택)<input name="why" placeholder="예) 개인 사유"></label>
-      <div class="sub" data-calc></div><div class="err" data-err></div>
-      <button class="btn" type="submit">결재 요청</button></form>`, {wide:true});
-  const f=b.querySelector('[data-lv]'), E=n=>f.elements[n];
-  const calc=()=>{ const half=E('kind').value!=='1'; b.querySelector('[data-e]').style.display=half?'none':''; if(half) E('e').value=E('s').value;
-    const days=bizDays(E('s').value,E('e').value), n=half?(days.length?0.5:0):days.length;
-    b.querySelector('[data-calc]').textContent=E('s').value&&E('e').value?`근무일 기준 ${n}일 차감${days.length?'':' — 주말 · 공휴일'} · 승인자 ${ME.team} 팀장`:''; return {days, n, half}; };
-  f.addEventListener('change', calc); calc();
-  f.onsubmit=e=>{ e.preventDefault(); const {days,n,half}=calc(), err=f.querySelector('[data-err]');
-    const fail=m=>err.innerHTML=`<div class="band danger">${mk('no','✕')}<div>${m}</div></div>`;
-    if(E('e').value<E('s').value) return fail('종료일이 시작일보다 빠름');
-    if(!n) return fail('선택 기간 근무일 없음 — 주말 · 공휴일');
-    if(n>avail) return fail(`잔여 부족 — 신청 ${n}일 · 사용 가능 ${avail}일`);
-    const clash=S.appr.some(a=>a.type==='휴가'&&a.by===ME.name&&a.status!=='반려'&&a.dates.some(d=>days.includes(d))) || L.hist.some(h=>h.dates&&h.dates.some(d=>days.includes(d)));
-    if(clash) return fail('기존 휴가와 기간 중복');
-    const kind=half?(E('kind').value==='0.5a'?'오전 반차':'오후 반차'):'연차';
-    const label=days.length>1?`${mdLabel(days[0])}–${mdLabel(days[days.length-1])}`:mdLabel(days[0]);
-    newAppr('휴가', `${kind} · ${label} · ${n}일`, `${E('why').value.trim()||'사유 미기재'} · 승인자 ${ME.team} 팀장`, {days:n, dates:days, kind, label});
-    f.querySelectorAll('select,input,button').forEach(x=>x.disabled=true);
-    me(`${kind} ${label} 신청`);
-    botLater(()=>bot(`<div class="h">결재 요청 · ${kind} ${label}</div><div class="sub">${ME.team} 팀장 결재 대기 · 데모 — 인사총무팀 콘솔 결재함에서 대리 승인</div>`));
-  };
-}
-
+/* 휴가 신청 · 연차 규정은 회사 게시판 링크로 안내 (데모: 가상 링크) */
+const BOARD_LINK = {'휴가 신청':'https://board.example.com/doublemedia/leave/new', '연차 규정':'https://board.example.com/doublemedia/rules/annual-leave'};
+function openBoard(k){ toast(`데모 — 회사 게시판 「${k}」 링크 연결 위치`); }
 /* ---------- 생활 데이터 (예시 · 오늘 기준 상대 날짜) ---------- */
 const mmdd = d => `${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const md = ds => { const d=new Date(ds+'T00:00:00'); return `${d.getMonth()+1}/${d.getDate()}`; };
