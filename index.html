@@ -1372,13 +1372,14 @@ function flowRoom(pre={}){
 }
 
 /* ---------- 08 비품 · 자산관리 신청 — 셀리즈(Sellease)로 연결 ---------- */
-const SELLEASE = 'https://www.sellease.io/ko/';
+/* 실제 링크는 추후 연결 (데모: 가상 링크) */
 function flowSupply(){
-  bot(`<div class="k">SUPPLIES · ASSETS</div><div class="h">비품 · 자산관리 신청 · 셀리즈</div>
+  const b=bot(`<div class="k">SUPPLIES · ASSETS</div><div class="h">비품 · 자산관리 신청 · 셀리즈</div>
     <div class="sub">비품 신청 · 지급 자산 조회 · 교체 · 반납 모두 셀리즈에서 진행</div>
     <ul class="ul"><li>노트북 · 모니터 · 주변기기 등 비품 신청</li><li>내게 지급된 자산 목록 확인</li><li>고장 · 파손 교체 · 퇴사 시 반납</li></ul>
-    <div class="btns"><a class="btn sm" href="${SELLEASE}" target="_blank" rel="noopener noreferrer">셀리즈에서 신청</a></div>
+    <div class="btns"><button type="button" class="btn sm" data-sl>셀리즈에서 신청</button></div>
     <div class="sub" style="margin-top:8px">셀리즈 계정 — 입사 시 인사총무팀 생성 · 로그인 문제는 인사총무팀 문의</div>`, {wide:true});
+  b.querySelector('[data-sl]').onclick=()=>toast('데모 — 셀리즈 비품 · 자산관리 링크 연결 위치');
 }
 
 /* ---------- 09 증명서 발급 ---------- */
