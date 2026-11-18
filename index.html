@@ -322,6 +322,15 @@ h3{font-size:16px;font-weight:800;margin:24px 0 4px;letter-spacing:-0.02em}
 .sf.big .sf-body{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
 .sf.big .sf-side{margin-top:10px}
 .sf.big .sf-res{max-height:300px}
+.mascot{position:fixed;right:20px;bottom:92px;z-index:25;border:0;background:none;padding:0;display:flex;align-items:flex-end;gap:2px;cursor:pointer}
+.mascot[hidden],body.locked .mascot{display:none}
+.mascot img{width:72px;height:100px;object-fit:contain;transition:transform .2s var(--ease)}
+.mascot:hover img{transform:translateY(-4px)}
+.m-bub{position:relative;margin-bottom:58px;background:#fff;border:1px solid var(--blue-line);color:var(--blue-ink);font-size:13px;font-weight:700;padding:7px 12px;border-radius:14px 14px 4px 14px;white-space:nowrap}
+.mascot:focus-visible .m-bub{outline:2px solid var(--blue);outline-offset:2px}
+.tmi-in{display:flex;flex-direction:column;height:min(860px,100%);padding:16px 18px}
+.tmi-in iframe{flex:1;width:100%;border:1px solid var(--line);border-radius:var(--r-sm);margin-top:12px;background:#f3f6fb}
+@media (max-width:640px){.mascot{right:10px;bottom:84px}.mascot img{width:58px;height:80px}.m-bub{margin-bottom:46px;font-size:12px}.tmi-ovl{padding:0}.tmi-in{height:100%;border-radius:0}}
 .ovl{position:fixed;inset:0;background:rgba(22,27,34,.45);display:grid;place-items:center;z-index:30;padding:24px}
 .ovl[hidden]{display:none}
 .ovl-in{background:#fff;border-radius:var(--r-card);width:min(1180px,100%);max-height:100%;overflow:auto;padding:20px 24px}
@@ -506,6 +515,11 @@ body[data-role="emp"] .stage{grid-template-columns:minmax(360px,640px);justify-c
 <div class="ovl" id="ovl" hidden><div class="ovl-in" role="dialog" aria-modal="true" aria-label="자리 확인">
   <div class="ovl-hd"><div><div class="eyebrow"><span class="bar"></span><span class="sec"><b>05</b> 자리 확인하기</span></div><h2>부산본사 · 서울지사 자리배치도</h2></div><span class="sp"></span><button class="ghost" id="ovlx">닫기</button></div>
   <div data-big></div></div></div>
+<button type="button" class="mascot" id="mascot" aria-label="월요일 TMI 열기 — 우리랑 같이 놀래?" hidden>
+  <span class="m-bub">우리랑 같이 놀래?</span><img src="mascot.webp" alt="" width="72" height="100"></button>
+<div class="ovl tmi-ovl" id="tmiOvl" hidden><div class="ovl-in tmi-in" role="dialog" aria-modal="true" aria-label="월요일 TMI">
+  <div class="ovl-hd"><div><div class="eyebrow"><span class="bar"></span><span class="sec"><b>MON</b> 월요일 TMI</span></div><h2>우리랑 같이 놀래?</h2></div><span class="sp"></span><button class="ghost" id="tmix">닫기</button></div>
+  <iframe id="tmiFrame" title="월요일 TMI" loading="lazy"></iframe></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -2092,6 +2106,20 @@ function logout(){
 }
 authGate();
 
+
+/* ---------- 월요일 TMI 마스코트 — 월요일 캐릭터 · 클릭 시 월요일 TMI 연결 ---------- */
+const MASCOT_MONDAY_ONLY = false;   // 데모: 매일 표시 · 운영: true → 월요일만 표시
+(function(){
+  const btn=$('#mascot'), ov=$('#tmiOvl'), fr=$('#tmiFrame');
+  if(!MASCOT_MONDAY_ONLY || new Date().getDay()===1) btn.hidden=false;
+  const src=()=>{ const t=document.getElementById('tmi-src');   // 단일 HTML 번들: 내장 소스 사용
+    if(t) return URL.createObjectURL(new Blob([t.textContent.replace(/<\\\/script/g,'</script')],{type:'text/html'}))+'#helpdesk';
+    return 'tmi.html#helpdesk'; };
+  btn.onclick=()=>{ if(!fr.src) fr.src=src(); openModal(ov); };
+  $('#tmix').onclick=()=>closeModal(ov);
+  ov.addEventListener('click',e=>{ if(e.target===ov) closeModal(ov); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !ov.hidden){ e.stopImmediatePropagation(); closeModal(ov); } }, true);
+})();
 </script>
 </body>
 </html>
