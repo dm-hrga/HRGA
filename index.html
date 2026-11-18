@@ -291,6 +291,9 @@ h3{font-size:16px;font-weight:800;margin:24px 0 4px;letter-spacing:-0.02em}
 .ftiles button.on{border-color:var(--blue);background:var(--blue-tint);color:var(--blue-ink)}
 .ftiles button.on svg{color:var(--blue)}
 .ftiles button:disabled,.fchips button:disabled{cursor:default}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:6px 0 4px}
+.boards button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:var(--r-sm);padding:8px 10px;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.3;word-break:keep-all}
+.boards button:hover{border-color:var(--blue);color:var(--blue-ink)}
 .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s var(--ease);z-index:20;max-width:90vw}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -447,7 +450,6 @@ body[data-role="emp"] .stage{grid-template-columns:minmax(360px,640px);justify-c
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body class="locked">
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
@@ -622,17 +624,22 @@ const REGS = [
   {k:['법인카드','영수증','정산','경비','카드'], t:'법인카드·경비 정산', i:['영수증 촬영 → 경비 시스템 업로드','매월 5일까지 전월분 정산','주류·개인 용도 결제 ✕'], s:'경비처리 규정 제5조'},
   {k:['복지','포인트','복지카드','복지포인트','자기계발'], t:'복지포인트', i:['연 120만원 · 1월 일괄 지급 · 중도 입사 월할','복지몰 · 복지카드 사용','12월 20일 이후 미사용분 소멸'], s:'선택적 복리후생 규정 제3조'},
   {k:['건강검진','검진','종합검진'], t:'건강검진', i:['연 1회 지정 병원 종합검진','본인 전액 · 배우자 50%','검진 당일 공가'], s:'복리후생 규정 제14조'},
-  {k:['재직증명','경력증명','원천징수','증명서','갑근세'], t:'증명서 발급', i:['재직·경력증명서 · 원천징수영수증 — 그룹웨어 › 인사 › 증명서 발급 · 즉시 PDF','외부 제출용 직인본 — 인사총무팀 요청'], s:'인사관리 지침 제21조'},
+  {k:['재직증명','경력증명','원천징수','증명서','갑근세'], t:'증명서 발급', i:['재직·경력증명서 · 원천징수영수증 — 네이버웍스 › 증명서 발급 · 즉시 PDF','외부 제출용 직인본 — 인사총무팀 요청'], s:'인사관리 지침 제21조'},
   {k:['회의실','예약','대관'], t:'회의실 예약', i:['사내 캘린더 예약 링크 · 최대 2주 전','3시간 초과 · 본사 미팅룸3 — 인사총무팀 승인 ⚠'], s:'시설관리 지침 제8조'},
   {k:['택배','우편','등기','퀵'], t:'택배·우편', i:['업무용 — 1층 우편실 · 평일 9–17시','개인 택배 회사 수령 ✕'], s:'시설관리 지침 제15조'},
   {k:['도서지원','도서 지원','도서규정','책지원'], t:'도서 지원', i:['대상 — 정규직 · 신청 회차 1일 기준 수습(입사 3개월 미만) 제외','한도 — 1인 1권 · 권당 3만원 이하 (YES24 판매가)','구입 불가 — 만화 · 동화 · 잡지 · 유흥 관련 · 절판 · 세트(2권 이상)','홀수달 1–21일 신청 · YES24 링크 접수'], s:'도서 지원 기준 · 구매 기준 YES24'}
 ];
 REGS.push(
+  {k:['건강검진공가서류','검진공가서류','공가서류','검진서류','검진증빙','검진다녀','검진받았'], t:'건강검진 공가 서류', i:['검진일 공가 처리 — 연차 차감 ✕','제출 서류 — 검진 확인서 또는 결과 안내문 · 영수증 중 1개','제출 기한 — 검진일로부터 7일 이내','헬프데스크에서 바로 제출 → 인사총무팀 승인'], s:'복리후생 규정 제14조', act:['검진 공가 서류 제출', ()=>flowCheckup()]},
   {k:['민방위','예비군'], t:'민방위 · 예비군 공가', i:['교육 · 훈련 시간 + 이동 시간 공가 — 연차 차감 ✕','집합 교육 — 통지서 기준 교육 시간 + 왕복 이동 최대 2시간 (예시)','사이버 교육 — 근무시간 중 이수 시간 인정','통지서 · 이수증 → 근태 시스템 공가 신청 첨부'], s:'취업규칙 제35조(공가) · 예시 규정'},
   {k:['과일바구니','출산 선물','출산 축하'], t:'출산 축하 과일바구니', i:['즉시 수령 필수 ✕ — 배송 희망일 지정 가능','출산일 기준 30일 이내 · 자택 · 산후조리원 · 병원','경조사 접수(배우자 출산)에서 함께 신청 또는 아래 버튼'], s:'경조사 지원 규정 제6조', act:['배송일 지정', ()=>flowFruit()]},
   {k:['경조발생','경조사연락','부고알림','경조사생기면'], t:'경조 발생 시 연락', i:['헬프데스크 경조사 접수 한 번 — 대표이사 · 인사총무팀 즉시 자동 알림','유형별 휴가 · 경조금 · 조화 · 제출 서류 자동 안내','부고 · 청첩 사내 소식 게시판 게시 여부 본인 선택','담당 — 인사총무팀 오세훈 · 내선 1403'], s:'경조사 지원 규정 제3조', act:['경조사 접수', ()=>flowCondo()]}
 );
-const FAQ_CHIPS = ['연차 이월','결혼 경조금','민방위 공가 시간','출산 과일바구니','경조 발생 시 연락','재직증명서 발급','도서 지원 기준'];
+/* 사내 규정 원문 — 네이버웍스 규정 게시판 (데모: 연결 예정) */
+const BOARDS = ['차량관리규정','자산규정','휴가규정','법인카드 규정','출장규정','노사협의회 운영규정','CI · BI Design Guidelines','마케팅규정','회계규정','감사규정','사규관리규정'];
+const REG_BOARD = {'연차휴가':'휴가규정','민방위 · 예비군 공가':'휴가규정','국내 출장비':'출장규정','법인카드·경비 정산':'법인카드 규정','주차':'차량관리규정'};
+const openBoardW = k => toast(`데모 — 네이버웍스 「${k}」 게시판과 연결 예정`);
+const FAQ_CHIPS = ['연차 이월','결혼 경조금','민방위 공가 시간','건강검진 공가 서류','출산 과일바구니','경조 발생 시 연락','도서 지원 기준'];
 
 function freshState(){
   return {
@@ -675,10 +682,8 @@ function freshState(){
       {id:'R-0906', office:'seoul', c:'MA', date:ymd(dayAdd(1)), start:'10:00', end:'11:00', ppl:5, mt:'고객사 미팅', by:'최민재'}
     ], resvSeq:910,
     
-    certSeq:41, certLog:[{no:'DM-2026-4009', kind:'재직증명서', by:'최유나', team:'재무회계팀', use:'금융기관 제출', t:'11/09 16:20', how:'PDF'}],
     appr:[
       {id:'A-0202', type:'휴가', title:'연차 · 11/20(금) · 1일', detail:'개인 사유 · 승인자 플랫폼운영팀 팀장', by:'박민아', team:'플랫폼운영팀', t:'11/10 10:15', status:'대기', days:1, dates:['2026-11-20'], kind:'연차', label:'11/20(금)'},
-      {id:'A-0203', type:'증명서', title:'재직증명서 (영문) 원본', detail:'용도 비자 · 출입국 · 발급번호 DM-2026-4008', by:'배수아', team:'영업팀', t:'11/09 11:02', status:'승인', done:'11/09 14:30', memo:'11/10 수령'}
     ], apprSeq:204, apprFilter:'pending',
     leave:{
       '정우진':{used:9, hist:[{label:'8/14(금)',kind:'연차',days:1,dates:['2026-08-14']},{label:'10/2(금)',kind:'연차',days:1,dates:['2026-10-02']},{label:'10/23(금)',kind:'오후 반차',days:0.5,dates:['2026-10-23']}]},
@@ -809,7 +814,6 @@ const TILES = [
   {id:'trip', l:'출장 정산', g:'신청 · 제출', ic:'receipt', f:()=>flowTrip(), st:()=>{ const t=(LF().trips[ME.name]||[]).find(x=>x.st!=='제출'); if(!t) return null; const n=ddays(ymd(new Date(new Date(t.to+'T00:00:00').getTime()+7*86400000))); return {t:ddl(n), al:true, n}; }},
   {id:'condo', l:'경조사 접수', g:'신청 · 제출', ic:'heart-handshake', f:()=>flowCondo(), st:()=>{ const n=LF().condo.filter(c=>c.by===ME.name&&c.step<3).length; return n?{t:`진행 ${n}`, al:true, n:50}:null; }},
   {id:'leave', l:'휴가 조회 · 신청', g:'근태 · 휴가', ic:'calendar-days', f:()=>flowLeave(), st:()=>{ const en=entitlement(ME); return {t:`잔여 ${en.total-leaveOf(ME.name).used}일`}; }},
-  {id:'checkup', l:'건강검진 서류', g:'근태 · 휴가', ic:'stethoscope', f:()=>flowCheckup(), st:()=>{ const ck=LF().checkup[ME.name]; if(!ck||ck.st!=='미제출') return null; const n=ddays(ymd(new Date(new Date(ck.date+'T00:00:00').getTime()+7*86400000))); return {t:ddl(n), al:true, n}; }},
   {id:'dday', l:'내 일정 · D-day', g:'근태 · 휴가', ic:'calendar-clock', f:()=>flowDday(), st:()=>{ const n=reminders(ME).length; return n?{t:`알림 ${n}`}:null; }},
   {id:'reg', l:'규정 · FAQ', g:'문의 · 헬프', ic:'scroll-text', f:()=>flowRegMenu(), st:()=>null},
   {id:'fac', l:'시설 · 업무환경 헬프', g:'문의 · 헬프', ic:'wrench', f:()=>flowFacility(''), st:()=>{ const n=S.tickets.filter(t=>t.by===ME.name&&t.status<3).length; return n?{t:`요청 ${n}`}:null; }},
@@ -876,7 +880,6 @@ function detect(t){
   if(/과일\s?바구니/.test(t)) return 'reg';
   if(condoType(t) && !/얼마|며칠|규정|기준|경조금|지원|\?$/.test(t)) return 'condo';
   if(/출장/.test(t) && /다녀|갔다|왔|복귀|정산|끝났/.test(t) && !/얼마|규정|기준/.test(t)) return 'trip';
-  if(/검진/.test(t) && /다녀|받았|받고|끝났|서류|증빙|공가|제출/.test(t)) return 'checkup';
   if(/누구(한테|에게|랑)|담당자|누가\s?(담당|해|하|맡)|어디(에|로)\s?(물어|문의)|물어봐(야|요)/.test(t)) return 'who';
   if(/수습|디데이|D-?day|생일|기념일/i.test(t)) return 'dday';
   if(/증명서|원천징수|재직\s?증명|경력\s?증명/.test(t) && !/규정|기준/.test(t)) return 'cert';
@@ -980,7 +983,11 @@ function scoreRegs(t){
   return REGS.map(r=>({r, sc:r.k.reduce((a,k)=>a+(s.includes(k.replace(/\s/g,''))?k.length:0),0)})).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc);
 }
 function flowRegMenu(){
-  const b=bot(`<div class="k">RULES · FAQ</div><div class="h">사내 규정 · 자주 묻는 질문</div><div class="sub">질문 그대로 입력 또는 아래 선택</div>${chips(FAQ_CHIPS)}`);
+  const b=bot(`<div class="k">RULES · FAQ</div><div class="h">사내 규정 · 자주 묻는 질문</div>
+    <div class="lcg">사내 규정 · 네이버웍스 게시판</div>
+    <div class="boards">${BOARDS.map(k=>`<button type="button" data-bd="${k}">${k}</button>`).join('')}</div>
+    <div class="lcg">자주 묻는 질문 · 질문 그대로 입력도 가능</div>${chips(FAQ_CHIPS)}`, {wide:true});
+  b.querySelectorAll('[data-bd]').forEach(x=>x.onclick=()=>openBoardW(x.dataset.bd));
   wireChips(b, FAQ_CHIPS, q=>handle(q));
 }
 function escalate(q){ S.regLog.push({q, hit:null, t:stamp(), by:ME.name, answered:false}); renderAdmin(); ping('reg'); }
@@ -999,8 +1006,9 @@ function flowRegAnswer(t){
   const b=bot(`<div class="k">RULE</div><div class="h">${top.t}</div>
     <ul class="ul">${top.i.map(x=>`<li>${x}</li>`).join('')}</ul>
     <div class="src">근거 <b>${top.s}</b>${top.t==='도서 지원'?'':' · 예시 규정'}</div>
-    <div class="btns"><button class="chip sm" data-ok>도움 됨</button><button class="chip sm" data-no>담당자 연결</button>${rel.map((r,i)=>`<button class="chip sm" data-rel="${i}">${esc(r)}</button>`).join('')}${top.t==='도서 지원'?'<button class="chip sm" data-book>도서신청</button>':''}${top.act?`<button class="btn sm" data-act>${top.act[0]}</button>`:''}</div>`, {wide:true});
+    <div class="btns"><button class="chip sm" data-ok>도움 됨</button><button class="chip sm" data-no>담당자 연결</button>${rel.map((r,i)=>`<button class="chip sm" data-rel="${i}">${esc(r)}</button>`).join('')}${top.t==='도서 지원'?'<button class="chip sm" data-book>도서신청</button>':''}${top.act?`<button class="btn sm" data-act>${top.act[0]}</button>`:''}${REG_BOARD[top.t]?`<button class="chip sm" data-bw="${REG_BOARD[top.t]}">${REG_BOARD[top.t]} 원문</button>`:''}</div>`, {wide:true});
   const ac=b.querySelector('[data-act]'); if(ac) ac.onclick=()=>nav(top.act[0], top.act[1]);
+  const bw=b.querySelector('[data-bw]'); if(bw) bw.onclick=()=>openBoardW(bw.dataset.bw);
   b.querySelector('[data-ok]').onclick=e=>{ e.target.textContent='✓ 피드백 반영'; e.target.disabled=true; };
   b.querySelector('[data-no]').onclick=e=>{ e.target.disabled=true; me('담당자 연결'); escalate(t); botLater(()=>bot('<div class="h">담당자 연결 요청 완료</div><div class="sub">답변 도착 시 이 채팅방으로 알림</div>')); };
   b.querySelectorAll('[data-rel]').forEach(x=>x.onclick=()=>handle(rel[+x.dataset.rel]));
@@ -1382,73 +1390,15 @@ function flowSupply(){
   b.querySelector('[data-sl]').onclick=()=>toast('데모 — 셀리즈 비품 · 자산관리 링크 연결 위치');
 }
 
-/* ---------- 09 증명서 발급 ---------- */
-const CERTS = [{id:'emp',t:'재직증명서',en:'Certificate of Employment'},{id:'car',t:'경력증명서',en:'Certificate of Career'},{id:'tax',t:'근로소득 원천징수영수증'}];
-function flowCert(focus){
-  const b=bot(`<div class="k">CERTIFICATE</div><div class="h">증명서 발급</div><div class="sub">전자직인 PDF 즉시 발급 · 원본 직인은 인사총무팀 승인 후 수령</div>
-    <form class="f" data-cert>
-      <div class="two"><label>종류<select name="kind">${CERTS.map(c=>`<option value="${c.id}" ${c.id===focus?'selected':''}>${c.t}</option>`).join('')}</select></label>
-        <label>언어<select name="lang"><option value="ko">국문</option><option value="en">영문</option></select></label></div>
-      <div class="two"><label>용도<select name="use"><option>금융기관 제출</option><option>관공서 제출</option><option>비자 · 출입국</option><option>기타</option></select></label>
-        <label>발급 방식<select name="how"><option value="pdf">전자직인 PDF (즉시)</option><option value="orig">원본 직인 (승인 후 수령)</option></select></label></div>
-      <button class="btn" type="submit">발급 요청</button></form>`, {wide:true});
-  const f=b.querySelector('[data-cert]');
-  f.onsubmit=async e=>{ e.preventDefault();
-    const kind=f.elements.kind.value, lang=f.elements.lang.value, use=f.elements.use.value, how=f.elements.how.value, c=CERTS.find(x=>x.id===kind);
-    if(kind==='tax'){ bot(`<div class="band note">${mk('warn','!')}<div><b>원천징수영수증</b> — 급여 시스템 연동 대상 · 데모 범위 외<br><span class="sub">운영 시 그룹웨어 › 급여 › 원천징수영수증 즉시 발급</span></div></div>`); return; }
-    f.querySelectorAll('select,button').forEach(x=>x.disabled=true);
-    const no=`DM-${new Date().getFullYear()}-${pad(S.certSeq++)}${pad(new Date().getDate())}`;
-    if(how==='orig'){
-      me(`${c.t} 원본 발급 요청`);
-      newAppr('증명서', `${c.t} (${lang==='ko'?'국문':'영문'}) 원본`, `용도 ${use} · 발급번호 ${no}`);
-      botLater(()=>bot(`<div class="h">접수 · ${c.t} 원본</div><div class="sub">인사총무팀 승인 후 수령 안내 · 발급번호 ${no}</div>`)); return;
-    }
-    me(`${c.t} PDF 발급`);
-    botLater(async()=>{
-      let url=null; try{ url=await drawCert(c, lang, use, no); }catch(err){ url=null; }
-      const r=bot(`<div class="k">ISSUED · ${no}</div><div class="h">${mk('ok','✓')} ${c.t} 발급</div>
-        <div class="sub">${lang==='ko'?'국문':'영문'} · ${use} · 전자직인 · SAMPLE 워터마크(데모)</div>
-        ${url?`<img class="cert-prev" src="${url}" alt="${c.t} 미리보기">`:''}
-        <div class="btns"><button class="btn sm" data-pdf ${url?'':'disabled'}>PDF 저장</button></div>`, {wide:true});
-      r.querySelector('[data-pdf]').onclick=()=>saveCertPdf(url, `${c.t}_${ME.name}_${no}_DEMO.pdf`);
-      S.certLog.push({no, kind:c.t, by:ME.name, team:ME.team, use, t:stamp(), how:'PDF'}); renderAdmin();
-    }, 700);
-  };
+/* ---------- 09 증명서 발급 — 네이버웍스 증명서 발급으로 연결 (데모: 연결 예정) ---------- */
+const WORKS_SOON = k => toast(`데모 — 네이버웍스 ${k}과 연결 예정`);
+function flowCert(){
+  const b=bot(`<div class="k">CERTIFICATE</div><div class="h">증명서 발급 · 네이버웍스</div>
+    <div class="sub">재직 · 경력증명서 · 근로소득 원천징수영수증 — 네이버웍스에서 즉시 발급</div>
+    <div class="btns"><button type="button" class="btn sm" data-w>네이버웍스 증명서 발급</button></div>
+    <div class="sub" style="margin-top:8px">원본 직인 필요 시 인사총무팀 문의</div>`, {wide:true});
+  b.querySelector('[data-w]').onclick=()=>WORKS_SOON('증명서 발급');
 }
-async function drawCert(c, lang, use, no, withLogo=true){
-  try{ await document.fonts.load('800 40px Pretendard'); await document.fonts.load('500 20px Pretendard'); }catch(e){}
-  const W=1240, H=1754, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d');
-  const F=(w,s)=>`${w} ${s}px Pretendard, "Malgun Gothic", sans-serif`;
-  g.fillStyle='#fff'; g.fillRect(0,0,W,H);
-  g.strokeStyle='#161B22'; g.lineWidth=3; g.strokeRect(70,70,W-140,H-140); g.lineWidth=1; g.strokeRect(82,82,W-164,H-164);
-  const logo=!withLogo?null:await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src='logo-dark.png'; });
-  if(logo){ const lh=40, lw=logo.width/logo.height*lh; g.drawImage(logo,130,130,lw,lh); }
-  g.fillStyle='#8A929D'; g.font=F(500,20); g.textAlign='right'; g.fillText(`발급번호 ${no}`, W-130, 160);
-  const ko=lang==='ko', d=dirOf(ME.name), p=ME;
-  g.textAlign='center'; g.fillStyle='#161B22'; g.font=F(800,64);
-  g.fillText(ko?c.t.split('').join(' '):c.en, W/2, 330);
-  const today=new Date(), until=`${today.getFullYear()}.${pad(today.getMonth()+1)}.${pad(today.getDate())}`;
-  const rows = ko ? [['성명',p.name],['소속',`${p.team}`],['근무지',d?OFFICES[d.o].label:'—'],['고용형태',p.emp],['입사일',p.start.replace(/-/g,'.')],[c.id==='emp'?'재직기간':'근무기간',`${p.start.replace(/-/g,'.')} ~ ${c.id==='emp'?'현재':until}`],['용도',use]]
-                  : [['Name',p.name],['Department',p.team],['Office',d?(d.o==='busan'?'Busan HQ':'Seoul Branch'):'—'],['Employment',p.emp==='정규직'?'Full-time':'Contract'],['Date of Joining',p.start],['Period',`${p.start} ~ ${c.id==='emp'?'Present':ymd(today)}`],['Purpose',use]];
-  let y=440; g.textAlign='left';
-  rows.forEach(([k,v])=>{ g.fillStyle='#F6F8FA'; g.fillRect(150,y,260,78); g.strokeStyle='#C2CAD4'; g.strokeRect(150,y,W-300,78); g.beginPath(); g.moveTo(410,y); g.lineTo(410,y+78); g.stroke();
-    g.fillStyle='#4C5563'; g.font=F(600,26); g.fillText(k,180,y+49); g.fillStyle='#161B22'; g.font=F(500,28); g.fillText(v,440,y+49); y+=78; });
-  g.textAlign='center'; g.fillStyle='#161B22'; g.font=F(500,32);
-  g.fillText(ko?(c.id==='emp'?'위 사람은 당사에 재직 중임을 증명함':'위 사람의 당사 근무 경력을 증명함'):(c.id==='emp'?'This is to certify that the above person is currently employed.':'This is to certify the above period of employment.'), W/2, y+120);
-  g.font=F(600,30); g.fillText(ko?`${today.getFullYear()}년 ${today.getMonth()+1}월 ${today.getDate()}일`:today.toDateString(), W/2, y+220);
-  g.font=F(800,40); g.fillText(ko?'주식회사 더블미디어 대표이사':'DoubleMedia Co., Ltd. CEO', W/2-40, y+330);
-  g.strokeStyle='#D6474E'; g.lineWidth=4; g.strokeRect(W/2+250, y+270, 100, 100); g.fillStyle='#D6474E'; g.font=F(700,22); g.fillText(ko?'전자':'E-SEAL', W/2+300, y+315); if(ko) g.fillText('직인', W/2+300, y+345);
-  g.save(); g.translate(W/2,H/2); g.rotate(-Math.PI/6); g.textAlign='center'; g.fillStyle='rgba(214,71,78,.16)'; g.font=F(800,150); g.fillText('SAMPLE', 0, -40); g.font=F(800,64); g.fillText('데모 · 효력 없음', 0, 70); g.restore();
-  g.textAlign='center'; g.fillStyle='#8A929D'; g.font=F(500,20); g.fillText('인사총무 헬프데스크 해커톤 데모 출력물 — 제출용 사용 불가', W/2, H-110);
-  try{ return cv.toDataURL('image/jpeg', .9); }catch(e){ if(withLogo) return drawCert(c, lang, use, no, false); throw e; }
-}
-async function saveCertPdf(url, filename){
-  if(!url) return;
-  if(!(window.jspdf && window.jspdf.jsPDF)){ toast('PDF 모듈 로드 실패 — 새로고침 후 재시도'); return; }
-  const doc=new window.jspdf.jsPDF({unit:'mm', format:'a4'}); doc.addImage(url,'JPEG',0,0,210,297);
-  await saveFile(filename, doc.output('blob'));
-}
-
 /* ---------- 10 휴가 조회 · 신청 ---------- */
 function entitlement(p){
   const s=new Date(p.start+'T00:00:00'), now=dayAdd(0);
@@ -1467,10 +1417,10 @@ function flowLeave(){
       ${pend?`<li>결재 대기 <b>${pend}일</b></li>`:''}
       ${!en.first&&rem>0&&new Date().getMonth()>=9?`<li>⚠ 연말 소멸 예정 <b>${rem}일</b> — 사용 계획 등록 권장</li>`:''}</ul>
     ${L.hist.length?`<div class="sub" style="margin-top:10px">최근 사용</div><ul class="ul">${L.hist.slice(-3).reverse().map(h=>`<li>${h.label} · ${h.kind} · ${h.days}일</li>`).join('')}</ul>`:''}
-    <div class="sub" style="margin-top:10px">휴가 신청 · 연차 규정 — 회사 게시판에서 확인</div>
-    <div class="btns"><button class="btn sm" data-req>휴가 신청</button><button class="chip sm" data-rule>연차 규정</button></div>`, {wide:true});
+    <div class="sub" style="margin-top:10px">휴가 신청 — 회사 게시판 · 휴가규정 — 네이버웍스 게시판</div>
+    <div class="btns"><button class="btn sm" data-req>휴가 신청</button><button class="chip sm" data-rule>휴가규정</button></div>`, {wide:true});
   b.querySelector('[data-req]').onclick=()=>openBoard('휴가 신청');
-  b.querySelector('[data-rule]').onclick=()=>openBoard('연차 규정');
+  b.querySelector('[data-rule]').onclick=()=>openBoardW('휴가규정');
 }
 /* 휴가 신청 · 연차 규정은 회사 게시판 링크로 안내 (데모: 가상 링크) */
 const BOARD_LINK = {'휴가 신청':'https://board.example.com/doublemedia/leave/new', '연차 규정':'https://board.example.com/doublemedia/rules/annual-leave'};
@@ -1793,7 +1743,7 @@ function adminAppr(){
   const list=(S.apprFilter==='pending'?pend:A).slice().reverse();
   const chip=a=>a.status==='대기'?'<span class="st warn">⚠ 대기</span>':a.status==='승인'?'<span class="st active">승인</span>':'<span class="st" style="background:var(--red-tint);color:var(--red);border:1px solid var(--red-line)">✕ 반려</span>';
   return `<div class="stats">
-      <div class="stat hl"><small>결재 대기</small><b>${pend.length}<span>건</span></b><div class="cap">증명서 원본 · 휴가 · 경조</div></div>
+      <div class="stat hl"><small>결재 대기</small><b>${pend.length}<span>건</span></b><div class="cap">휴가 · 공가 증빙 · 경조</div></div>
       <div class="stat"><small>오늘 처리</small><b>${A.filter(a=>a.done&&a.done.startsWith(today)).length}<span>건</span></b></div>
     <div class="toolbar"><div class="filter"><button data-af="pending" class="${S.apprFilter==='pending'?'on':''}">대기</button><button data-af="all" class="${S.apprFilter==='all'?'on':''}">전체</button></div><span class="sp"></span><span class="sub">승인 · 반려 → 신청자 채팅방 자동 알림 · 휴가는 데모용 대리 결재</span></div>
     ${list.length?list.map(a=>`<div class="tk ${a.status==='대기'?'':'done'}">
@@ -1802,9 +1752,7 @@ function adminAppr(){
       ${a.status==='대기'?`<div class="act"><input data-keep="apm-${a.id}" data-apm="${a.id}" placeholder="신청자 전달 메모 (선택) — 예) 11/12 10시 이후 수령">
         <button class="btn sm line" data-apno="${a.id}">반려</button><button class="btn sm" data-apok="${a.id}">승인</button></div>`
         :`<div class="hist"><span><b>${a.status}</b> ${a.done||''}${a.memo?` — ${esc(a.memo)}`:''}</span></div>`}
-    </div>`).join(''):'<div class="empty">결재 대기 없음</div>'}
-    <h3>증명서 발급 이력</h3><p class="hint">전자직인 PDF 즉시 발급분</p>
-    ${S.certLog.length?`<div class="tablewrap"><table><thead><tr><th>발급번호</th><th>종류</th><th>신청자</th><th>용도</th><th>일시</th></tr></thead><tbody>${S.certLog.slice().reverse().map(c=>`<tr><td class="mono">${c.no}</td><td><b>${c.kind}</b></td><td>${esc(c.by)}<div class="sub">${esc(c.team)}</div></td><td>${esc(c.use)}</td><td class="mono">${c.t}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">발급 이력 없음</div>'}`;
+    </div>`).join(''):'<div class="empty">결재 대기 없음</div>'}`;
 }
 function decide(id, ok, memo){
   const a=S.appr.find(x=>x.id===id); if(!a||a.status!=='대기') return;
@@ -1814,7 +1762,6 @@ function decide(id, ok, memo){
   renderAdmin();
   if(a.by===ME.name){
     let tail='';
-    if(ok&&a.type==='증명서') tail='수령 — 인사총무팀 · 신분증 지참';
     if(ok&&a.type==='공가 증빙') tail='근태 공가 반영 · 연차 차감 없음';
     if(ok&&a.type==='경조품 배송') tail='업체 발주 · 배송 전날 알림';
     if(ok&&a.type==='휴가'&&a.kind==='경조휴가') tail='경조휴가 근태 반영 · 연차 차감 없음';
