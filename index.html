@@ -328,6 +328,9 @@ h3{font-size:16px;font-weight:800;margin:24px 0 4px;letter-spacing:-0.02em}
 .mascot:hover img{transform:translateY(-4px)}
 .m-bub{position:relative;margin-bottom:58px;background:#fff;border:1px solid var(--blue-line);color:var(--blue-ink);font-size:13px;font-weight:700;padding:7px 12px;border-radius:14px 14px 4px 14px;white-space:nowrap}
 .mascot:focus-visible .m-bub{outline:2px solid var(--blue);outline-offset:2px}
+.m-bub{opacity:0;transform:translateX(6px) scale(.96);transform-origin:right bottom;pointer-events:none;transition:opacity .16s var(--ease),transform .16s var(--ease)}
+.mascot:hover .m-bub,.mascot:focus-visible .m-bub{opacity:1;transform:none}
+@media (hover:none){.m-bub{opacity:1;transform:none}}
 .tmi-in{display:flex;flex-direction:column;height:min(860px,100%);padding:16px 18px}
 .tmi-in iframe{flex:1;width:100%;border:1px solid var(--line);border-radius:var(--r-sm);margin-top:12px;background:#f3f6fb}
 @media (max-width:640px){.mascot{right:10px}.mascot img{width:58px;height:80px}.m-bub{margin-bottom:46px;font-size:12px}.tmi-ovl{padding:0}.tmi-in{height:100%;border-radius:0}}
