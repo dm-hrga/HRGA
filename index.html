@@ -280,7 +280,7 @@ h3{font-size:16px;font-weight:800;margin:24px 0 4px;letter-spacing:-0.02em}
 .brule summary::after{content:' ▾'}.brule[open] summary::after{content:' ▴'}
 .brule dl{display:grid;grid-template-columns:44px 1fr;gap:5px 10px;margin:8px 0 0}
 .brule dt{color:var(--ink-3);font-weight:600}.brule dd{margin:0;color:var(--ink-2)}
-.fac .fl{display:grid;gap:6px;font-size:12px;color:var(--ink-3);font-weight:600}
+.fac .fl,.f .fl{display:grid;gap:6px;font-size:12px;color:var(--ink-3);font-weight:600}
 .fac .sf-seg{display:inline-flex;width:fit-content}
 .fchips{display:flex;flex-wrap:wrap;gap:6px}
 .fchips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--ink-2)}
@@ -1497,7 +1497,7 @@ const CONDO = [
   {id:'parent', l:'부모상', sad:true, rel:'부친 / 모친', days:5, money:50, docs:['가족관계증명서','부고장 또는 사망진단서 사본'], wreath:true, post:'부고'},
   {id:'inlaw', l:'배우자 부모상', sad:true, rel:'장인 / 장모 / 시부 / 시모', days:5, money:50, docs:['가족관계증명서','혼인관계증명서','부고장 또는 사망진단서 사본'], wreath:true, post:'부고'},
   {id:'grand', l:'조부모상', sad:true, rel:'친조부 / 친조모 / 외조부 / 외조모', days:3, money:20, docs:['가족관계증명서 (조부모 관계 확인)','부고장 또는 사망진단서 사본'], wreath:true, post:'부고'},
-  {id:'birth', l:'배우자 출산', days:20, money:30, docs:['출생증명서 또는 가족관계증명서'], fruit:true, post:'출산 소식'},
+  {id:'birth', l:'배우자 출산', days:20, money:30, docs:['출생증명서 또는 주민등록등본 (자녀 등재)'], fruit:true, post:'출산 소식'},
   {id:'etc', l:'기타', days:0, money:0, docs:['인사총무팀 안내에 따름'], post:'소식'}
 ];
 const CONDO_STEPS=['접수','확인','지급 · 처리','완료'];
@@ -1526,16 +1526,26 @@ function flowCondo(tid){
         ${c.sad?`<label>고인과의 관계<input name="rel" placeholder="${c.rel}"></label>`:c.fruit?`<label>과일바구니 배송 희망일<input type="date" name="fruit" value="${ymd(dayAdd(3))}" min="${ymd(dayAdd(1))}"></label>`:`<label>예식 시간<input type="time" name="time" value="12:00"></label>`}</div>
       ${c.sad?`<label>빈소 (장례식장 · 호실)<input name="hall" placeholder="예) 부산 ○○병원 장례식장 2호실"></label><div class="two"><label>발인일<input type="date" name="out" value="${ymd(dayAdd(2))}"></label><label>상주 연락처 (선택 · 부고 표기용)<input name="tel" placeholder="010-0000-0000"></label></div>`:''}
       ${c.id.includes('wed')?`<label>예식 장소<input name="hall" placeholder="예) 해운대 ○○웨딩홀 3층"></label>`:''}
-      ${c.fruit?`<label>배송지<select name="addr"><option>자택</option><option>산후조리원</option><option>병원</option></select></label>`:''}
+      ${c.fruit?`<label><span>과일바구니 배송지 <span class="req">필수</span></span><input name="addr" placeholder="예) 부산 해운대구 ○○로 12, 101동 1001호 (자택 · 산후조리원 · 병원)"></label>
+      <div class="fl"><span>증빙 서류 — ${c.docs[0]}</span><div class="photo" style="margin:0"><label class="pick">서류 첨부<input type="file" multiple hidden accept="image/*,.pdf" data-fdoc></label><span class="sub" data-fdn>지금 첨부 또는 30일 이내 보완</span></div></div>`:''}
       <div class="radio"><span>${c.post} 사내 소식 게시판</span><label><input type="radio" name="post" value="1" ${c.sad?'':'checked'}>게시</label><label><input type="radio" name="post" value="0" ${c.sad?'checked':''}>게시 안 함</label></div>
       ${c.wreath?`<div class="radio"><span>회사 조화</span><label><input type="radio" name="wreath" value="받음" checked>받음</label><label><input type="radio" name="wreath" value="사양">정중히 사양</label></div>`:''}
-      <button class="btn" type="submit">접수 · 대표이사 · 인사총무팀 알림</button></form>`, {wide:true});
+      <div class="err" data-err></div>
+      <button class="btn" type="submit">접수 · 대표이사 · 인사총무팀 알림</button></form>
+    <div class="btns"><button type="button" class="chip sm" data-rg>경조 관련 규정 · 네이버웍스</button></div>`, {wide:true});
   const f=b.querySelector('[data-cd]'), E=n=>f.elements[n]?f.elements[n].value:'';
+  b.querySelector('[data-rg]').onclick=()=>openBoardW('경조 관련 규정');
+  f.addEventListener('input',()=>{ f.querySelector('[data-err]').innerHTML=''; });
+  let fdocs=[]; const fd=b.querySelector('[data-fdoc]');
+  if(fd) fd.onchange=e=>{ fdocs=[...e.target.files].map(x=>x.name); b.querySelector('[data-fdn]').textContent=fdocs.length?`첨부 ${fdocs.length}건 — ${fdocs.join(' · ')}`:'지금 첨부 또는 30일 이내 보완'; };
   f.onsubmit=e=>{ e.preventDefault();
+    if(c.fruit && !E('addr').trim()){ f.querySelector('[data-err]').innerHTML=`<div class="band danger">${mk('no','✕')}<div>과일바구니 배송지 주소 입력 필요</div></div>`; f.elements.addr.focus(); return; }
+    f.querySelector('[data-err]').innerHTML='';
     const en={id:'C-'+(L.condoSeq++), type:c.id, l:c.l, by:ME.name, team:ME.team, date:E('date'), rel:E('rel'), hall:E('hall'), out:E('out'), tel:E('tel'), time:E('time'), fruit:E('fruit'), addr:E('addr'),
-      post:E('post')==='1', posted:false, wreath:E('wreath')||null, wreathSent:false, docs:[], step:0, t:stamp()};
+      post:E('post')==='1', posted:false, wreath:E('wreath')||null, wreathSent:false, docs:[...fdocs], step:0, t:stamp()};
     L.condo.push(en); renderAdmin(); ping('life');
     f.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
+    b.querySelectorAll('[data-fdoc]').forEach(x=>x.disabled=true);
     me(`${c.l} 접수`);
     botLater(()=>condoDone(en), 500);
   };
@@ -1555,10 +1565,11 @@ function condoDone(en){
       ${c.wreath?`<dt>조화</dt><dd>${en.wreath==='받음'?`빈소 발송 · ${esc(en.hall||'빈소 확인 후')}`:'사양'}</dd>`:''}
       ${c.fruit?`<dt>과일바구니</dt><dd>${md(en.fruit)} 배송 · ${esc(en.addr)} · 즉시 수령 불필요</dd>`:''}</dl>
     <div class="sub" style="margin-top:10px">제출 서류 · 발생일로부터 30일 이내</div>
-    <ul class="cl">${c.docs.map(d=>`<li><label><input type="checkbox" disabled><div><span>${d}</span></div></label></li>`).join('')}</ul>
-    <div class="photo"><label class="pick">서류 첨부<input type="file" multiple hidden data-docs></label><span class="sub" data-dn>나중에 첨부 가능 · 경조사 접수 메뉴</span></div>
+    <ul class="cl">${c.docs.map((d,i)=>`<li><label class="${i<en.docs.length?'done':''}"><input type="checkbox" disabled ${i<en.docs.length?'checked':''}><div><span>${d}</span></div></label></li>`).join('')}</ul>
+    <div class="photo"><label class="pick">서류 ${en.docs.length?'추가 ':''}첨부<input type="file" multiple hidden data-docs></label><span class="sub" data-dn>${en.docs.length?`첨부 ${en.docs.length}건 — ${esc(en.docs.join(' · '))}`:'나중에 첨부 가능 · 경조사 접수 메뉴'}</span></div>
     ${en.post?`<div class="sub" style="margin-top:12px">${c.post} 게시 미리보기 · 인사총무팀 검토 후 게시</div><pre class="obit">${esc(obitText(en))}</pre>`:`<div class="sub" style="margin-top:12px">${c.post} 게시 안 함 — 대표이사 · 인사총무팀만 공유</div>`}
-    <div class="btns">${c.days?`<button type="button" class="btn sm" data-lv>경조휴가 ${c.days}일 결재 요청</button>`:''}<button type="button" class="chip sm" data-q>추가 문의</button></div>`, {wide:true});
+    <div class="btns">${c.days?`<button type="button" class="btn sm" data-lv>경조휴가 ${c.days}일 결재 요청</button>`:''}<button type="button" class="chip sm" data-rg>경조 관련 규정 · 네이버웍스</button><button type="button" class="chip sm" data-q>추가 문의</button></div>`, {wide:true});
+  b.querySelector('[data-rg]').onclick=()=>openBoardW('경조 관련 규정');
   b.querySelector('[data-docs]').onchange=e=>{ const fs=[...e.target.files].map(x=>x.name); en.docs.push(...fs); b.querySelector('[data-dn]').textContent=`첨부 ${en.docs.length}건 — ${en.docs.join(' · ')}`; b.querySelectorAll('.cl input').forEach((x,i)=>x.checked=i<en.docs.length); renderAdmin(); };
   const lv=b.querySelector('[data-lv]'); if(lv) lv.onclick=()=>{ lv.disabled=true;
     const days=[]; const d=new Date(en.date+'T00:00:00'); while(days.length<c.days){ if(isWork(d)) days.push(ymd(d)); d.setDate(d.getDate()+1); }
@@ -1569,10 +1580,11 @@ function condoDone(en){
 function flowFruit(){
   const b=bot(`<div class="k">GIFT</div><div class="h">출산 축하 과일바구니 · 배송일 지정</div><div class="sub">즉시 수령 필수 아님 · 출산일 기준 30일 이내 원하는 날짜</div>
     <form class="f" data-fr><div class="two"><label>출산일<input type="date" name="b" value="${ymd(dayAdd(-2))}"></label><label>배송 희망일<input type="date" name="d" value="${ymd(dayAdd(5))}" min="${ymd(dayAdd(1))}"></label></div>
-      <div class="two"><label>배송지<select name="a"><option>자택</option><option>산후조리원</option><option>병원</option></select></label><label>수령인<input name="r" value="${ME.name}"></label></div>
+      <div class="two"><label>배송지 주소<input name="a" placeholder="예) 부산 해운대구 ○○로 12, 101동 1001호"></label><label>수령인<input name="r" value="${ME.name}"></label></div>
       <div class="err" data-err></div><button class="btn" type="submit">배송일 지정</button></form>`, {wide:true});
   const f=b.querySelector('[data-fr]');
   f.onsubmit=e=>{ e.preventDefault(); const B=f.elements.b.value, D=f.elements.d.value, lim=ymd(new Date(new Date(B+'T00:00:00').getTime()+30*86400000));
+    if(!f.elements.a.value.trim()){ f.querySelector('[data-err]').innerHTML=`<div class="band danger">${mk('no','✕')}<div>배송지 주소 입력 필요</div></div>`; return; }
     if(D>lim){ f.querySelector('[data-err]').innerHTML=`<div class="band danger">${mk('no','✕')}<div>출산일 기준 30일 초과 — ${md(lim)}까지 지정 가능</div></div>`; return; }
     newAppr('경조품 배송', `출산 축하 과일바구니 · ${md(D)} 배송`, `${f.elements.a.value} · 수령인 ${f.elements.r.value} · 출산일 ${md(B)}`);
     f.querySelectorAll('input,select,button').forEach(x=>x.disabled=true); me(`과일바구니 ${md(D)} 배송`);
