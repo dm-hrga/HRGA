@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>월요일 TMI 봇 · 시연</title>
+<title>구성원 TMI 봇 · 시연</title>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--sub:#667085;--line:#e4e7ee;--main:#4f6bed;--main-t:#fff;--soft:#eef1ff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -204,7 +204,7 @@ select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius
 <div class="wrap">
 
 <div id="login" class="card">
-  <h1>월요일 TMI 봇 ☀️</h1>
+  <h1>구성원 TMI 봇 ☀️</h1>
   <p class="sub">시연용 페이지입니다. 아이디와 비밀번호를 입력해 주세요.</p>
   <input id="uid" placeholder="아이디" autocomplete="off">
   <input id="pw" type="password" placeholder="비밀번호" autocomplete="off">
@@ -317,7 +317,7 @@ function pickQ(){
   curSug = false; curBalK = -1; curQk = bi; curQ = QUESTIONS[bi % QUESTIONS.length]; bi++; return curQ;
 }
 function botAsk(){ if(qi%2===1){ askBal(); return; }
-  addMsg("bot", "☀️ 월요일 TMI 타임!\n이번 주 질문이에요 👉 " + pickQ() + "\n\n편하게 답장해 주세요. 답하기 싫으면 ‘패스’라고 보내주세요.");
+  addMsg("bot", "☀️ 구성원 TMI 타임!\n이번 주 질문이에요 👉 " + pickQ() + "\n\n편하게 답장해 주세요. 답하기 싫으면 ‘패스’라고 보내주세요.");
 }
 function login(){
   if ($("uid").value === DEMO_ID && $("pw").value === DEMO_PW){
@@ -488,7 +488,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function
   g('chat').insertAdjacentHTML('beforebegin', '<div class="sec">참여하기</div>');
   g('quiz').insertAdjacentHTML('beforebegin', '<div class="sec">함께 놀기</div>');
   g('sug').insertAdjacentHTML('beforebegin', '<div class="sec">제안</div>');
-  tb.insertAdjacentHTML('afterbegin', '<div class="brand"><span class="bl">TMI</span><div><b>월요일 TMI 봇</b><span>소개·참여·시연 프로젝트</span></div></div>');
+  tb.insertAdjacentHTML('afterbegin', '<div class="brand"><span class="bl">TMI</span><div><b>구성원 TMI 봇</b><span>소개·참여·시연 프로젝트</span></div></div>');
   $('menu').onclick = function(){ tb.classList.toggle('open'); };
 })();
 (function(){
