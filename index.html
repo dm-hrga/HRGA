@@ -340,6 +340,19 @@ h3{font-size:16px;font-weight:800;margin:24px 0 4px;letter-spacing:-0.02em}
 .tk .act .btn{white-space:nowrap}
 body[data-role="admin"] .chathead .botav{display:none}
 .chathead .row1 b{white-space:nowrap}
+.ntc{border:1px solid var(--line);border-radius:var(--r-sm);margin-top:8px;background:var(--bg)}
+.ntc.imp{border-color:#f3b4b4}
+.ntc summary{display:flex;align-items:center;gap:6px;padding:10px 12px;cursor:pointer;list-style:none;font-size:13.5px}
+.ntc summary::-webkit-details-marker{display:none}.ntc summary .sp{flex:1}
+.ntc summary b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ntb{padding:0 12px 12px;font-size:13px;color:var(--ink-2);line-height:1.6}
+.nd{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none}
+.ntag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-right:4px;flex:none}
+.ntag.s-all{background:var(--chip-bg);color:var(--ink-2)}.ntag.s-busan{background:var(--blue-tint);color:var(--blue-ink)}.ntag.s-seoul{background:#efeaff;color:#5b3fd9}
+.ncomp{border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;margin:0 0 16px;background:var(--bg-soft);display:grid;gap:8px}
+.ncomp input,.ncomp textarea{border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 11px;font:inherit;font-size:13.5px;background:var(--bg);resize:vertical}
+.ncopt{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ncopt .sp{flex:1}
+.tk.nadm.r-본사{border-left:4px solid var(--blue)}.tk.nadm.r-지사{border-left:4px solid #7c5cff}.tk.nadm.r-전체{border-left:4px solid var(--ink-3)}
 .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s var(--ease);z-index:20;max-width:90vw}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -714,6 +727,12 @@ const FAQ_CHIPS = ['연차 이월','결혼 경조금','창립기념일 쉬나요
 
 function freshState(){
   return {
+    notices:[
+      {id:'N-104', scope:'all', imp:true, title:'12월 연말 조기퇴근 · 종무식 안내', body:'12/24(목) 16시 조기퇴근 · 12/30(수) 16시 종무식 (본사 42층 · 지사 온라인 중계) · 종무식 후 조기퇴근', t:ymd(dayAdd(-1)), notify:true, reads:29},
+      {id:'N-103', scope:'seoul', imp:true, title:'지사 지하1층 주차장 출차 게이트 점검', body:'11/21(금) 10–12시 점검 · 점검 시간 출차 불가 · 외부 미팅은 대중교통 이용 권장', t:ymd(dayAdd(-1)), notify:true, reads:5},
+      {id:'N-102', scope:'busan', imp:false, title:'본사 34층 탕비실 정수기 교체', body:'11/24(월) 오전 교체 작업 · 9–11시 34층 정수기 사용 불가 · 42층 이용', t:ymd(dayAdd(-2)), notify:true, reads:18},
+      {id:'N-101', scope:'all', imp:false, title:'하반기 법정의무교육 이수 마감 11/30', body:'성희롱 예방 · 개인정보 · 장애인 인식 · 직장 내 괴롭힘 4종 · 미이수 시 과태료 · 교육 링크 — 네이버웍스 게시판', t:ymd(dayAdd(-6)), notify:true, reads:33}
+    ], noticeSeq:105, noticeRead:{}, noticeScope:'all',
     tickets:[
       {id:'F-1043', floor:'지사 지하1층', spot:'주차장 출입 게이트', type:'시설 파손·수리', desc:'출차 게이트 차단기 안 올라감 · 출입 불가', photo:null, by:'한소윤', team:'브랜드마케팅팀', status:0, pri:'긴급', assignee:'지사 박지우', hist:[{s:0,t:'11/19 08:52'}]},
       {id:'F-1042', floor:'지사 4층', spot:'라운지', type:'냉난방·환기', desc:'오후마다 너무 더움 · 온도 설정 방법 문의', photo:null, by:'오지민', team:'뉴비즈팀', status:1, pri:'도움', assignee:'지사 박지우', hist:[{s:0,t:'11/18 14:10'},{s:1,t:'11/18 15:02'}]},
@@ -756,7 +775,6 @@ function freshState(){
     ], resvSeq:910,
     
     appr:[
-      {id:'A-0202', type:'휴가', title:'연차 · 11/20(금) · 1일', detail:'개인 사유 · 승인자 플랫폼운영팀 팀장', by:'박민아', team:'플랫폼운영팀', t:'11/10 10:15', status:'대기', days:1, dates:['2026-11-20'], kind:'연차', label:'11/20(금)'},
     ], apprSeq:204, apprFilter:'pending',
     leave:{
       '정우진':{used:9, hist:[{label:'8/14(금)',kind:'연차',days:1,dates:['2026-08-14']},{label:'10/2(금)',kind:'연차',days:1,dates:['2026-10-02']},{label:'10/23(금)',kind:'오후 반차',days:0.5,dates:['2026-10-23']}]},
@@ -764,10 +782,10 @@ function freshState(){
       '한소윤':{used:6, hist:[{label:'9/25(금)',kind:'연차',days:1,dates:['2026-09-25']}]},
       '오지민':{used:1, hist:[{label:'10/30(금)',kind:'연차',days:1,dates:['2026-10-30']}]}
     },
-    tab:'fac', facFilter:'all', facRegion:'all', newIds:new Set()
+    tab:'notice', facFilter:'all', facRegion:'all', newIds:new Set()
   };
 }
-const staffList = () => [...PEOPLE.map(p=>({name:p.name, team:p.team})), ...DIR.filter(d=>!PEOPLE.some(p=>p.name===d[0])).map(d=>({name:d[0], team:d[1]}))];
+const staffList = () => [...PEOPLE.map(p=>({name:p.name, team:p.team})), ...DIR.filter(d=>!PEOPLE.some(p=>p.name===d.n)).map(d=>({name:d.n, team:d.t}))];
 function bookRow(p, id, why, t){
   const y=Y24[id];
   return {name:p.name, team:p.team, goods:id, link:y24url(id), title:y.t, author:y.a, pub:y.p, isbn:y.isbn, list:y.list, sale:y.sale, why, t, status:'승인'};
@@ -874,6 +892,7 @@ const say = (label, fn) => { me(label); botLater(fn); };
 /* Lucide icons (ISC) — inline */
 const ICON={"book-open": "<svg class=\"lucide lucide-book-open\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5v16\"/> <path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"/>", "door-open": "<svg class=\"lucide lucide-door-open\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 21H2\"/> <path d=\"M10 3H7a2 2 0 00-2 2v16\"/> <path d=\"M14 12h.01\"/> <path d=\"M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z\"/> <path d=\"M22 21h-3\"/>", "package": "<svg class=\"lucide lucide-package\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/> <path d=\"M12 22V12\"/> <polyline points=\"3.29 7 12 12 20.71 7\"/> <path d=\"m7.5 4.27 9 5.15\"/>", "file-check": "<svg class=\"lucide lucide-file-check\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"m9 15 2 2 4-4\"/>", "receipt": "<svg class=\"lucide lucide-receipt\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 17V7\"/> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>", "heart-handshake": "<svg class=\"lucide lucide-heart-handshake\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\"/>", "calendar-days": "<svg class=\"lucide lucide-calendar-days\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/> <path d=\"M8 13h.01\"/> <path d=\"M12 13h.01\"/> <path d=\"M16 13h.01\"/> <path d=\"M8 17h.01\"/> <path d=\"M12 17h.01\"/> <path d=\"M16 17h.01\"/>", "stethoscope": "<svg class=\"lucide lucide-stethoscope\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 2v2\"/> <path d=\"M5 2v2\"/> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/> <path d=\"M8 15a6 6 0 0 0 12 0v-3\"/> <circle cx=\"20\" cy=\"10\" r=\"2\"/>", "calendar-clock": "<svg class=\"lucide lucide-calendar-clock\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 14v2.2l1.6 1\"/> <path d=\"M16 2v3\"/> <path d=\"M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338\"/> <path d=\"M3 9h5.859\"/> <path d=\"M8 2v3\"/> <circle cx=\"16\" cy=\"16\" r=\"6\"/>", "scroll-text": "<svg class=\"lucide lucide-scroll-text\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 12h-5\"/> <path d=\"M15 8h-5\"/> <path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>", "wrench": "<svg class=\"lucide lucide-wrench\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>", "user-search": "<svg class=\"lucide lucide-user-search\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "graduation-cap": "<svg class=\"lucide lucide-graduation-cap\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "map-pin": "<svg class=\"lucide lucide-map-pin\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "layout-grid": "<svg class=\"lucide lucide-layout-grid\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>"};
 Object.assign(ICON,{
+  'megaphone':'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
   'coffee':'<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
   'smile':'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/>',
   'user-pen':'<path d="M11.5 15H7a4 4 0 0 0-4 4v2"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="7" r="4"/>',
@@ -898,6 +917,7 @@ const TILES = [
   {id:'reg', l:'규정 · FAQ', g:'문의 · 헬프', ic:'scroll-text', f:()=>flowRegMenu(), st:()=>null},
   {id:'fac', l:'시설 · 업무환경 헬프', g:'문의 · 헬프', ic:'wrench', f:()=>flowFacility(''), st:()=>{ const n=S.tickets.filter(t=>t.by===ME.name&&t.status<3).length; return n?{t:`요청 ${n}`}:null; }},
   {id:'who', l:'업무 담당자 찾기', g:'문의 · 헬프', ic:'user-search', f:()=>flowWho(), st:()=>null},
+  {id:'notice', l:'공지사항', g:'회사 생활', ic:'megaphone', f:()=>flowNotice(), st:()=>{ const n=myNotices(ME).filter(x=>!noticeRead(ME.name,x.id)).length; return n?{t:`새 공지 ${n}`, al:true, n:1}:null; }},
   {id:'onb', l:'입퇴사 체크리스트', g:'회사 생활', ic:'graduation-cap', f:()=>flowOnboard(), st:()=>{ const p=myLC(); if(!p) return null; const E=lcItems(p,'emp'), d=E.filter(it=>p.done[it.id]).length, late=E.filter(it=>lcLate(it,p)).length; return d<E.length?{t:late?`지연 ${late}`:`${d}/${E.length}`, al:true, n:late?-1:60}:{t:'완료'}; }},
   {id:'works', l:'웍스 프로필 작성', g:'회사 생활', ic:'user-pen', f:()=>showWorks(), st:()=>{ const p=(S.profile||{})[ME.name]; return p?{t:'작성 완료'}:null; }},
   {id:'coffee', l:'인사총무팀 커피챗', g:'회사 생활', ic:'coffee', f:()=>flowCoffee(), st:()=>{ const n=S.appr.filter(a=>a.type==='커피챗'&&a.by===ME.name&&a.status==='대기').length; return n?{t:'확정 대기'}:null; }},
@@ -972,6 +992,7 @@ function detect(t){
   if(/비품|자산|셀리즈|마우스|키보드|모니터\s?암|거치대|헤드셋|멀티탭|필기구/.test(t) && !/고장|수리|깨|안\s?(돼|켜|됨)|교체|파손/.test(t)) return 'supply';
   if(/고장|교체|나갔|구멍|새요|샙니다|누수|막혔|고쳐|수리|전등|형광등|조명|에어컨|히터|냉난방|환기|추워|춥|더워|덥|고무장갑|휴지|종이컵|정수기|프린터|복합기|깨졌|부서|파손|냄새|청소|민원|의자|모니터|책상|소음|시끄|콘센트/.test(t)) return 'fac';
   if(/배치\s?전|C\s?파트/i.test(t) && /기한|언제|내|알림|해야/.test(t) && !/규정|기준/.test(t)) return 'cpart';
+  if(/공지/.test(t)) return 'notice';
   if(/커피\s?챗|커피\s?(한\s?잔|마시)|티타임/.test(t)) return 'coffee';
   if(/TMI|티엠아이/i.test(t)) return 'tmi';
   if(/웍스\s?프로필|프로필\s?(작성|입력|수정)|메신저\s?담당|담당\s?업무\s?(작성|입력|등록)/.test(t)) return 'works';
@@ -985,7 +1006,7 @@ function handle(t){
   me(t);
   const it=detect(t);
   if(it==='y24'){ verifyLink(t); return; }
-  const route=()=>({condoIntro, condo:()=>flowCondo(condoType(t)), trip:flowTrip, checkup:flowCheckup, who:()=>flowWho(t), dday:flowDday, cal:flowCal, cpart:flowCpart, coffee:flowCoffee, works:showWorks, car:()=>flowRoom({kind:'car', ...parseRoomQuery(t)}), tmi:()=>{ bot('<div class="h">구성원 TMI 열기</div>'); openTmi(); }, cert:()=>flowCert(/경력/.test(t)?'car':/원천/.test(t)?'tax':'emp'), leave:flowLeave, supply:()=>flowSupply(), room:()=>flowRoom(parseRoomQuery(t)), seat:()=>flowSeat(seatIntent(t)||{}), book:()=>flowBook(), mytk:flowMyTickets, onb:flowOnboard, fac:()=>flowFacility(t), reg:()=>flowRegAnswer(t)})[it]();
+  const route=()=>({condoIntro, condo:()=>flowCondo(condoType(t)), trip:flowTrip, checkup:flowCheckup, who:()=>flowWho(t), dday:flowDday, cal:flowCal, notice:()=>flowNotice(), cpart:flowCpart, coffee:flowCoffee, works:showWorks, car:()=>flowRoom({kind:'car', ...parseRoomQuery(t)}), tmi:()=>{ bot('<div class="h">구성원 TMI 열기</div>'); openTmi(); }, cert:()=>flowCert(/경력/.test(t)?'car':/원천/.test(t)?'tax':'emp'), leave:flowLeave, supply:()=>flowSupply(), room:()=>flowRoom(parseRoomQuery(t)), seat:()=>flowSeat(seatIntent(t)||{}), book:()=>flowBook(), mytk:flowMyTickets, onb:flowOnboard, fac:()=>flowFacility(t), reg:()=>flowRegAnswer(t)})[it]();
   NAV.push({label:t.length>14?t.slice(0,14)+'…':t, fn:route}); updBack();
   botLater(route);
 }
@@ -1469,7 +1490,7 @@ const HOLIDAYS = ['2026-12-25','2027-01-01','2027-02-16','2027-02-17','2027-02-1
 const isWork = d => d.getDay()%6!==0 && !HOLIDAYS.includes(ymd(d));
 function newAppr(type, title, detail, extra={}){
   const a={id:'A-'+(S.apprSeq++), type, title, detail, by:ME.name, team:ME.team, t:stamp(), status:'대기', ...extra};
-  S.appr.push(a); renderAdmin(); ping('appr'); return a;
+  S.appr.push(a); renderAdmin(); ping('life'); return a;
 }
 
 /* ---------- 07 회의실 예약 — 실제 예약은 사내 캘린더 예약 링크 (데모: 가상 링크) ---------- */
@@ -1545,17 +1566,14 @@ function flowLeave(){
   const b=bot(`<div class="k">LEAVE</div><div class="h">${ME.name} 님 연차 · 잔여 <em>${rem}일</em></div>
     <div class="prog"><div class="bar"><i style="width:${en.total?L.used/en.total*100:0}%"></i></div><b>${L.used}</b>/ ${en.total}일 사용</div>
     <ul class="ul">${en.first?`<li>입사 1년 미만 — 매월 개근 시 1일 발생 · 다음 발생 <b>${mdLabel(en.next)}</b></li>`:`<li>올해 부여 <b>${en.total}일</b> · 12/31 미사용분 소멸</li>`}
-      ${pend?`<li>결재 대기 <b>${pend}일</b></li>`:''}
       ${!en.first&&rem>0&&new Date().getMonth()>=9?`<li>⚠ 연말 소멸 예정 <b>${rem}일</b> — 사용 계획 등록 권장</li>`:''}</ul>
     ${L.hist.length?`<div class="sub" style="margin-top:10px">최근 사용</div><ul class="ul">${L.hist.slice(-3).reverse().map(h=>`<li>${h.label} · ${h.kind} · ${h.days}일</li>`).join('')}</ul>`:''}
-    <div class="sub" style="margin-top:10px">휴가 신청 — 회사 게시판 · 휴가규정 — 네이버웍스 게시판</div>
+    <div class="sub" style="margin-top:10px">휴가 신청 · 승인 — 네이버웍스 근태 · 잔여 연차는 매일 동기화</div>
     <div class="btns"><button class="btn sm" data-req>휴가 신청</button><button class="chip sm" data-rule>휴가규정</button></div>`, {wide:true});
-  b.querySelector('[data-req]').onclick=()=>openBoard('휴가 신청');
+  b.querySelector('[data-req]').onclick=()=>WORKS_SOON('휴가 신청');
   b.querySelector('[data-rule]').onclick=()=>openBoardW('휴가규정');
 }
-/* 휴가 신청 · 연차 규정은 회사 게시판 링크로 안내 (데모: 가상 링크) */
-const BOARD_LINK = {'휴가 신청':'https://board.example.com/doublemedia/leave/new', '연차 규정':'https://board.example.com/doublemedia/rules/annual-leave'};
-function openBoard(k){ toast(`데모 — 회사 게시판 「${k}」 링크 연결 위치`); }
+/* 휴가 신청 · 승인 — 네이버웍스 근태 (데모: 연결 예정) */
 /* ---------- 생활 데이터 (예시 · 오늘 기준 상대 날짜) ---------- */
 const mmdd = d => `${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const md = ds => { const d=new Date(ds+'T00:00:00'); return `${d.getMonth()+1}/${d.getDate()}`; };
@@ -1602,9 +1620,10 @@ function reminders(p){
   const rm=S.calRemind||{};
   CO_CAL.forEach(e=>{ const n=ddays(e.d); if(n>=0 && n<=7 && rm['co-'+e.d+e.c]!==false) out.push({k:'co', t:e.t, s:`회사 일정 · ${md(e.d)} · ${e.s}`, n, act:['회사 일정', ()=>flowCal()]}); });
   const cp=cpartDue(p); if(cp && ddays(cp.due)<=120) out.push({k:'cchk', t:cp.t, s:cp.s, n:ddays(cp.due), act:['검진 안내', ()=>flowCpart()]});
+  myNotices(p).filter(x=>x.imp&&!noticeRead(p.name,x.id)).forEach(x=>out.push({k:'notice', tag:'공지', t:x.title, s:`${SCOPE_L[x.scope]} 공지 · ${md(x.t)}`, n:-999, act:['공지 보기', ()=>flowNotice(x.id)]}));
   return out.sort((a,b)=>(a.n??999)-(b.n??999));
 }
-const remRow = (r,i) => `<li class="rem"><div class="rt">${r.n!=null?ddChip(r.n):'<span class="dd">할 일</span>'}<div><b>${r.t}</b><span class="sub">${esc(r.s)}</span></div></div>${r.act?`<button type="button" class="btn sm soft" data-ra="${i}">${r.act[0]}</button>`:''}</li>`;
+const remRow = (r,i) => `<li class="rem"><div class="rt">${r.tag?`<span class="dd hot">${r.tag}</span>`:r.n!=null?ddChip(r.n):'<span class="dd">할 일</span>'}<div><b>${r.t}</b><span class="sub">${esc(r.s)}</span></div></div>${r.act?`<button type="button" class="btn sm soft" data-ra="${i}">${r.act[0]}</button>`:''}</li>`;
 function wireRem(b, list){ b.querySelectorAll('[data-ra]').forEach(x=>x.onclick=()=>{ const r=list[+x.dataset.ra]; nav(r.act[0], r.act[1]); }); }
 function welcome(){
   const rs=reminders(ME), top=rs.slice(0,3);
@@ -1740,8 +1759,61 @@ function flowCoffee(){
   f.onsubmit=e=>{ e.preventDefault(); const memo=f.elements.memo.value.trim();
     const a={id:'A-0'+(S.apprSeq++), type:'커피챗', title:`${wd(sel.d)} ${sel.tm} · ${sel.pl}`, detail:`${sel.tp}${memo?` · “${memo}”`:''} · 희망 상대 ${sel.who}`, by:ME.name, team:ME.team, t:stamp(), status:'대기', date:sel.d, who:sel.who};
     S.appr.push(a); f.querySelectorAll('input,button').forEach(x=>x.disabled=true); b.querySelectorAll('[data-cc] button').forEach(x=>x.disabled=true);
-    me('커피챗 신청'); botLater(()=>{ bot(`<div class="h">${mk('ok','✓')} 커피챗 신청 · ${a.title}</div><div class="sub">인사총무팀 확정 시 이 채팅방 알림 · 내 일정 자동 등록</div>`); renderAdmin(); ping('appr'); });
+    me('커피챗 신청'); botLater(()=>{ bot(`<div class="h">${mk('ok','✓')} 커피챗 신청 · ${a.title}</div><div class="sub">인사총무팀 확정 시 이 채팅방 알림 · 내 일정 자동 등록</div>`); renderAdmin(); ping('life'); });
   };
+}
+
+/* ---------- 공지사항 — 전체 · 본사 · 지사 대상별 안내 · 알림 ---------- */
+const SCOPE_L = {all:'전체', busan:'본사', seoul:'지사'};
+const officeOf = name => (dirOf(name)||{}).o || 'busan';
+const myNotices = p => S.notices.filter(x=>x.scope==='all'||x.scope===officeOf(p.name)).sort((a,b)=>b.t.localeCompare(a.t)||b.id.localeCompare(a.id));
+const noticeRead = (n,id) => (S.noticeRead[n]||[]).includes(id);
+const markRead = (n,id) => { const r=(S.noticeRead[n]=S.noticeRead[n]||[]); if(!r.includes(id)){ r.push(id); renderAdmin(); } };
+const headcount = o => { const all=staffList(); return o==='all'?all.length:all.filter(x=>officeOf(x.name)===o).length; };
+const noticeCard = (x, open) => `<details class="ntc ${x.imp?'imp':''}" data-nt="${x.id}" ${open?'open':''}><summary>
+    <span class="ntag s-${x.scope}">${SCOPE_L[x.scope]}</span>${x.imp?'<span class="pri urg">중요</span>':''}<b>${esc(x.title)}</b>${noticeRead(ME.name,x.id)?'':'<i class="nd" aria-label="안 읽음"></i>'}<span class="sp"></span><span class="sub">${md(x.t)}</span></summary>
+    <div class="ntb">${esc(x.body)}</div></details>`;
+function flowNotice(openId){
+  const mine=myNotices(ME), o=officeOf(ME.name), un=mine.filter(x=>!noticeRead(ME.name,x.id)).length;
+  const b=bot(`<div class="k">NOTICE</div><div class="h">공지사항 · ${SCOPE_L[o]} 근무${un?` · 안 읽음 ${un}건`:''}</div>
+    <div class="sub">전체 공지 + ${SCOPE_L[o]} 공지 · 새 공지는 이 채팅방과 메신저로 알림</div>
+    <div data-nl>${mine.length?mine.map(x=>noticeCard(x, x.id===openId)).join(''):'<div class="empty">공지 없음</div>'}</div>`, {wide:true});
+  b.querySelectorAll('[data-nt]').forEach(d=>{ const mark=()=>{ markRead(ME.name,d.dataset.nt); const nd=d.querySelector('.nd'); if(nd) nd.remove(); };
+    d.addEventListener('toggle',()=>{ if(d.open) mark(); }); if(d.open) mark(); });
+}
+function adminNotice(){
+  const N=S.notices.slice().sort((a,b)=>b.t.localeCompare(a.t)||b.id.localeCompare(a.id)), sc=S.noticeScope;
+  return `<div class="ncomp"><div class="toolbar" style="margin:0 0 10px"><b>공지 작성</b><span class="sub">· 대상 근무지 직원에게만 노출 · 알림</span></div>
+      <div class="filter rg" data-nsc>${[['all','전체'],['busan','본사'],['seoul','지사']].map(([k,l])=>`<button type="button" data-ns="${k}" class="${sc===k?'on':''} ${k!=='all'?'r-'+l:''}">${l} · ${headcount(k)}명</button>`).join('')}</div>
+      <input data-keep="nt-title" data-nf="title" placeholder="제목 — 예) 본사 34층 정수기 교체 안내" aria-label="공지 제목">
+      <textarea data-keep="nt-body" data-nf="body" rows="3" placeholder="내용 — 일시 · 장소 · 영향 · 문의처" aria-label="공지 내용"></textarea>
+      <div class="ncopt"><label class="sw"><input type="checkbox" data-nf="imp"><span></span>중요 공지 · 오늘의 알림 상단 고정</label>
+        <label class="sw"><input type="checkbox" data-nf="notify" checked><span></span>알림 발송 · 헬프데스크 · 메신저</label><span class="sp"></span>
+        <button class="btn sm" data-npost>${SCOPE_L[sc]} 공지 등록</button></div></div>
+    <div class="stats">${['all','busan','seoul'].map(k=>`<div class="stat"><small>${SCOPE_L[k]} 공지</small><b>${S.notices.filter(x=>x.scope===k).length}<span>건</span></b><div class="cap">대상 ${headcount(k)}명</div></div>`).join('')}</div>
+    <h3>공지 목록</h3><p class="hint">읽음 수 — 데모 예시 · 다시 알림은 안 읽은 직원에게만</p>
+    ${N.map(x=>{ const tot=headcount(x.scope), rd=Math.min(tot,(x.reads||0)+Object.values(S.noticeRead).filter(r=>r.includes(x.id)).length);
+      return `<div class="tk nadm r-${SCOPE_L[x.scope]}"><div><span class="ntag s-${x.scope}">${SCOPE_L[x.scope]}</span><span class="id">${x.id}</span>${x.imp?'<span class="pri urg">중요</span>':''}${x.notify?'<span class="st new">알림 발송</span>':''}
+        <p class="desc">${esc(x.title)}</p><div class="meta">${esc(x.body)}</div><div class="meta">${md(x.t)} · 읽음 ${rd}/${tot}명</div></div><div></div>
+        <div class="act"><div class="bar" style="flex:1;min-width:120px"><i style="width:${tot?rd/tot*100:0}%"></i></div>
+          <button class="btn sm line" data-nre="${x.id}" ${rd>=tot?'disabled':''}>안 읽은 ${tot-rd}명 다시 알림</button><button class="btn sm line" data-ndel="${x.id}">삭제</button></div></div>`; }).join('')}`;
+}
+function pushNoticeToChat(x){
+  if(!(x.scope==='all'||x.scope===officeOf(ME.name))) return false;
+  const bb=addRow('staff', `<div class="k">NOTICE · ${SCOPE_L[x.scope]}</div><div class="h">${x.imp?'<span class="pri urg">중요</span> ':''}${esc(x.title)}</div><div class="sub">${esc(x.body)}</div><div class="btns"><button class="chip sm" data-go>공지사항 보기</button></div>`, {who:'인사총무팀', wide:true});
+  bb.querySelector('[data-go]').onclick=()=>say('공지사항', ()=>flowNotice(x.id)); return true;
+}
+function wireNotice(B){
+  B.querySelectorAll('[data-ns]').forEach(x=>x.onclick=()=>{ S.noticeScope=x.dataset.ns; renderAdmin(); });
+  const post=B.querySelector('[data-npost]'); if(post) post.onclick=()=>{ const g=k=>B.querySelector(`[data-nf="${k}"]`);
+    const title=g('title').value.trim(), body=g('body').value.trim(); if(!title||!body){ toast('제목 · 내용 입력 필요'); return; }
+    const x={id:'N-'+(S.noticeSeq++), scope:S.noticeScope, imp:g('imp').checked, title, body, t:ymd(dayAdd(0)), notify:g('notify').checked, reads:0};
+    S.notices.push(x); g('title').value=''; g('body').value=''; renderAdmin();
+    const inChat=x.notify&&pushNoticeToChat(x); if(inChat) notify(`${SCOPE_L[x.scope]} 직원 ${headcount(x.scope)}명 알림 발송`);
+    else toast(`${SCOPE_L[x.scope]} 공지 등록${x.notify?` · ${headcount(x.scope)}명 알림 발송 (데모)`:''}`); };
+  B.querySelectorAll('[data-nre]').forEach(x=>x.onclick=()=>{ const n=S.notices.find(y=>y.id===x.dataset.nre); x.disabled=true; x.textContent='다시 알림 발송됨';
+    if(!noticeRead(ME.name,n.id) && pushNoticeToChat(n)) notify('안 읽은 직원 다시 알림'); else toast(`${n.id} 안 읽은 직원 다시 알림 (데모)`); });
+  B.querySelectorAll('[data-ndel]').forEach(x=>x.onclick=()=>{ S.notices=S.notices.filter(y=>y.id!==x.dataset.ndel); renderAdmin(); toast('공지 삭제'); });
 }
 
 /* ---------- 11 경조사 접수 ---------- */
@@ -1833,13 +1905,10 @@ function condoDone(en){
     <ul class="cl">${c.docs.map((d,i)=>`<li><label class="${i<en.docs.length?'done':''}"><input type="checkbox" disabled ${i<en.docs.length?'checked':''}><div><span>${d}</span></div></label></li>`).join('')}</ul>
     <div class="photo"><label class="pick">서류 ${en.docs.length?'추가 ':''}첨부<input type="file" multiple hidden data-docs></label><span class="sub" data-dn>${en.docs.length?`첨부 ${en.docs.length}건 — ${esc(en.docs.join(' · '))}`:'나중에 첨부 가능 · 경조사 접수 메뉴'}</span></div>
     ${en.post?`<div class="sub" style="margin-top:12px">${c.post} 게시 미리보기 · 인사총무팀 검토 후 게시</div><pre class="obit">${esc(obitText(en))}</pre>`:`<div class="sub" style="margin-top:12px">${c.post} 게시 안 함 — 대표이사 · 인사총무팀만 공유</div>`}
-    <div class="btns">${c.days?`<button type="button" class="btn sm" data-lv>경조휴가 ${c.days}일 결재 요청</button>`:''}<button type="button" class="chip sm" data-rg>경조 관련 규정 · 네이버웍스</button><button type="button" class="chip sm" data-q>추가 문의</button></div>`, {wide:true});
+    <div class="btns">${c.days?`<button type="button" class="btn sm" data-lv>경조휴가 ${c.days}일 신청 · 네이버웍스</button>`:''}<button type="button" class="chip sm" data-rg>경조 관련 규정 · 네이버웍스</button><button type="button" class="chip sm" data-q>추가 문의</button></div>`, {wide:true});
   b.querySelector('[data-rg]').onclick=()=>openBoardW('경조 관련 규정');
   b.querySelector('[data-docs]').onchange=e=>{ const fs=[...e.target.files].map(x=>x.name); en.docs.push(...fs); b.querySelector('[data-dn]').textContent=`첨부 ${en.docs.length}건 — ${en.docs.join(' · ')}`; b.querySelectorAll('.cl input').forEach((x,i)=>x.checked=i<en.docs.length); renderAdmin(); };
-  const lv=b.querySelector('[data-lv]'); if(lv) lv.onclick=()=>{ lv.disabled=true;
-    const days=[]; const d=new Date(en.date+'T00:00:00'); while(days.length<c.days){ if(isWork(d)) days.push(ymd(d)); d.setDate(d.getDate()+1); }
-    newAppr('휴가', `경조휴가 · ${c.l} · ${md(days[0])}–${md(days[days.length-1])} · ${c.days}일`, `${en.id} · 연차 차감 없음`, {days:c.days, dates:days, kind:'경조휴가', label:`${md(days[0])}–${md(days[days.length-1])}`});
-    say('경조휴가 결재 요청', ()=>bot(`<div class="h">경조휴가 결재 요청 · ${c.days}일</div><div class="sub">연차 차감 없음 · 결재함 승인 후 근태 반영</div>`)); };
+  const lv=b.querySelector('[data-lv]'); if(lv) lv.onclick=()=>WORKS_SOON('휴가 신청');
   b.querySelector('[data-q]').onclick=()=>say('추가 문의', ()=>bot('<div class="h">인사총무팀 오세훈 · 내선 1403</div><div class="sub">근무 시간 외 긴급 연락 — 인사총무팀 대표 메신저 채널</div>'));
 }
 function flowFruit(){
@@ -1985,7 +2054,7 @@ function adminLife(){
   ev.sort((a,b)=>a.k-b.k);
   const probs=[...PEOPLE.map(p=>({n:p.name,t:p.team,s:p.start})), ...S.onb.filter(h=>h.ph==='in'&&!PEOPLE.some(p=>p.name===h.name)).map(h=>({n:h.name,t:h.team,s:h.start}))].map(x=>({...x, e:probEnd(x.s), k:ddays(probEnd(x.s))})).filter(x=>x.k>=0).sort((a,b)=>a.k-b.k);
   const trips=Object.entries(L.trips).flatMap(([n,ts])=>ts.filter(t=>t.st!=='제출').map(t=>({n,...t, dl:ymd(new Date(new Date(t.to+'T00:00:00').getTime()+7*86400000))})));
-  return `<div class="stats">
+  return `${apprSection()}<div class="stats">
       <div class="stat hl"><small>경조 진행</small><b>${active.length}<span>건</span></b><div class="cap">접수 → 확인 → 지급 · 처리 → 완료</div></div>
       <div class="stat"><small>30일 내 생일</small><b>${ev.filter(e=>e.g==='생일'&&e.k<=30).length}<span>명</span></b></div>
       <div class="stat"><small>결혼 예정</small><b>${ev.filter(e=>e.g==='결혼 예정').length}<span>명</span></b></div>
@@ -2010,6 +2079,7 @@ function adminLife(){
     ${trips.length?`<div class="tablewrap"><table><thead><tr><th>품의</th><th>이름</th><th>출장</th><th>상태</th><th style="text-align:right">기한</th></tr></thead><tbody>${trips.map(t=>`<tr><td class="mono">${t.id}</td><td><b>${t.n}</b></td><td>${esc(t.place)} · ${md(t.from)}–${md(t.to)}</td><td>${t.st}</td><td class="num">${ddChip(ddays(t.dl))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">미제출 없음</div>'}`;
 }
 function wireLife(B){
+  wireNotice(B);
   B.querySelectorAll('[data-cpn]').forEach(x=>x.onclick=()=>{ const n=x.dataset.cpn, d=cpartDue({name:n});
     if(n===ME.name){ const bb=addRow('staff', `<div class="k">REMINDER</div><div class="h">${d.t} · 기한 ${md(d.due)}</div><div class="sub">${d.s}</div><div class="btns"><button class="chip sm" data-go>검진 안내</button></div>`, {who:'인사총무팀'}); bb.querySelector('[data-go]').onclick=()=>say('검진 안내', flowCpart); notify(`${n} 님 채팅방 알림 발송`); }
     else toast(`${n} 님 ${d.t} 알림 발송 (데모)`); x.disabled=true; x.textContent='발송됨'; });
@@ -2021,10 +2091,11 @@ function wireLife(B){
 }
 
 /* ---------- 인사총무팀 콘솔 ---------- */
-const TABS=[{id:'appr',l:'결재함'},{id:'life',l:'경조·기념일'},{id:'fac',l:'시설·업무환경'},{id:'onb',l:'입퇴사 현황'},{id:'book',l:'도서 신청'},{id:'reg',l:'규정봇'}];
+const TABS=[{id:'notice',l:'공지사항'},{id:'life',l:'경조·기념일'},{id:'fac',l:'시설·업무환경'},{id:'onb',l:'입퇴사 현황'},{id:'book',l:'도서 신청'},{id:'reg',l:'규정봇'}];
 function badge(id){
   if(id==='life') return LF().condo.filter(c=>c.step===0).length;
-  if(id==='appr') return S.appr.filter(a=>a.status==='대기').length;
+  if(id==='life') return LF().condo.filter(c=>c.step===0).length+S.appr.filter(a=>a.status==='대기').length;
+  if(id==='notice') return 0;
   if(id==='fac') return S.tickets.filter(t=>t.status===0).length;
   if(id==='reg') return S.regLog.filter(r=>r.hit===null && !r.answered).length;
   if(id==='book') return S.books.filter(b=>b.fresh).length;
@@ -2040,26 +2111,21 @@ function renderAdmin(){
   const keep={}; document.querySelectorAll('#abody [data-keep]').forEach(i=>keep[i.dataset.keep]=i.value);
   const body=$('#abody'), scroll=body.scrollTop;
   renderTabs();
-  body.innerHTML = ({life:adminLife, appr:adminAppr, fac:adminFac, onb:adminOnb, book:adminBook, reg:adminReg})[S.tab]();
+  body.innerHTML = ({notice:adminNotice, life:adminLife, fac:adminFac, onb:adminOnb, book:adminBook, reg:adminReg})[S.tab]();
   document.querySelectorAll('#abody [data-keep]').forEach(i=>{ if(keep[i.dataset.keep]) i.value=keep[i.dataset.keep]; });
   body.scrollTop=scroll;
   wireAdmin();
 }
-function adminAppr(){
-  const A=S.appr, today=stamp().slice(0,5), pend=A.filter(a=>a.status==='대기');
-  const list=(S.apprFilter==='pending'?pend:A).slice().reverse();
-  const chip=a=>a.status==='대기'?'<span class="st warn">⚠ 대기</span>':a.status==='승인'?'<span class="st active">승인</span>':'<span class="st" style="background:var(--red-tint);color:var(--red);border:1px solid var(--red-line)">✕ 반려</span>';
-  return `<div class="stats">
-      <div class="stat hl"><small>결재 대기</small><b>${pend.length}<span>건</span></b><div class="cap">휴가 · 공가 증빙 · 경조 · 커피챗</div></div>
-      <div class="stat"><small>오늘 처리</small><b>${A.filter(a=>a.done&&a.done.startsWith(today)).length}<span>건</span></b></div>
-    <div class="toolbar"><div class="filter"><button data-af="pending" class="${S.apprFilter==='pending'?'on':''}">대기</button><button data-af="all" class="${S.apprFilter==='all'?'on':''}">전체</button></div><span class="sp"></span><span class="sub">승인 · 반려 → 신청자 채팅방 자동 알림 · 휴가는 데모용 대리 결재</span></div>
-    ${list.length?list.map(a=>`<div class="tk ${a.status==='대기'?'':'done'}">
-      <div><span class="id">${a.id}</span><span class="st new">${a.type}</span> ${chip(a)}${a.by===ME.name?'<span class="tagm">DEMO USER</span>':''}
+/* 결재함 없음 — 인사총무팀 확인이 필요한 요청(공가 증빙 · 과일바구니 · 커피챗)만 경조·기념일 탭 상단에 */
+function apprSection(){
+  const pend=S.appr.filter(a=>a.status==='대기').slice().reverse();
+  if(!pend.length) return '';
+  return `<h3 style="margin-top:0">확인 요청 · ${pend.length}건</h3><p class="hint">공가 증빙 · 과일바구니 · 커피챗 — 확인 · 반려 시 신청자 채팅방 알림</p>
+    ${pend.map(a=>`<div class="tk">
+      <div><span class="id">${a.id}</span><span class="st new">${a.type}</span>${a.by===ME.name?'<span class="tagm">DEMO USER</span>':''}
         <p class="desc">${esc(a.title)}</p><div class="meta">${esc(a.by)} (${esc(a.team)}) · ${a.t} · ${esc(a.detail)}</div></div><div></div>
-      ${a.status==='대기'?`<div class="act"><input data-keep="apm-${a.id}" data-apm="${a.id}" placeholder="신청자 전달 메모 (선택) — 예) 11/12 10시 이후 수령">
-        <button class="btn sm line" data-apno="${a.id}">반려</button><button class="btn sm" data-apok="${a.id}">승인</button></div>`
-        :`<div class="hist"><span><b>${a.status}</b> ${a.done||''}${a.memo?` — ${esc(a.memo)}`:''}</span></div>`}
-    </div>`).join(''):'<div class="empty">결재 대기 없음</div>'}`;
+      <div class="act"><input data-keep="apm-${a.id}" data-apm="${a.id}" placeholder="신청자 전달 메모 (선택)">
+        <button class="btn sm line" data-apno="${a.id}">반려</button><button class="btn sm" data-apok="${a.id}">확인</button></div></div>`).join('')}`;
 }
 function decide(id, ok, memo){
   const a=S.appr.find(x=>x.id===id); if(!a||a.status!=='대기') return;
@@ -2311,7 +2377,6 @@ function wireAdmin(){
     renderAdmin(); toast(`${p.name} 님 대리 신청 · 「${row.title}」${was?` · 기존 「${was.title}」 교체`:''}`);
   };
   const bc=B.querySelector('[data-bclose]'); if(bc) bc.onclick=()=>{ S.bookClosed=true; renderAdmin(); toast(`${campaign().label} 마감 · 엑셀 다운로드 활성`); };
-  B.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{ if(S.apprFilter===b.dataset.af) return; S.apprFilter=b.dataset.af; fadeThrough($('#abody'), renderAdmin); });
   B.querySelectorAll('[data-apok],[data-apno]').forEach(b=>b.onclick=()=>{ const id=b.dataset.apok||b.dataset.apno, inp=B.querySelector(`[data-apm="${id}"]`); decide(id, !!b.dataset.apok, inp?inp.value.trim():''); });
   wireLife(B);
   const bx=B.querySelector('[data-xlsx]'); if(bx) bx.onclick=downloadXlsx;
@@ -2419,7 +2484,7 @@ function startSession(acc){
   chip.title=`헬프데스크 계정 ${acc.id}${CLAUDE_VIEWER&&CLAUDE_VIEWER.name?` · claude.ai ${CLAUDE_VIEWER.name}`:''}`; chip.hidden=false;
   const gate=$('#gate'); document.body.classList.remove('locked');
   if(!gate.hidden && !RM.matches && gate.animate){ const a=gate.animate([{opacity:1},{opacity:0}],{duration:90, easing:EASE_IN, fill:'forwards'}); a.onfinish=()=>{ gate.hidden=true; a.cancel(); fadeIn($('#stage')); fadeIn($('.top')); }; } else gate.hidden=true;
-  S.tab='appr'; checklistBubbles.length=0; NAV=[]; closeMenu(); msgs.innerHTML=''; renderPersona(); welcome(); renderAdmin();
+  S.tab='notice'; checklistBubbles.length=0; NAV=[]; closeMenu(); msgs.innerHTML=''; renderPersona(); welcome(); renderAdmin();
 }
 function logout(){
   try{ sessionStorage.removeItem('hd_session'); }catch(e){}
