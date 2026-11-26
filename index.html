@@ -731,9 +731,9 @@ body[data-role="admin"] .hdpanda{margin-left:8px}body[data-role="admin"] .hdpand
 <script>
 /* ---------- 예시 데이터 — 실제 사내 데이터로 교체 ---------- */
 const PEOPLE = [
-  {name:'김하늘', team:'플랫폼운영팀', emp:'정규직', start:'2026-11-02', tag:'부산 · 신규 입사'},
+  {name:'김하늘', team:'플랫폼운영팀', emp:'정규직', start:rdate(-24), tag:'부산 · 신규 입사'},
   {name:'정우진', team:'서비스기획팀', emp:'정규직', start:'2024-03-04', tag:'부산 · 정규직'},
-  {name:'오지민', part:'C', team:'뉴비즈팀',   emp:'정규직', start:'2026-08-18', tag:'부산 · 수습 종료 임박'},
+  {name:'오지민', part:'C', team:'뉴비즈팀',   emp:'정규직', start:rdate(-82), tag:'부산 · 수습 종료 임박'},
   {name:'한소윤', team:'브랜드마케팅팀', emp:'계약직', start:'2025-06-02', tag:'서울 · 계약직'},
   {name:'정다은', team:'인사총무팀', emp:'정규직', start:'2021-03-02', tag:'부산 · 인사총무 관리자'}
 ];
@@ -881,10 +881,10 @@ function freshState(){
   return {
     notices:[
       {id:'N-104', scope:'all', board:'공지사항', imp:true, title:'12월 연말 조기퇴근 · 종무식 안내', body:'12/24(목) 16시 조기퇴근 · 12/30(수) 16시 종무식 (본사 42층 · 지사 온라인 중계) · 종무식 후 조기퇴근', t:ymd(dayAdd(-1)), notify:true, reads:29},
-      {id:'N-103', scope:'seoul', board:'차량관리규정', imp:true, title:'지사 지하1층 주차장 출차 게이트 점검', body:'11/21(금) 10–12시 점검 · 점검 시간 출차 불가 · 외부 미팅은 대중교통 이용 권장', t:ymd(dayAdd(-1)), notify:true, reads:5},
-      {id:'N-102', scope:'busan', board:'공지사항', imp:false, title:'본사 34층 탕비실 정수기 교체', body:'11/24(월) 오전 교체 작업 · 9–11시 34층 정수기 사용 불가 · 42층 이용', t:ymd(dayAdd(-2)), notify:true, reads:18},
-      {id:'N-101', scope:'all', board:'사규관리규정', imp:false, title:'하반기 법정의무교육 이수 마감 11/30', body:'성희롱 예방 · 개인정보 · 장애인 인식 · 직장 내 괴롭힘 4종 · 미이수 시 과태료 · 교육 링크 — 네이버웍스 게시판', t:ymd(dayAdd(-6)), notify:true, reads:33}
-    ], evalSync:'11/20 12:00',
+      {id:'N-103', scope:'seoul', board:'차량관리규정', imp:true, title:'지사 지하1층 주차장 출차 게이트 점검', body:`${wdK(2)} 10–12시 점검 · 점검 시간 출차 불가 · 외부 미팅은 대중교통 이용 권장`, t:ymd(dayAdd(-1)), notify:true, reads:5},
+      {id:'N-102', scope:'busan', board:'공지사항', imp:false, title:'본사 34층 탕비실 정수기 교체', body:`${wdK(4)} 오전 교체 작업 · 9–11시 34층 정수기 사용 불가 · 42층 이용`, t:ymd(dayAdd(-2)), notify:true, reads:18},
+      {id:'N-101', scope:'all', board:'공지사항', imp:false, title:'연말정산 간소화 자료 사전 점검 안내', body:'1/15 홈택스 간소화 자료 오픈 전 부양가족 · 자료 제공 동의 미리 확인 · 제출 1/15–1/29 · 안내문 — 네이버웍스 게시판', t:ymd(dayAdd(-6)), notify:true, reads:33}
+    ], evalSync:rs(0,'09:00'),
     evalSys:{'박서연':{r1:{self:'작성 중', lead:'대기'}, r2:{self:'미작성', lead:'대기'}},
              '김하늘':{r1:{self:'미작성', lead:'대기'}, r2:{self:'미작성', lead:'대기'}},
              '이준호':{r1:{self:'제출', lead:'대기'}, r2:{self:'미작성', lead:'대기'}},
@@ -893,36 +893,36 @@ function freshState(){
              '오지민':{r1:{self:'제출', lead:'완료'}, r2:{self:'제출', lead:'완료'}}},
     coffeeTaken:[bizDaysAhead(10)[1], bizDaysAhead(10)[4]], noticeSeq:105, noticeRead:{}, noticeScope:'all',
     tickets:[
-      {id:'F-1043', floor:'지사 지하1층', spot:'주차장 출입 게이트', type:'시설 파손·수리', desc:'출차 게이트 차단기 안 올라감 · 출입 불가', photo:null, by:'한소윤', team:'브랜드마케팅팀', status:0, pri:'긴급', assignee:'지사 박지우', seen:null, hist:[{s:0,t:'11/19 08:52'}]},
-      {id:'F-1042', floor:'지사 4층', spot:'라운지', type:'냉난방·환기', desc:'오후마다 너무 더움 · 온도 설정 방법 문의', photo:null, by:'오지민', team:'뉴비즈팀', status:1, pri:'도움', assignee:'지사 박지우', seen:'11/18 15:01', hist:[{s:0,t:'11/18 14:10'},{s:1,t:'11/18 15:02'}]},
-      {id:'F-1041', floor:'본사 34층', spot:'탕비실 싱크대', type:'비품 교체·보충', desc:'고무장갑 구멍 · 교체 요청', photo:null, by:'이준호', team:'개발 그룹', status:2, pri:'요청', assignee:'본사 박정배', seen:'11/09 09:40', hist:[{s:0,t:'11/09 09:12'},{s:1,t:'11/09 09:40'},{s:2,t:'11/09 10:05',m:'오후 비품 입고 후 교체'}]},
-      {id:'F-1040', floor:'본사 42층', spot:'인사총무팀 회의실', type:'전기·조명', desc:'천장 전등 1개 꺼짐', photo:null, by:'박서연', team:'재무회계팀', status:1, pri:'요청', assignee:'본사 박정배', nudge:1, seen:'11/08 16:41', hist:[{s:0,t:'11/08 16:20'},{s:1,t:'11/09 09:02'}]},
-      {id:'F-1039', floor:'본사 34층', spot:'C열 12번 자리', type:'사무가구·업무환경', desc:'의자 높이 조절 레버 고장', photo:null, by:'최민재', team:'영업팀', status:3, pri:'요청', assignee:'본사 박정배', seen:'11/06 11:20', hist:[{s:0,t:'11/06 11:03'},{s:1,t:'11/06 11:20'},{s:2,t:'11/06 13:00'},{s:3,t:'11/06 15:42',m:'의자 교체 완료'}]}
+      {id:'F-1043', floor:'지사 지하1층', spot:'주차장 출입 게이트', type:'시설 파손·수리', desc:'출차 게이트 차단기 안 올라감 · 출입 불가', photo:null, by:'한소윤', team:'브랜드마케팅팀', status:0, pri:'긴급', assignee:'지사 박지우', seen:null, hist:[{s:0,t:rs(-1,'08:52')}]},
+      {id:'F-1042', floor:'지사 4층', spot:'라운지', type:'냉난방·환기', desc:'오후마다 너무 더움 · 온도 설정 방법 문의', photo:null, by:'오지민', team:'뉴비즈팀', status:1, pri:'도움', assignee:'지사 박지우', seen:rs(-2,'15:01'), hist:[{s:0,t:rs(-2,'14:10')},{s:1,t:rs(-2,'15:02')}]},
+      {id:'F-1041', floor:'본사 34층', spot:'탕비실 싱크대', type:'비품 교체·보충', desc:'고무장갑 구멍 · 교체 요청', photo:null, by:'이준호', team:'개발 그룹', status:2, pri:'요청', assignee:'본사 박정배', seen:rs(-11,'09:40'), hist:[{s:0,t:rs(-11,'09:12')},{s:1,t:rs(-11,'09:40')},{s:2,t:rs(-11,'10:05'),m:'오후 비품 입고 후 교체'}]},
+      {id:'F-1040', floor:'본사 42층', spot:'인사총무팀 회의실', type:'전기·조명', desc:'천장 전등 1개 꺼짐', photo:null, by:'박서연', team:'재무회계팀', status:1, pri:'요청', assignee:'본사 박정배', nudge:1, seen:rs(-12,'16:41'), hist:[{s:0,t:rs(-12,'16:20')},{s:1,t:rs(-11,'09:02')}]},
+      {id:'F-1039', floor:'본사 34층', spot:'C열 12번 자리', type:'사무가구·업무환경', desc:'의자 높이 조절 레버 고장', photo:null, by:'최민재', team:'영업팀', status:3, pri:'요청', assignee:'본사 박정배', seen:rs(-14,'11:20'), hist:[{s:0,t:rs(-14,'11:03')},{s:1,t:rs(-14,'11:20')},{s:2,t:rs(-14,'13:00')},{s:3,t:rs(-14,'15:42'),m:'의자 교체 완료'}]}
     ],
     seq:1044,
     books:[
-      bookRow({name:'최유나', team:'재무회계팀'}, '118579613', '팀 북스터디', '11/03 10:11'),
-      bookRow({name:'문지호', team:'서비스기획팀'}, '118483018', '고객 설득 커뮤니케이션', '11/04 14:52'),
-      bookRow({name:'박민아', team:'플랫폼운영팀'}, '124502463', '퍼포먼스 마케팅 학습', '11/06 09:30')
+      bookRow({name:'최유나', team:'재무회계팀'}, '118579613', '팀 북스터디', rs(-17,'10:11')),
+      bookRow({name:'문지호', team:'서비스기획팀'}, '118483018', '고객 설득 커뮤니케이션', rs(-16,'14:52')),
+      bookRow({name:'박민아', team:'플랫폼운영팀'}, '124502463', '퍼포먼스 마케팅 학습', rs(-14,'09:30'))
     ],
     rejects:[
-      {name:'강도윤', team:'개발 그룹', title:'Clean Code 클린 코드 (2013)', link:y24url('11681152'), reason:'절판', t:'11/05 13:20'}
+      {name:'강도윤', team:'개발 그룹', title:'Clean Code 클린 코드 (2013)', link:y24url('11681152'), reason:'절판', t:rs(-15,'13:20')}
     ],
-    bookSent:false, bookClosed:false,
+    bookSent:false, bookClosed:false, bookDemo:true,
     onb:[
-      lcSeed({name:'김하늘', team:'플랫폼운영팀', ph:'in', start:'2026-11-02', tgt:{}}, ['i_profile','i_sec','i_asset','i_namecard']),
-      lcSeed({name:'이준호', team:'개발 그룹', ph:'in', start:'2026-11-02', tgt:{card:true}}, ['i_card']),
-      lcSeed({name:'최민재', team:'영업팀', ph:'in', start:'2026-11-09', tgt:{card:true, park:true}}, ['i_s1','i_finger','i_bank']),
-      lcSeed({name:'박서연', team:'재무회계팀', ph:'in', start:'2026-10-26', tgt:{}}, [], true),
+      lcSeed({name:'김하늘', team:'플랫폼운영팀', ph:'in', start:rdate(-24), tgt:{}}, ['i_profile','i_sec','i_asset','i_namecard']),
+      lcSeed({name:'이준호', team:'개발 그룹', ph:'in', start:rdate(-24), tgt:{card:true}}, ['i_card']),
+      lcSeed({name:'최민재', team:'영업팀', ph:'in', start:rdate(-17), tgt:{card:true, park:true}}, ['i_s1','i_finger','i_bank']),
+      lcSeed({name:'박서연', team:'재무회계팀', ph:'in', start:rdate(-31), tgt:{}}, [], true),
       lcSeed({name:'윤서아', team:'서비스기획팀', ph:'in', start:ymd(dayAdd(4)), tgt:{park:true}}),
       lcSeed({name:'한소윤', team:'브랜드마케팅팀', ph:'out', end:ymd(dayAdd(12)), why:'계약 만료', tgt:{park:true}}),
       lcSeed({name:'송민호', team:'영업팀', ph:'out', end:ymd(dayAdd(6)), why:'자진 퇴사', tgt:{card:true, park:true}}),
       lcSeed({name:'장태민', team:'개발 그룹', ph:'out', end:ymd(dayAdd(-3)), why:'자진 퇴사', tgt:{card:true}}, ['o_acct','o_mfp','o_card'])
     ], onbPh:'in', onbSort:'late', onbOpen:[],
     regLog:[
-      {q:'연차 반차 가능?', hit:'연차휴가', t:'11/09 09:31'},
-      {q:'사내 헬스장 이용 시간', hit:null, t:'11/09 10:02', by:'이준호', answered:false},
-      {q:'재직증명서 발급처', hit:'증명서 발급', t:'11/09 11:15'}
+      {q:'연차 반차 가능?', hit:'연차휴가', t:rs(-11,'09:31')},
+      {q:'사내 헬스장 이용 시간', hit:null, t:rs(-11,'10:02'), by:'이준호', answered:false},
+      {q:'재직증명서 발급처', hit:'증명서 발급', t:rs(-11,'11:15')}
     ],
     resv:[
       {id:'R-0901', office:'busan', c:'M2', date:ymd(dayAdd(0)), start:'10:00', end:'11:30', ppl:7, mt:'주간 플랫폼 회의', by:'박민아'},
@@ -980,7 +980,7 @@ function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'
 const BOOK_END = 20;
 function campaign(){
   const d=new Date(); let y=d.getFullYear(), m=d.getMonth()+1, pre=false;
-  if(m%2===0){ m=m%12+1; if(m===1) y++; pre=true; }
+  if(m%2===0 && !S.bookDemo){ m=m%12+1; if(m===1) y++; pre=true; }   // 홀수달 정기 · 시연용(S.bookDemo)이면 이번 달도 열기
   const base=new Date(y,m-1,1), end=new Date(y,m-1,BOOK_END,23,59);
   const open=!pre && d<=end && !S.bookClosed;
   const dday=pre?null:Math.max(0, BOOK_END-d.getDate());
@@ -1687,6 +1687,11 @@ function seatIntent(t){
 }
 
 /* ---------- 공통 날짜 유틸 ---------- */
+/* 시연일 기준 상대 날짜 — 언제 열어도 예시 데이터가 최근으로 보이도록 */
+function rs(n, hm){ const d=dayAdd(n); return `${d.getMonth()+1}/${pad(d.getDate())} ${hm}`; }
+function rsC(n, hm){ let d=dayAdd(n); const f=new Date(dayAdd(0).getFullYear(), dayAdd(0).getMonth(), 1); if(d<f) d=new Date(f.getTime()+Math.max(0,(-n)%3)*86400000); return `${d.getMonth()+1}/${pad(d.getDate())} ${hm}`; }
+function wdK(n){ let d=dayAdd(n); while(d.getDay()%6===0) d=new Date(d.getTime()+86400000); return `${d.getMonth()+1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]})`; }
+function rdate(n){ const d=dayAdd(n), z=x=>String(x).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; }   // 최상단 데이터에서 쓰므로 pad 없이
 function ymd(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
 function dayAdd(n){ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+n); return d; }
 const toMin = s => { const [h,m]=s.split(':').map(Number); return h*60+m; };
@@ -1797,7 +1802,7 @@ function lifeState(){
     trips:{'정우진':[{id:'T-2611-07', place:'서울지사 · 고객사 미팅', from:ymd(dayAdd(-4)), to:ymd(dayAdd(-3)), nights:1, st:'미제출'}],
            '박민아':[{id:'T-2611-03', place:'대전 · 파트너사 워크숍', from:ymd(dayAdd(-9)), to:ymd(dayAdd(-8)), nights:1, st:'미제출'}]},
     checkup:{'오지민':{date:ymd(dayAdd(-1)), st:'미제출', files:[]}},
-    condo:[{id:'C-0301', type:'grand', l:'조부모상', by:'송태호', team:'플랫폼운영팀', date:ymd(dayAdd(-6)), rel:'외조모', hall:'부산 ○○병원 장례식장 3호실', out:ymd(dayAdd(-4)), post:true, posted:true, wreath:'받음', wreathSent:true, docs:['가족관계증명서.pdf'], step:3, t:'11/06 08:12'}],
+    condo:[{id:'C-0301', type:'grand', l:'조부모상', by:'송태호', team:'플랫폼운영팀', date:ymd(dayAdd(-6)), rel:'외조모', hall:'부산 ○○병원 장례식장 3호실', out:ymd(dayAdd(-4)), post:true, posted:true, wreath:'받음', wreathSent:true, docs:['가족관계증명서.pdf'], step:3, t:rs(-6,'08:12')}],
     condoSeq:302,
     cpart:{'오지민':{pre:null, last:null},
            '강도윤':{pre:'2025-03-10', last:'2025-12-02', start:'2025-02-03'},
@@ -1870,6 +1875,8 @@ function flowDday(){
 const CO_CAL = [   // 예시 일정 — 확정 시 교체
   {d:'2026-11-30', t:'법정의무교육 하반기 이수 마감', s:'성희롱 예방 · 개인정보 · 장애인 인식 · 직장 내 괴롭힘 4종', c:'edu'},
   {d:'2026-12-01', t:'KPI 하반기 실적 작성 시작', s:'12/1–12/15 · 조직장 1차 평가 12/22까지', c:'kpi'},
+  {d:'2026-12-15', t:'KPI 하반기 실적 작성 마감', s:'조직장 1차 평가 12/22까지', c:'kpi'},
+  {d:'2026-12-18', t:'송년회', s:'12시 점심 · 장소 추후 공지 (예시)', c:'event'},
   {d:'2026-12-24', t:'연말 조기퇴근', s:'16시 퇴근 · 필수 근무자 제외', c:'off'},
   {d:'2026-12-30', t:'종무식', s:'16시 · 본사 42층 · 지사 온라인 중계 · 종료 후 조기퇴근', c:'event'},
   {d:'2026-12-31', t:'국가건강검진 수검 마감', s:'올해 대상자 미수검 시 과태료 · 검진일 공가', c:'chk'},
@@ -2161,7 +2168,7 @@ function flowCondo(tid, slot){
 }
 const mlinkLabel = c => c.sad?'모바일 부고장':c.id.includes('wed')?'모바일 청첩장':'모바일 초대장 · 소식';
 function obitText(en){ const c=CONDO.find(x=>x.id===en.type); return obitBase(en,c)+(en.mlink?`\n· ${mlinkLabel(c)} — ${en.mlink}`:''); }
-/* 사내 소식 게시판 글 — 아티팩트에서는 Claude(sample)로 작성, 그 밖의 환경은 템플릿 */
+/* 사내 소식 게시판 글 — 샘플 초안(템플릿) · AI 연결 시 writePost만 교체 */
 function postTemplate(en, c){
   const who=`${en.team} ${en.by} 님`, ml=en.mlink?`\n· ${mlinkLabel(c)}: ${en.mlink}`:'';
   if(c.sad) return `[부고] ${who} ${en.rel||c.l.replace('상','')} 별세\n\n${who}의 ${en.rel||c.l.replace('상','')}께서 ${md(en.date)} 별세하셨기에 삼가 알려드립니다.\n고인의 명복을 빌며, 유가족께 깊은 위로의 마음을 전합니다.\n\n· 빈소: ${en.hall||'추후 안내'}\n· 발인: ${en.out?md(en.out):'추후 안내'}\n· 상주: ${en.by}${ml}\n\n조문 및 마음 전하실 곳은 인사총무팀으로 문의해 주세요.\n— 인사총무팀`;
@@ -2169,19 +2176,9 @@ function postTemplate(en, c){
   if(c.fruit) return `[축하] ${who} 가정 출산 소식\n\n${who} 가정에 ${md(en.date)} 소중한 새 생명이 찾아왔습니다.\n산모와 아기 모두 건강하시길, 따뜻한 축하 부탁드려요.${ml}\n\n— 인사총무팀`;
   return `[소식] ${who} ${c.l}\n\n${obitBase(en,c)}${ml}\n\n— 인사총무팀`;
 }
-async function writePost(en, c, onText){
-  let sample=null; try{ if(window.claude&&claude.use) sample=await Promise.race([claude.use('sample'), new Promise(r=>setTimeout(()=>r(null),4000))]); }catch(e){ sample=null; }
-  if(!sample) return {text:postTemplate(en,c), src:'템플릿 초안 · AI 미연결 환경'};
-  const facts={유형:c.l, 소속:en.team, 이름:en.by, 관계:en.rel||'', 날짜:en.date, 시간:en.time||'', 장소_빈소:en.hall||'', 발인:en.out||'', 모바일링크:en.mlink||''};
-  const prompt=`당신은 더블미디어 인사총무팀입니다. 아래 사실만 사용해 사내 소식 게시판에 바로 올릴 한국어 게시글을 쓰세요.
-- 첫 줄은 [부고] / [축하] / [소식] 말머리가 붙은 제목 한 줄
-- 본문 3–5문장, ${c.sad?'정중하고 차분한 조의 표현, 이모지 금지':'따뜻한 축하 톤, 이모지는 최대 1개'}
-- 이어서 "· 항목: 값" 형식으로 일시·장소(빈소)·발인·상주·모바일 링크 중 값이 있는 것만
-- 마지막 줄 "— 인사총무팀"
-- 사실에 없는 내용(나이, 사인, 가족 이름 등) 지어내지 말 것. 게시글 본문만 출력.
-사실: ${JSON.stringify(facts)}`;
-  try{ const r=await sample(prompt,{modelTier:'quick', onText:({text})=>onText&&onText(text)}); return {text:r.text.trim(), src:'Claude 작성 · 검토 후 게시'}; }
-  catch(e){ return {text:postTemplate(en,c), src:e&&e.code==='not_granted'?'템플릿 초안 · AI 권한 없음':'템플릿 초안 · AI 응답 실패'}; }
+async function writePost(en, c, onText){   // AI 미연결 — 샘플 초안
+  await new Promise(r=>setTimeout(r,500));
+  return {text:postTemplate(en,c), src:'샘플 초안 · 검토 후 게시'};
 }
 function obitBase(en, c){
   if(c.sad) return `[부고] ${en.team} ${en.by} 님 ${en.rel||c.l.replace('상','')} 별세\n삼가 고인의 명복을 빕니다.\n· 빈소 — ${en.hall||'추후 안내'}\n· 발인 — ${en.out?md(en.out):'추후 안내'}\n· 상주 — ${en.by}${en.tel?` (${en.tel})`:''}`;
@@ -2359,9 +2356,9 @@ function adminLife(){
       <p class="desc">${esc(c.by)} (${esc(c.team)}) · ${md(c.date)}${c.rel?` · ${esc(c.rel)}`:''}${c.hall?` · ${esc(c.hall)}`:''}${c.out?` · 발인 ${md(c.out)}`:''}</p>
       <div class="meta">알림 — 대표이사 · 인사총무팀 ${c.t}${c.mlink?` · <a href="${esc(c.mlink)}" target="_blank" rel="noopener" style="color:var(--blue-deep)">${mlinkLabel(ct)}</a>`:''} · 서류 ${c.docs.length}/${ct.docs.length}${c.docs.length?` (${c.docs.map(esc).join(', ')})`:''} · 게시 ${c.post?(c.posted?'완료':'요청'):'안 함'}${c.wreath?` · 조화 ${c.wreath==='받음'?(c.wreathSent?'발송 완료':'발송 필요'):'사양'}`:''}${c.fruit?` · 과일바구니 ${md(c.fruit)} ${esc(c.addr)}`:''}</div></div><div></div>
       <div class="flow" style="grid-column:1/-1;max-width:460px">${CONDO_STEPS.map((s,i)=>`<div class="step ${i<c.step||(c.step===3&&i===3)?'done':i===c.step?'stop':''}">${s}</div>`+(i<3?'<span class="arrow">→</span>':'')).join('')}</div>
-      ${c.post&&(c.aiText!=null||c.aiBusy)?`<div class="aipost"><div class="aph"><b>게시판용 글 · ${c.aiSrc||'작성 중'}</b><span class="sp"></span>${c.aiBusy?'<span class="sub">작성 중…</span>':`<button class="btn sm line" data-caicp="${c.id}">복사</button><button class="btn sm line" data-caibd>경조사 게시판 열기</button><button class="btn sm line" data-cai="${c.id}">다시 쓰기</button>`}</div>
+      ${c.post&&(c.aiText!=null||c.aiBusy)?`<div class="aipost"><div class="aph"><b>게시판용 글 · ${c.aiSrc||'작성 중'}</b><span class="sp"></span>${c.aiBusy?'<span class="sub">작성 중…</span>':`<button class="btn sm line" data-caicp="${c.id}">복사</button><button class="btn sm line" data-caibd>경조사 게시판 열기</button><button class="btn sm line" data-cai="${c.id}">초안 다시 불러오기</button>`}</div>
         <textarea data-caitx="${c.id}" rows="9" ${c.aiBusy?'readonly':''}>${esc(c.aiText||'')}</textarea></div>`:''}
-      <div class="act">${c.post&&c.aiText==null&&!c.aiBusy?`<button class="btn sm" data-cai="${c.id}">게시글 AI 작성</button>`:''}${c.post&&!c.posted?`<button class="btn sm soft" data-cpost="${c.id}">${ct.post} 게시 승인</button>`:''}${c.wreath==='받음'&&!c.wreathSent?`<button class="btn sm soft" data-cwr="${c.id}">조화 발송 완료</button>`:''}${c.step<3?`<button class="btn sm" data-cnext="${c.id}">${CONDO_STEPS[c.step+1]} →</button>`:''}</div></div>`; }).join('')}
+      <div class="act">${c.post&&c.aiText==null&&!c.aiBusy?`<button class="btn sm" data-cai="${c.id}">게시글 초안 작성</button>`:''}${c.post&&!c.posted?`<button class="btn sm soft" data-cpost="${c.id}">${ct.post} 게시 승인</button>`:''}${c.wreath==='받음'&&!c.wreathSent?`<button class="btn sm soft" data-cwr="${c.id}">조화 발송 완료</button>`:''}${c.step<3?`<button class="btn sm" data-cnext="${c.id}">${CONDO_STEPS[c.step+1]} →</button>`:''}</div></div>`; }).join('')}
     <h3>C파트 배치전 · 정기 검진</h3><p class="hint">입사 6개월 이내 배치전 · 이후 12개월 주기 · 기한순</p>
     <div class="tablewrap"><table><thead><tr><th>대상자</th><th>입사일</th><th>구분</th><th>기한</th><th>상태</th><th></th></tr></thead><tbody>
     ${Object.keys(L.cpart).map(n=>({n, c:cpartInfo(n), d:cpartDue({name:n})})).sort((a,b)=>a.d.due.localeCompare(b.d.due)).map(({n,c,d})=>{ const k=ddays(d.due);
@@ -2563,7 +2560,7 @@ function adminBook(){
   const canDl=c.closed;
   return `<div class="camp">
       <div><div class="k">BOOK REQUEST · 홀수달 정기</div><div class="h">${c.label}${c.pre?' · 다음 회차':''}</div>
-        <div class="sub">신청 기간 ${c.period} · ${c.closed?'<b style="color:var(--ink)">마감</b>':S.bookSent?'안내 발송 완료':'안내 미발송'}</div></div>
+        <label class="sw sm" style="margin:4px 0"><input type="checkbox" data-bkdemo ${S.bookDemo?'checked':''}><span></span>시연용 · 짝수달에도 이번 달 회차 열기</label><div class="sub">신청 기간 ${c.period} · ${c.closed?'<b style="color:var(--ink)">마감</b>':S.bookSent?'안내 발송 완료':'안내 미발송'}</div></div>
       <span class="sp"></span>
       ${c.open?`<div style="text-align:right;margin-right:8px"><div class="dday">D-${c.dday}</div><div class="sub">마감 ${c.deadline}</div></div>`:''}
       <button class="btn sm ${S.bookSent?'line':''}" data-bsend ${c.closed?'disabled':''}>${S.bookSent?'마감 리마인드 발송':'신청 안내 일괄 발송'}</button>
@@ -2809,12 +2806,9 @@ function logout(){
    · 할 일 완료 팡파레 · 웍스 캘린더 동기화(가상) · 내 현황 패널
    · 다음 단계: 연차 선제 제안 · 말하면 처리까지(연차) · 입사자 소개·버디 · 문의 리포트 · 행사 기획
    ===================================================================== */
-const CAN_SAMPLE = () => !!(window.claude && claude.use);
-async function aiDraft(prompt, fallback, onText){
-  let sample=null; try{ if(CAN_SAMPLE()) sample=await Promise.race([claude.use('sample'), new Promise(r=>setTimeout(()=>r(null),4000))]); }catch(e){ sample=null; }
-  if(!sample) return {text:fallback, src:'템플릿 초안 · AI 미연결 환경'};
-  try{ const r=await sample(prompt,{modelTier:'quick', onText:({text})=>onText&&onText(text)}); return {text:r.text.trim(), src:'Claude 작성 · 검토 후 사용'}; }
-  catch(e){ return {text:fallback, src:e&&e.code==='not_granted'?'템플릿 초안 · AI 권한 없음':'템플릿 초안 · AI 응답 실패'}; }
+async function aiDraft(prompt, fallback, onText){   // AI 미연결 — 샘플 초안
+  await new Promise(r=>setTimeout(r,500));
+  return {text:fallback, src:'샘플 초안 · 검토 후 사용'};
 }
 async function copyText(t){ try{ await navigator.clipboard.writeText(t); toast('복사 완료'); }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.append(ta); ta.select(); try{ document.execCommand('copy'); toast('복사 완료'); }catch(_){ toast('복사가 막혀 있어요 — 직접 선택해서 복사'); } ta.remove(); } }
 
@@ -2824,9 +2818,9 @@ function celebrate(from, label, big){ fanfare(!!big, from); if(label) setTimeout
 /* ---------- 인사총무팀 웍스 메신저 알림 (가상) ---------- */
 const HR_ICON = {시설:'🛠', 리마인드:'🔔', 커피챗:'☕', 경조사:'🕊', 증명서:'📄', 휴가:'🌴', 소개:'👋', 공가:'🩺', 경조품:'🎁'};
 const hrFeed = () => S.hrFeed || (S.hrFeed=[
-  {kind:'증명서', text:'김하늘 · 재직증명서(영문) 원본 (직인) 2부 · 비자 신청', tab:'cert', t:'11/26 09:15', read:false},
-  {kind:'시설', text:'한소윤 · 지사 지하1층 주차장 출입 게이트 · 시설 파손·수리 · 긴급', tab:'fac', t:'11/26 08:41', read:false},
-  {kind:'리마인드', text:'박서연 · #F-1040 본사 42층 전등 — 리마인드 1회', tab:'fac', t:'11/25 17:10', read:true}
+  {kind:'증명서', text:'김하늘 · 재직증명서(영문) 원본 (직인) 2부 · 비자 신청', tab:'cert', t:rs(0,'09:15'), read:false},
+  {kind:'시설', text:'한소윤 · 지사 지하1층 주차장 출입 게이트 · 시설 파손·수리 · 긴급', tab:'fac', t:rs(0,'08:41'), read:false},
+  {kind:'리마인드', text:'박서연 · #F-1040 본사 42층 전등 — 리마인드 1회', tab:'fac', t:rs(-1,'17:10'), read:true}
 ]);
 function hrNotify(kind, text, tab, quiet){
   hrFeed().unshift({kind, text:`${ME.name} · ${text}`, tab, t:stamp(), read:false});
@@ -2847,9 +2841,9 @@ function wireHrStrip(body){
 /* ---------- 증명서 — 요청 · 담당자 열람 · 발급 · 직원 읽음 확인 ---------- */
 const CERT_KINDS = ['재직증명서','경력증명서','근로소득 원천징수영수증'];
 const certs = () => S.certs || (S.certs=[
-  {id:'R-302', by:'김하늘', team:'플랫폼운영팀', kind:'재직증명서', lang:'영문', purpose:'비자 신청', recv:'원본 (직인)', copies:2, t:'11/26 09:15', seen:null, status:'요청', nudge:0},
-  {id:'R-301', by:'정우진', team:'서비스기획팀', kind:'경력증명서', lang:'국문', purpose:'대출 서류', recv:'PDF (메일)', copies:1, t:'11/24 10:20', seen:'11/24 11:02', status:'발급', issued:'11/25 09:40', readAt:null, nudge:0},
-  {id:'R-300', by:'박서연', team:'재무회계팀', kind:'재직증명서', lang:'국문', purpose:'관공서 제출', recv:'원본 (직인)', copies:1, t:'11/20 14:05', seen:'11/20 14:30', status:'발급', issued:'11/21 10:00', readAt:'11/21 10:12', nudge:0}
+  {id:'R-302', by:'김하늘', team:'플랫폼운영팀', kind:'재직증명서', lang:'영문', purpose:'비자 신청', recv:'원본 (직인)', copies:2, t:rs(0,'09:15'), seen:null, status:'요청', nudge:0},
+  {id:'R-301', by:'정우진', team:'서비스기획팀', kind:'경력증명서', lang:'국문', purpose:'대출 서류', recv:'PDF (메일)', copies:1, t:rs(-2,'10:20'), seen:rs(-2,'11:02'), status:'발급', issued:rs(-1,'09:40'), readAt:null, nudge:0},
+  {id:'R-300', by:'박서연', team:'재무회계팀', kind:'재직증명서', lang:'국문', purpose:'관공서 제출', recv:'원본 (직인)', copies:1, t:rs(-6,'14:05'), seen:rs(-6,'14:30'), status:'발급', issued:rs(-5,'10:00'), readAt:rs(-5,'10:12'), nudge:0}
 ]);
 let certSeq = 303;
 function certStatus(c){
@@ -2940,7 +2934,7 @@ whoCard = function(w){ let h=_whoCard(w); const extra=[w.sub?esc(w.sub):'', w.ba
   if(extra) h=h.replace('<div class="sub">내선', `<div class="sub">${extra}</div><div class="sub">내선`); return h; };
 
 /* ---------- 웍스 캘린더 동기화 (가상) ---------- */
-const worksSync = () => S.wsync || (S.wsync={at:'11/26 08:55', auto:true});
+const worksSync = () => S.wsync || (S.wsync={at:rs(0,'08:55'), auto:true});
 function syncBand(){ const w=worksSync(); return `<div class="wsync"><span class="wdot on"></span><div><b>네이버웍스 캘린더 연동</b><span class="sub">봇에서 추가 · 수정 → 웍스에 바로 반영 · 웍스에서 바꾼 일정 → 5분마다 가져오기 · 마지막 ${w.at}</span></div><button type="button" class="chip sm" data-wsnow>지금 동기화</button></div>`; }
 function wireSync(root){ const x=root.querySelector('[data-wsnow]'); if(x) x.onclick=()=>{ x.disabled=true; x.textContent='동기화 중…'; setTimeout(()=>{ worksSync().at=stamp(); const band=x.closest('.wsync'), tmp=document.createElement('div'); tmp.innerHTML=syncBand(); band.replaceWith(tmp.firstElementChild); wireSync(root); renderMyPane(); toast('웍스 캘린더와 동기화 완료 · 변경 0건 (데모)'); }, 900); }; }
 function addMyEvent(d, t, s, share){ const L=LF(); (L.myEvents[ME.name]=L.myEvents[ME.name]||[]).push({d, t, s, share:share!==false, works:stamp()}); worksSync().at=stamp(); }
@@ -3086,7 +3080,7 @@ function adminInsight(){
       <div class="btns"><button class="btn sm" data-insai="ev">공지 초안 만들기</button></div>
       ${S.insEv&&S.insEv.ev===ev?aiBox('ev', S.insEv):''}</div></div>`;
 }
-const aiBox = (k, o) => `<div class="aipost"><div class="aph"><b>${o.busy?'작성 중…':o.src}</b><span class="sp"></span>${o.busy?'':`<button class="btn sm line" data-inscp="${k}">복사</button>${k==='ev'?'<button class="btn sm line" data-insnt>공지로 등록</button>':''}<button class="btn sm line" data-insai="${k}">다시 쓰기</button>`}</div><textarea data-instx="${k}" rows="9" ${o.busy?'readonly':''}>${esc(o.text||'')}</textarea></div>`;
+const aiBox = (k, o) => `<div class="aipost"><div class="aph"><b>${o.busy?'작성 중…':o.src}</b><span class="sp"></span>${o.busy?'':`<button class="btn sm line" data-inscp="${k}">복사</button>${k==='ev'?'<button class="btn sm line" data-insnt>공지로 등록</button>':''}<button class="btn sm line" data-insai="${k}">초안 다시 불러오기</button>`}</div><textarea data-instx="${k}" rows="9" ${o.busy?'readonly':''}>${esc(o.text||'')}</textarea></div>`;
 function wireInsight(body){
   body.querySelectorAll('[data-ev]').forEach(x=>x.onclick=()=>{ S.evSel=x.dataset.ev; renderAdmin(); });
   body.querySelectorAll('[data-inscp]').forEach(x=>x.onclick=()=>copyText(body.querySelector(`[data-instx="${x.dataset.inscp}"]`).value));
@@ -3119,6 +3113,7 @@ renderAdmin = function(){
     if(S.tab==='duty') wireDuty(body);
     if(S.tab==='ins') wireInsight(body);
   } else { _renderAdmin();
+    const bk=$('#abody').querySelector('[data-bkdemo]'); if(bk) bk.onchange=()=>{ S.bookDemo=bk.checked; toast(bk.checked?'시연용 — 이번 달 도서신청 열림':'정기 일정(홀수달)으로 복귀'); renderAdmin(); };
     /* 게시 희망 경조사 — 관리자 화면을 열면 게시글 초안 자동 작성 */
     if(S.tab==='life' && document.body.dataset.role==='admin') LF().condo.forEach(c=>{ if(c.post&&!c.posted&&c.aiText==null&&!c.aiBusy&&!c.aiAuto){ c.aiAuto=true; const btn=$('#abody').querySelector(`[data-cai="${c.id}"]`); if(btn) setTimeout(()=>btn.click(), 300); } }); }
   const body=$('#abody'); body.insertAdjacentHTML('afterbegin', hrStrip()); wireHrStrip(body);
