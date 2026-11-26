@@ -652,6 +652,15 @@ table.duty td:nth-child(3) input{min-width:170px}table.duty .nowrap{white-space:
 .lnkb{border:0;background:none;color:var(--blue-deep);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .mpn button{width:100%;text-align:left;border:1px solid var(--a-alert-t);background:#fffaf1;border-radius:10px;padding:9px 12px;font:inherit;font-size:12.5px;font-weight:700;color:var(--a-alert-i);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mpn button span{font-weight:500;color:var(--ink-2)}
+.hdpanda{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--blue-line);background:var(--blue-tint);border-radius:999px;padding:2px 12px 2px 4px;cursor:pointer;position:relative;flex:none;transition:background .15s,transform .15s}
+.hdpanda:hover{background:#fff;transform:translateY(-1px)}
+.hdpanda img{width:34px;height:40px;object-fit:cover;object-position:50% 20%;border-radius:50%;background:#fff;border:1px solid var(--blue-line)}
+.hdpanda span{display:flex;flex-direction:column;line-height:1.15;text-align:left}.hdpanda b{font-size:13px;color:var(--blue-ink)}.hdpanda small{font-size:10.5px;color:var(--ink-3)}
+.hp-dot{position:absolute;top:0;right:2px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff}
+body[data-role="admin"] .hdpanda{margin-left:8px}body[data-role="admin"] .hdpanda span{display:none}body[data-role="admin"] .hdpanda{padding:2px}
+@media (max-width:640px){.hdpanda span small{display:none}}
+@media (max-width:640px){.tmi-in .ovl-hd{flex-wrap:wrap;row-gap:8px}.tmi-in .ovl-hd h2{font-size:17px}.tmiseg button{padding:4px 10px;white-space:nowrap}
+  .who-chip span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who-chip .logout{white-space:nowrap}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -686,6 +695,7 @@ table.duty td:nth-child(3) input{min-width:170px}table.duty .nowrap{white-space:
         <div class="botav">HD</div>
         <div><b>헬프데스크봇</b><small><span class="dot"></span>인사총무팀 · 평일 09–18시</small></div>
         <label class="persona"><span>직원 화면 시뮬레이션</span><select id="persona" aria-label="데모 사용자 전환"></select></label>
+        <button type="button" class="hdpanda" id="hdPanda" title="판대리 · 구성원 TMI" aria-label="판대리 — 구성원 TMI 열기"><img src="mascot.webp" alt="" width="34" height="47"><span><b>판대리</b><small>구성원 TMI</small></span><i class="hp-dot" hidden></i></button>
       </div>
     </div>
     <div class="msgs" id="msgs" aria-live="polite"></div>
@@ -3216,6 +3226,7 @@ const MASCOT_MONDAY_ONLY = true;   // 데모 미리보기: 주소 끝에 #monday
   window.openTmi=()=>{ if(!fr.src || fr.dataset.k!==LAYOUT || fr.dataset.u!==(SESSION?SESSION.id:'')) load(); segSync(); openModal(ov); };
   ov.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{ if(LAYOUT===b.dataset.tl) return; LAYOUT=b.dataset.tl; try{ localStorage.setItem('hd_tmi_layout',LAYOUT); }catch(e){} segSync(); load(); });
   btn.onclick=()=>openTmi();
+  const hp=$('#hdPanda'); hp.onclick=()=>openTmi(); if(new Date().getDay()===1||/monday/.test(location.hash)){ hp.querySelector('.hp-dot').hidden=false; hp.title='판대리 · 오늘 월요일 TMI 질문 도착'; }
   $('#tmix').onclick=()=>closeModal(ov);
   ov.addEventListener('click',e=>{ if(e.target===ov) closeModal(ov); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !ov.hidden){ e.stopImmediatePropagation(); closeModal(ov); } }, true);
