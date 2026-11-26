@@ -430,7 +430,12 @@ body[data-role="admin"] .chathead .botav{display:none}
 .m-bub{opacity:0;transform:translateX(6px) scale(.96);transform-origin:right bottom;pointer-events:none;transition:opacity .16s var(--ease),transform .16s var(--ease)}
 .mascot:hover .m-bub,.mascot:focus-visible .m-bub{opacity:1;transform:none}
 @media (hover:none){.m-bub{opacity:1;transform:none}}
-.tmi-in{display:flex;flex-direction:column;height:min(860px,100%);padding:16px 18px}
+.tmi-in{display:flex;flex-direction:column;height:min(920px,100%);width:min(1320px,100%);padding:14px 16px}
+.tmiseg{display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;margin-right:8px;font-size:12.5px}
+.tmiseg span{color:var(--ink-3);font-weight:700;padding:0 8px 0 10px}
+.tmiseg button{background:none;border:0;border-radius:999px;padding:5px 12px;font-weight:700;color:var(--ink-2);cursor:pointer;font:inherit}
+.tmiseg button.on{background:var(--ink);color:#fff}
+@media (max-width:640px){.tmiseg span{display:none}}
 .tmi-in iframe{flex:1;width:100%;border:1px solid var(--line);border-radius:var(--r-sm);margin-top:12px;background:#f3f6fb}
 @media (max-width:640px){.mascot{right:10px}.mascot img{width:58px;height:80px}.m-bub{margin-bottom:46px;font-size:12px}.tmi-ovl{padding:0}.tmi-in{height:100%;border-radius:0}}
 .ovl{position:fixed;inset:0;background:rgba(22,27,34,.45);display:grid;place-items:center;z-index:30;padding:24px}
@@ -559,6 +564,94 @@ body[data-role="emp"] .stage{grid-template-columns:minmax(360px,640px);justify-c
   .stage[data-view="admin"] .chatpane{display:none}
   .persona{display:none}
 }
+/* ===== 11/26 · 팀 의견 반영 ===== */
+.band.ok{background:var(--a-done-t);border:1px solid #cfe3b9;border-left:6px solid var(--a-done)}
+.band.warn{background:var(--amber-tint);border:1px solid var(--amber-line);border-left:6px solid var(--amber)}
+.ntlink{border:0;background:var(--a-alert-t);color:var(--a-alert-i);font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;cursor:pointer}
+/* 메신저 알림 띠 */
+.hrfeed{border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg-soft);padding:10px 14px;margin-bottom:16px}
+.hrfeed.on{border-color:var(--a-alert-t);background:#fffaf1;box-shadow:inset 4px 0 0 var(--a-alert)}
+.hrf-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hrf-h .sp{flex:1}.hrf-h .sub{font-size:12px}
+.hrf-ic{font-size:16px}
+.hrf-last{font-size:13px;color:var(--ink-2);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrf-last small,.hrf-l small{color:var(--ink-3);font-family:var(--mono);font-size:11px;margin-left:6px}
+.hrf-l{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.hrf-l li{display:flex;align-items:center;gap:10px;font-size:13px;padding:7px 10px;border-radius:10px;background:var(--bg)}
+.hrf-l li.un{box-shadow:inset 3px 0 0 var(--a-alert)}.hrf-l li div{flex:1;min-width:0}
+/* 증명서 */
+.cert-2{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:10px}
+.cert-2>div{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:var(--bg-soft)}
+@media (max-width:640px){.cert-2{grid-template-columns:1fr}}
+.cform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px;align-items:end}
+.cform label{display:grid;gap:3px;font-size:11.5px;color:var(--ink-3);font-weight:700}.cform label.w{grid-column:1/4}
+.cform select,.cform input{border:1px solid var(--line);border-radius:10px;padding:7px 9px;font:inherit;font-size:13px;background:var(--bg);min-width:0}
+@media (max-width:640px){.cform{grid-template-columns:1fr 1fr}.cform label.w{grid-column:1/-1}}
+.cert{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin-top:8px;box-shadow:inset 3px 0 0 var(--a-c,var(--blue));background:var(--bg)}
+.cert .ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}.cert .id{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+/* 업무 담당 DB */
+.dutybar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.dutybar input{flex:1;max-width:360px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px}
+table.duty td{padding:6px 6px;vertical-align:middle}table.duty .btn{white-space:nowrap}table.duty input::placeholder{color:var(--ink-3);opacity:.6}table.duty input,table.duty select{width:100%;min-width:90px;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 8px;font:inherit;font-size:13px}
+table.duty input:hover,table.duty select:hover{border-color:var(--line)}table.duty input:focus,table.duty select:focus{border-color:var(--blue);background:#fff;outline:none}
+table.duty td:nth-child(3) input{min-width:170px}table.duty .nowrap{white-space:nowrap;font-size:11.5px}
+.dutyadd{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.dutyadd input,.dutyadd select{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px}.dutyadd input{flex:1;min-width:140px}
+/* 웍스 캘린더 */
+.wsync{display:flex;align-items:center;gap:10px;border:1px solid var(--a-view-t);background:#f4fbf8;border-radius:var(--r-sm);padding:8px 12px;margin:10px 0 4px;font-size:13px}
+.wsync>div{flex:1;min-width:0}.wsync .sub{display:block;font-size:11.5px}
+.wdot{width:8px;height:8px;border-radius:50%;background:var(--ink-3);flex:none}.wdot.on{background:var(--a-view);box-shadow:0 0 0 3px var(--a-view-t)}
+.caladd{margin-top:10px}.caladd input[type=date]{max-width:150px}
+/* 연차 */
+.mcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:330px;margin:10px 0 6px;text-align:center;font-size:12.5px}
+.mcal b{font-size:11px;color:var(--ink-3);font-weight:700}.mcal span{padding:6px 0;border-radius:8px;color:var(--ink-2);font-family:var(--mono)}
+.mcal span.off{color:var(--red)}.mcal span.in{background:var(--a-done-t);color:var(--a-done-i);font-weight:700}.mcal span.in.off{color:var(--red)}.mcal span.pick{background:var(--a-apply);color:#fff;font-weight:800}
+.lfk dd select,.lfk dd input{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit;font-size:13px}
+.trk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}
+.trk li{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:10px;padding:7px 0;font-size:13.5px;position:relative;color:var(--ink-3)}
+.trk li span{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:#fff;justify-self:center}
+.trk li:not(:last-child)::after{content:"";position:absolute;left:8px;top:24px;bottom:-6px;width:2px;background:var(--line)}
+.trk li.ok{color:var(--ink)}.trk li.ok span{background:var(--a-done);border-color:var(--a-done)}.trk li.ok::after{background:var(--a-done)}
+.trk li.now{color:var(--ink)}.trk li.now span{border-color:var(--a-alert);animation:trkp 1.2s infinite}
+.trk small{font-family:var(--mono);font-size:11.5px}
+@keyframes trkp{50%{box-shadow:0 0 0 5px var(--a-alert-t)}}
+/* 입사자 소개 */
+.iq{flex-wrap:wrap;width:fit-content}.iq button{font-size:13px}
+.icard{border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px;margin-top:10px;background:linear-gradient(180deg,var(--blue-tint),#fff 70%)}
+.ich{font-size:15px}.itags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}.itags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}
+.irx{display:flex;gap:6px;margin-top:10px}.irx span{font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;color:var(--ink-2)}
+/* 리포트 · 기획 */
+.ins2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.insc{border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px;background:var(--bg)}
+@media (max-width:1100px){.ins2{grid-template-columns:1fr}}
+.bar2{display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:10px;font-size:13px;margin:6px 0}
+.bar2 i{height:10px;background:var(--bar-track);border-radius:99px;overflow:hidden}.bar2 em{display:block;height:100%;background:var(--blue);border-radius:99px}
+.bar2 b{text-align:right;font-family:var(--mono);font-size:12px}
+.evseg{flex-wrap:wrap;width:fit-content;margin:4px 0}
+.split{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-top:10px;font-size:12px;font-weight:700}
+.split span{display:grid;place-items:center;background:var(--blue-tint);color:var(--blue-ink)}.split span+span{background:var(--chip-bg);color:var(--ink-2)}
+/* 내 현황 패널 — 넓은 화면 직원 */
+.mypane{display:none}
+@media (min-width:1180px){
+  body[data-role="emp"] .stage{grid-template-columns:minmax(420px,680px) minmax(300px,380px);justify-content:center}
+  body[data-role="emp"] .mypane{display:flex}
+}
+.mph{padding:16px 20px 12px;border-bottom:1px solid var(--line)}.mph h2{font-size:16px;margin:10px 0 0}
+.mpb{flex:1;overflow:auto;padding:12px 16px 16px;display:grid;gap:14px;align-content:start}
+.mps{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:6px}.mps .sp{flex:1}
+.mpl{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.mpl li{border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:inset 3px 0 0 var(--a-c,var(--blue));overflow:hidden}
+.mpl button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:8px 10px;font:inherit;font-size:12.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.mpl button:hover{background:var(--a-t,var(--bg-soft))}
+.mpl button b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.mpl button em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--a-i,var(--ink-3));font-weight:700;white-space:nowrap}
+.mpl small{display:block;padding:0 10px 7px 34px;font-size:11px;color:var(--ink-3);margin-top:-4px}
+.mpl .ic{width:18px;text-align:center}
+.mpe{font-size:12.5px;color:var(--ink-3);border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center}
+.mpmore{font-size:11.5px;color:var(--ink-3);margin-top:4px;text-align:right}
+.mpc{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.mpc li{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:12.5px}
+.mpc .d{width:46px;font-size:11px;color:var(--ink-3);font-family:var(--mono)}.mpc .d b{color:var(--ink);font-size:12px;margin-right:3px}
+.mpc .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpsync{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-3);margin-top:8px}
+.lnkb{border:0;background:none;color:var(--blue-deep);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.mpn button{width:100%;text-align:left;border:1px solid var(--a-alert-t);background:#fffaf1;border-radius:10px;padding:9px 12px;font:inherit;font-size:12.5px;font-weight:700;color:var(--a-alert-i);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpn button span{font-weight:500;color:var(--ink-2)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -621,7 +714,7 @@ body[data-role="emp"] .stage{grid-template-columns:minmax(360px,640px);justify-c
   <div class="ovl-hd"><div><div class="eyebrow"><span class="bar"></span><span class="sec"><b>05</b> 자리 확인하기</span></div><h2>부산본사 · 서울지사 자리배치도</h2></div><span class="sp"></span><button class="ghost" id="ovlx">닫기</button></div>
   <div data-big></div></div></div>
 <div class="ovl tmi-ovl" id="tmiOvl" hidden><div class="ovl-in tmi-in" role="dialog" aria-modal="true" aria-label="구성원 TMI">
-  <div class="ovl-hd"><div><div class="eyebrow"><span class="bar"></span><span class="sec"><b>TMI</b> 구성원 TMI</span></div><h2>우리랑 같이 놀래?</h2></div><span class="sp"></span><button class="ghost" id="tmix">닫기</button></div>
+  <div class="ovl-hd"><div><div class="eyebrow"><span class="bar"></span><span class="sec"><b>TMI</b> 구성원 TMI</span></div><h2>우리랑 같이 놀래?</h2></div><span class="sp"></span><div class="tmiseg" role="group" aria-label="퀵메뉴 위치 시안"><span>퀵메뉴</span><button type="button" data-tl="right" class="on">오른쪽</button><button type="button" data-tl="left">왼쪽</button></div><button class="ghost" id="tmix">닫기</button></div>
   <iframe id="tmiFrame" title="구성원 TMI" loading="lazy"></iframe></div></div>
 <div id="toast" role="status"></div>
 
@@ -1041,6 +1134,7 @@ function switchPersona(i){
 
 /* 의도 분류 */
 function detect(t){
+  if(/증명서/.test(t) && /(요청|내역|발급\s?됐|확인|상태|진행)/.test(t) && !/규정|기준|어떻게/.test(t) && certs().some(c=>c.by===ME.name)) return 'mycert';
   if(parseY24(t) || /yes24/i.test(t)) return 'y24';
   if(/도서\s?지원\s?(기준|규정)/.test(t)) return 'reg';
   if(/도서|책\s?신청|책\s?사|읽고\s?싶은/.test(t)) return 'book';
@@ -1056,6 +1150,8 @@ function detect(t){
   if(/회사\s?일정|연간\s?일정|일정\s?(보기|확인|공유)|조기\s?퇴근|의무\s?교육|KPI|kpi|국가\s?검진|내\s?일정|캘린더/.test(t)) return 'cal';
   if(/수습|디데이|D-?day|생일|기념일/i.test(t)) return 'dday';
   if(/증명서|원천징수|재직\s?증명|경력\s?증명/.test(t) && !/규정|기준/.test(t)) return 'cert';
+  if(/(연차|휴가|반차)/.test(t) && /(쓸게|쓸래|쓰려|쓰고\s?싶|낼게|낼래|신청할게|신청해\s?줘|신청)/.test(t) && parseKDate(t)) return 'leavereq';
+  if(/자기\s?소개|팀에\s?(나\s?)?소개|소개\s?카드|버디/.test(t)) return 'intro';
   if(/(연차|휴가|반차).*(신청|조회|며칠|남|잔여|쓰고|쓸래|낼|내고)|(남은|잔여)\s?(연차|휴가)/.test(t)) return 'leave';
   if(/비품|자산|셀리즈|마우스|키보드|모니터\s?암|거치대|헤드셋|멀티탭|필기구/.test(t) && !/고장|수리|깨|안\s?(돼|켜|됨)|교체|파손/.test(t)) return 'supply';
   if(/고장|교체|나갔|구멍|새요|샙니다|누수|막혔|고쳐|수리|전등|형광등|조명|에어컨|히터|냉난방|환기|추워|춥|더워|덥|고무장갑|휴지|종이컵|정수기|프린터|복합기|깨졌|부서|파손|냄새|청소|민원|의자|모니터|책상|소음|시끄|콘센트/.test(t)) return 'fac';
@@ -1074,7 +1170,7 @@ function handle(t){
   me(t);
   const it=detect(t);
   if(it==='y24'){ verifyLink(t); return; }
-  const route=()=>({condoIntro, condo:()=>flowCondo(condoType(t)), trip:flowTrip, checkup:flowCheckup, who:()=>flowWho(t), dday:flowDday, cal:flowCal, eval:flowEval, notice:()=>flowNotice(), cpart:flowCpart, coffee:flowCoffee, works:showWorks, car:()=>flowRoom({kind:'car', ...parseRoomQuery(t)}), tmi:()=>{ bot('<div class="h">구성원 TMI 열기</div>'); openTmi(); }, cert:()=>flowCert(/경력/.test(t)?'car':/원천/.test(t)?'tax':'emp'), leave:flowLeave, supply:()=>flowSupply(), room:()=>flowRoom(parseRoomQuery(t)), seat:()=>flowSeat(seatIntent(t)||{}), book:()=>flowBook(), mytk:flowMyTickets, onb:flowOnboard, fac:()=>flowFacility(t), reg:()=>flowRegAnswer(t)})[it]();
+  const route=()=>({condoIntro, condo:()=>flowCondo(condoType(t)), trip:flowTrip, checkup:flowCheckup, who:()=>flowWho(t), dday:flowDday, cal:flowCal, eval:flowEval, notice:()=>flowNotice(), cpart:flowCpart, coffee:flowCoffee, works:showWorks, car:()=>flowRoom({kind:'car', ...parseRoomQuery(t)}), tmi:()=>{ bot('<div class="h">구성원 TMI 열기</div>'); openTmi(); }, cert:()=>flowCert(/경력/.test(t)?'car':/원천/.test(t)?'tax':'emp'), leavereq:()=>leaveForm(parseKDate(t), /오전\s?반차/.test(t)?'오전 반차':/오후\s?반차|반차/.test(t)?'오후 반차':'연차'), intro:flowIntro, mycert:flowMyCerts, leave:flowLeave, supply:()=>flowSupply(), room:()=>flowRoom(parseRoomQuery(t)), seat:()=>flowSeat(seatIntent(t)||{}), book:()=>flowBook(), mytk:flowMyTickets, onb:flowOnboard, fac:()=>flowFacility(t), reg:()=>flowRegAnswer(t)})[it]();
   NAV.push({label:t.length>14?t.slice(0,14)+'…':t, fn:route}); updBack();
   botLater(route);
 }
@@ -1383,7 +1479,7 @@ function flowFacility(text){
     const sym=[...sel.sym], descAll=[sym.join(', '), d.desc.trim()].filter(Boolean).join(' — ');
     f.querySelector('[data-err]').innerHTML='';
     const tk={id:'F-'+(S.seq++), floor:d.floor, spot:d.spot, type:d.type, desc:descAll, detail:{sym, since:sel.since, impact:sel.impact, visit:sel.visit, ext:(dirOf(ME.name)||{}).ext||''}, pri:sel.impact==='업무 불가'&&d.pri==='요청'?'긴급':d.pri||'요청', photo, by:ME.name, team:ME.team, status:0, assignee:REGION_OWNER[d.floor.split(' ')[0]], hist:[{s:0,t:stamp()}]};
-    S.tickets.unshift(tk); S.newIds.add(tk.id);
+    S.tickets.unshift(tk); S.newIds.add(tk.id); hrNotify('시설', `${tk.floor} ${tk.spot||''} · ${tk.type}${tk.pri==='긴급'?' · 긴급':''} · ${tk.desc}`, 'fac');
     f.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true); b.querySelectorAll('.ftiles button,[data-fo] button,[data-fc] button,[data-pr] button,[data-sym] button,[data-g] button').forEach(x=>x.disabled=true);
     me('헬프 요청 접수');
     botLater(()=>{
@@ -1404,8 +1500,8 @@ function ticketCard(tk){
 }
 function wireNudge(root){ root.querySelectorAll('[data-nudge]').forEach(x=>x.onclick=()=>{ const tk=S.tickets.find(t=>t.id===x.dataset.nudge);
   if(tk.nudgeAt && Date.now()-tk.nudgeAt<60000){ toast('방금 리마인드 보냄 — 1분 뒤 다시 가능'); return; }
-  tk.nudge=(tk.nudge||0)+1; tk.nudgeAt=Date.now(); x.textContent=`리마인드 보내기 · ${tk.nudge}회`; renderAdmin(); ping('fac');
-  toast(`${tk.assignee||'담당자'} 님께 리마인드 발송${tk.seen?'':' · 아직 미열람'}`); }); }
+  tk.nudge=(tk.nudge||0)+1; tk.nudgeAt=Date.now(); x.textContent=`리마인드 보내기 · ${tk.nudge}회`; hrNotify('리마인드', `#${tk.id} ${tk.floor} ${tk.type} — 리마인드 ${tk.nudge}회`, 'fac', true); ping('fac');
+  toast(`${tk.assignee||'담당자'} 님 · 인사총무팀 메신저로 리마인드 발송${tk.seen?'':' · 아직 미열람'}`); }); }
 function flowMyTickets(){
   const mine=S.tickets.filter(t=>t.by===ME.name);
   if(!mine.length){ const b=bot('<div class="h">접수한 헬프 요청 없음</div><div class="btns"><button class="chip sm" data-n>헬프 요청</button></div>'); b.querySelector('[data-n]').onclick=()=>say('시설·업무환경 헬프', ()=>flowFacility('')); return; }
@@ -1668,9 +1764,9 @@ function flowLeave(){
     <ul class="ul">${en.first?`<li>입사 1년 미만 — 매월 개근 시 1일 발생 · 다음 발생 <b>${mdLabel(en.next)}</b></li>`:`<li>올해 부여 <b>${en.total}일</b> · 12/31 미사용분 소멸</li>`}
       ${!en.first&&rem>0&&new Date().getMonth()>=9?`<li>⚠ 연말 소멸 예정 <b>${rem}일</b> — 사용 계획 등록 권장</li>`:''}</ul>
     ${L.hist.length?`<div class="sub" style="margin-top:10px">최근 사용</div><ul class="ul">${L.hist.slice(-3).reverse().map(h=>`<li>${h.label} · ${h.kind} · ${h.days}일</li>`).join('')}</ul>`:''}
-    <div class="sub" style="margin-top:10px">휴가 신청 · 승인 — 네이버웍스 근태 · 잔여 연차는 매일 동기화</div>
+    <div class="sub" style="margin-top:10px">“다음 주 금요일 연차 쓸게요”처럼 말하면 신청서까지 · 결재 · 캘린더 반영은 네이버웍스 근태 연동 (데모)</div>
     <div class="btns"><button class="btn sm" data-req>휴가 신청</button><button class="chip sm" data-rule>휴가규정</button></div>`, {wide:true});
-  b.querySelector('[data-req]').onclick=()=>WORKS_SOON('휴가 신청');
+  b.querySelector('[data-req]').onclick=()=>nav('휴가 신청', ()=>leaveForm('', '연차'));
   b.querySelector('[data-rule]').onclick=()=>openBoardW('휴가규정');
 }
 /* 휴가 신청 · 승인 — 네이버웍스 근태 (데모: 연결 예정) */
@@ -1873,7 +1969,7 @@ function flowCoffee(){
     if(!pick||coffeeTaken().has(pick)){ toast('다른 날짜를 골라주세요'); return; }
     const memo=f.elements.memo.value.trim();
     const a={id:'A-0'+(S.apprSeq++), type:'커피챗', title:`${wdL(pick)} 희망 · 시간 · 장소 조율 요청`, detail:memo?`“${memo}”`:'한마디 없음', by:ME.name, team:ME.team, t:stamp(), status:'대기', date:pick, seen:null, nudge:0};
-    S.appr.push(a); f.querySelectorAll('input,button').forEach(x=>x.disabled=true); b.querySelectorAll('[data-d]').forEach(x=>x.disabled=true);
+    S.appr.push(a); hrNotify('커피챗', `${wdL(pick)} 희망 · 조율 요청${memo?` · “${memo}”`:''}`, 'life'); f.querySelectorAll('input,button').forEach(x=>x.disabled=true); b.querySelectorAll('[data-d]').forEach(x=>x.disabled=true);
     me('조율 요청 보내기'); botLater(()=>{ bot(`<div class="h">${mk('ok','✓')} 조율 요청 발송 · ${wdL(pick)}</div><div class="sub">인사총무팀 메신저로 전달 · 확정되면 이 채팅방 알림 + 내 일정 자동 등록</div>`); renderAdmin(); ping('life'); });
   };
 }
@@ -1881,7 +1977,7 @@ function myCoffee(a){
   const b=bot(`<div class="k">COFFEE CHAT · 내 요청</div><div class="h">${wdL(a.date)} 커피챗 · 조율 중</div>
     <div class="sub">${seenTxt(a)}${a.nudge?` · 리마인드 ${a.nudge}회`:''} · 1인 1건 — 새 신청은 이 요청이 끝난 뒤</div>
     <div class="btns"><button type="button" class="btn sm" data-nd>리마인드 보내기</button><button type="button" class="btn sm line" data-cx>요청 취소</button></div>`, {wide:true});
-  b.querySelector('[data-nd]').onclick=e=>{ a.nudge=(a.nudge||0)+1; e.target.textContent=`리마인드 보냄 · ${a.nudge}회`; toast('인사총무팀에 리마인드 발송'); renderAdmin(); };
+  b.querySelector('[data-nd]').onclick=e=>{ a.nudge=(a.nudge||0)+1; e.target.textContent=`리마인드 보냄 · ${a.nudge}회`; hrNotify('리마인드', `커피챗 ${wdL(a.date)} — 리마인드 ${a.nudge}회`, 'life', true); toast('인사총무팀 메신저로 리마인드 발송'); };
   b.querySelector('[data-cx]').onclick=()=>{ a.status='반려'; a.memo='신청자 취소'; renderAdmin(); say('커피챗 요청 취소', ()=>bot(`<div class="h">커피챗 요청 취소 · ${wdL(a.date)}</div><div class="sub">다른 날짜로 다시 신청 가능</div>`)); };
 }
 
@@ -1976,12 +2072,14 @@ const CONDO = [
   {id:'child_wed', l:'자녀 결혼', days:1, money:20, docs:['청첩장','가족관계증명서'], post:'청첩 소식'},
   {id:'parent', l:'부모상', sad:true, rel:'부친 / 모친', days:5, money:50, docs:['가족관계증명서','부고장 또는 사망진단서 사본'], wreath:true, post:'부고'},
   {id:'inlaw', l:'배우자 부모상', sad:true, rel:'장인 / 장모 / 시부 / 시모', days:5, money:50, docs:['가족관계증명서','혼인관계증명서','부고장 또는 사망진단서 사본'], wreath:true, post:'부고'},
+  {id:'child_d', l:'자녀상', sad:true, rel:'아들 / 딸', days:5, money:50, docs:['가족관계증명서','부고장 또는 사망진단서 사본'], wreath:true, post:'부고'},
+  {id:'sibling', l:'형제자매상', sad:true, rel:'형 / 오빠 / 누나 / 언니 / 남동생 / 여동생 (방계혈족)', days:3, money:20, docs:['가족관계증명서 (형제자매 관계 확인)','부고장 또는 사망진단서 사본'], wreath:true, post:'부고'},
   {id:'grand', l:'조부모상', sad:true, rel:'친조부 / 친조모 / 외조부 / 외조모', days:3, money:20, docs:['가족관계증명서 (조부모 관계 확인)','부고장 또는 사망진단서 사본'], wreath:true, post:'부고'},
   {id:'birth', l:'배우자 출산', days:20, money:30, docs:['출생증명서 또는 주민등록등본 (자녀 등재)'], fruit:true, post:'출산 소식'},
   {id:'etc', l:'기타', days:0, money:0, docs:['인사총무팀 안내에 따름'], post:'소식'}
 ];
 const CONDO_STEPS=['접수','확인','지급 · 처리','완료'];
-const CONDO_CAT = [['경사', ['self_wed','child_wed','birth']], ['조사', ['parent','inlaw','grand']], ['기타', ['etc']]];
+const CONDO_CAT = [['경사', ['self_wed','child_wed','birth']], ['조사', ['parent','inlaw','child_d','grand','sibling']], ['기타', ['etc']]];
 function flowCondoGuide(){
   const b=bot(`<div class="k">FAMILY EVENT · 기준</div><div class="h">경조금 · 경조휴가 기준</div><div class="sub">경조휴가 — 연차 차감 없음 · 휴가 신청은 네이버웍스</div>
     ${CONDO_CAT.map(([g,ids])=>`<div class="lcg">${g}</div><div class="tablewrap"><table><thead><tr><th>유형</th><th>휴가</th><th>경조금</th><th>제공</th></tr></thead><tbody>${ids.map(id=>{ const c=CONDO.find(x=>x.id===id);
@@ -1991,6 +2089,8 @@ function flowCondoGuide(){
   b.querySelector('[data-rg]').onclick=()=>openBoardW('경조 관련 규정');
 }
 function condoType(t){
+  if(/(자녀|아들|딸)/.test(t) && /상|돌아가|별세|부고|사망/.test(t) && !/결혼/.test(t)) return 'child_d';
+  if(/(형제|자매|형님|오빠|누나|언니|남동생|여동생|동생)/.test(t) && /상|돌아가|별세|부고|사망/.test(t)) return 'sibling';
   if(/조부|조모|할아버지|할머니|외조|친조/.test(t) && /상|돌아가|별세|부고/.test(t)) return 'grand';
   if(/(장인|장모|시아버지|시어머니|시부|시모|빙부|빙모)/.test(t) && /상|돌아가|별세|부고/.test(t)) return 'inlaw';
   if(/(아버지|어머니|부친|모친|아빠|엄마)/.test(t) && /상|돌아가|별세|부고/.test(t)) return 'parent';
@@ -2042,7 +2142,7 @@ function flowCondo(tid, slot){
     f.querySelector('[data-err]').innerHTML='';
     const en={id:'C-'+(L.condoSeq++), type:c.id, l:c.l, by:ME.name, team:ME.team, date:E('date'), rel:E('rel'), hall:E('hall'), out:E('out'), tel:E('tel'), time:E('time'), fruit:E('fruit'), addr:E('addr'), mlink:E('mlink').trim(),
       post:E('post')==='1', posted:false, wreath:E('wreath')||null, wreathSent:false, docs:[...fdocs], step:0, t:stamp()};
-    L.condo.push(en); renderAdmin(); ping('life');
+    L.condo.push(en); hrNotify('경조사', `${c.l} 접수${en.post?' · 게시 희망':''}`, 'life', true); ping('life');
     f.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
     b.querySelectorAll('[data-fdoc]').forEach(x=>x.disabled=true);
     me(`${c.l} 접수`);
@@ -2249,7 +2349,7 @@ function adminLife(){
       <p class="desc">${esc(c.by)} (${esc(c.team)}) · ${md(c.date)}${c.rel?` · ${esc(c.rel)}`:''}${c.hall?` · ${esc(c.hall)}`:''}${c.out?` · 발인 ${md(c.out)}`:''}</p>
       <div class="meta">알림 — 대표이사 · 인사총무팀 ${c.t}${c.mlink?` · <a href="${esc(c.mlink)}" target="_blank" rel="noopener" style="color:var(--blue-deep)">${mlinkLabel(ct)}</a>`:''} · 서류 ${c.docs.length}/${ct.docs.length}${c.docs.length?` (${c.docs.map(esc).join(', ')})`:''} · 게시 ${c.post?(c.posted?'완료':'요청'):'안 함'}${c.wreath?` · 조화 ${c.wreath==='받음'?(c.wreathSent?'발송 완료':'발송 필요'):'사양'}`:''}${c.fruit?` · 과일바구니 ${md(c.fruit)} ${esc(c.addr)}`:''}</div></div><div></div>
       <div class="flow" style="grid-column:1/-1;max-width:460px">${CONDO_STEPS.map((s,i)=>`<div class="step ${i<c.step||(c.step===3&&i===3)?'done':i===c.step?'stop':''}">${s}</div>`+(i<3?'<span class="arrow">→</span>':'')).join('')}</div>
-      ${c.post&&(c.aiText!=null||c.aiBusy)?`<div class="aipost"><div class="aph"><b>게시판용 글 · ${c.aiSrc||'작성 중'}</b><span class="sp"></span>${c.aiBusy?'<span class="sub">작성 중…</span>':`<button class="btn sm line" data-caicp="${c.id}">복사</button><button class="btn sm line" data-cai="${c.id}">다시 쓰기</button>`}</div>
+      ${c.post&&(c.aiText!=null||c.aiBusy)?`<div class="aipost"><div class="aph"><b>게시판용 글 · ${c.aiSrc||'작성 중'}</b><span class="sp"></span>${c.aiBusy?'<span class="sub">작성 중…</span>':`<button class="btn sm line" data-caicp="${c.id}">복사</button><button class="btn sm line" data-caibd>경조사 게시판 열기</button><button class="btn sm line" data-cai="${c.id}">다시 쓰기</button>`}</div>
         <textarea data-caitx="${c.id}" rows="9" ${c.aiBusy?'readonly':''}>${esc(c.aiText||'')}</textarea></div>`:''}
       <div class="act">${c.post&&c.aiText==null&&!c.aiBusy?`<button class="btn sm" data-cai="${c.id}">게시글 AI 작성</button>`:''}${c.post&&!c.posted?`<button class="btn sm soft" data-cpost="${c.id}">${ct.post} 게시 승인</button>`:''}${c.wreath==='받음'&&!c.wreathSent?`<button class="btn sm soft" data-cwr="${c.id}">조화 발송 완료</button>`:''}${c.step<3?`<button class="btn sm" data-cnext="${c.id}">${CONDO_STEPS[c.step+1]} →</button>`:''}</div></div>`; }).join('')}
     <h3>C파트 배치전 · 정기 검진</h3><p class="hint">입사 6개월 이내 배치전 · 이후 12개월 주기 · 기한순</p>
@@ -2277,6 +2377,7 @@ function wireLife(B){
     const r=await writePost(c, ct, t=>{ c.aiText=t; const ta=document.querySelector(`[data-caitx="${c.id}"]`); if(ta) ta.value=t; });
     c.aiBusy=false; c.aiText=r.text; c.aiSrc=r.src; renderAdmin(); });
   B.querySelectorAll('[data-caitx]').forEach(t=>t.oninput=()=>{ const c=find(t.dataset.caitx); c.aiText=t.value; });
+  B.querySelectorAll('[data-caibd]').forEach(b=>b.onclick=()=>openBoardW('경조사'));
   B.querySelectorAll('[data-caicp]').forEach(b=>b.onclick=async()=>{ const c=find(b.dataset.caicp), ta=B.querySelector(`[data-caitx="${c.id}"]`);
     try{ await navigator.clipboard.writeText(ta.value); }catch(e){ ta.select(); try{ document.execCommand('copy'); }catch(_){} }
     b.textContent='복사됨'; toast('게시글 복사 — 사내 소식 게시판에 붙여넣기'); setTimeout(()=>{ b.textContent='복사'; },1600); });
@@ -2692,6 +2793,398 @@ function logout(){
   try{ sessionStorage.removeItem('hd_session'); }catch(e){}
   const id=SESSION?SESSION.id:''; SESSION=null; closeModal($('#ovl')); renderLogin(id); toast('로그아웃 완료');
 }
+
+/* =====================================================================
+   11/26 · 팀 의견 반영 — 인사총무팀 메신저 알림 · 증명서 읽음 확인 · 업무 담당 DB
+   · 할 일 완료 팡파레 · 웍스 캘린더 동기화(가상) · 내 현황 패널
+   · 다음 단계: 연차 선제 제안 · 말하면 처리까지(연차) · 입사자 소개·버디 · 문의 리포트 · 행사 기획
+   ===================================================================== */
+const CAN_SAMPLE = () => !!(window.claude && claude.use);
+async function aiDraft(prompt, fallback, onText){
+  let sample=null; try{ if(CAN_SAMPLE()) sample=await Promise.race([claude.use('sample'), new Promise(r=>setTimeout(()=>r(null),4000))]); }catch(e){ sample=null; }
+  if(!sample) return {text:fallback, src:'템플릿 초안 · AI 미연결 환경'};
+  try{ const r=await sample(prompt,{modelTier:'quick', onText:({text})=>onText&&onText(text)}); return {text:r.text.trim(), src:'Claude 작성 · 검토 후 사용'}; }
+  catch(e){ return {text:fallback, src:e&&e.code==='not_granted'?'템플릿 초안 · AI 권한 없음':'템플릿 초안 · AI 응답 실패'}; }
+}
+async function copyText(t){ try{ await navigator.clipboard.writeText(t); toast('복사 완료'); }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.append(ta); ta.select(); try{ document.execCommand('copy'); toast('복사 완료'); }catch(_){ toast('복사가 막혀 있어요 — 직접 선택해서 복사'); } ta.remove(); } }
+
+/* ---------- 할 일 완료 — 팡파레 ---------- */
+function celebrate(from, label, big){ fanfare(!!big, from); if(label) setTimeout(()=>toast(`🎉 ${label} — 할 일 완료!`), 120); setTimeout(renderMyPane, 50); }
+
+/* ---------- 인사총무팀 웍스 메신저 알림 (가상) ---------- */
+const HR_ICON = {시설:'🛠', 리마인드:'🔔', 커피챗:'☕', 경조사:'🕊', 증명서:'📄', 휴가:'🌴', 소개:'👋', 공가:'🩺', 경조품:'🎁'};
+const hrFeed = () => S.hrFeed || (S.hrFeed=[
+  {kind:'증명서', text:'김하늘 · 재직증명서(영문) 원본 (직인) 2부 · 비자 신청', tab:'cert', t:'11/26 09:15', read:false},
+  {kind:'시설', text:'한소윤 · 지사 지하1층 주차장 출입 게이트 · 시설 파손·수리 · 긴급', tab:'fac', t:'11/26 08:41', read:false},
+  {kind:'리마인드', text:'박서연 · #F-1040 본사 42층 전등 — 리마인드 1회', tab:'fac', t:'11/25 17:10', read:true}
+]);
+function hrNotify(kind, text, tab, quiet){
+  hrFeed().unshift({kind, text:`${ME.name} · ${text}`, tab, t:stamp(), read:false});
+  renderAdmin();
+  if(!quiet) setTimeout(()=>toast('📨 인사총무팀 웍스 메신저로 알림을 보냈어요'), 1500);
+}
+function hrStrip(){
+  const F=hrFeed(), un=F.filter(x=>!x.read).length, open=S.hrOpen;
+  return `<div class="hrfeed ${un?'on':''}"><div class="hrf-h"><span class="hrf-ic">📨</span><b>인사총무팀 웍스 메신저</b>${un?`<span class="cnt">${un}</span>`:''}<span class="sub">요청 · 리마인드 · 커피챗 접수 시 자동 알림</span><span class="sp"></span><button type="button" class="chip sm" data-hrf>${open?'접기':'알림 보기'}</button></div>
+    ${open?`<ul class="hrf-l">${F.slice(0,8).map((x,i)=>`<li class="${x.read?'':'un'}"><span>${HR_ICON[x.kind]||'📨'}</span><div><b>${x.kind}</b> ${esc(x.text)}<small>${x.t}</small></div>${x.tab?`<button type="button" class="chip sm" data-hrgo="${i}">열기</button>`:''}</li>`).join('')}</ul>`
+      :`<div class="hrf-last">${F[0]?`${HR_ICON[F[0].kind]||'📨'} <b>${F[0].kind}</b> ${esc(F[0].text)} <small>${F[0].t}</small>`:'새 알림 없음'}</div>`}</div>`;
+}
+function wireHrStrip(body){
+  const t=body.querySelector('[data-hrf]'); if(t) t.onclick=()=>{ S.hrOpen=!S.hrOpen; if(S.hrOpen) setTimeout(()=>{ hrFeed().forEach(x=>x.read=true); }, 1500); renderAdmin(); };
+  body.querySelectorAll('[data-hrgo]').forEach(b=>b.onclick=()=>{ const x=hrFeed()[+b.dataset.hrgo]; x.read=true; S.hrOpen=false; S.tab=x.tab; renderAdmin(); });
+}
+
+/* ---------- 증명서 — 요청 · 담당자 열람 · 발급 · 직원 읽음 확인 ---------- */
+const CERT_KINDS = ['재직증명서','경력증명서','근로소득 원천징수영수증'];
+const certs = () => S.certs || (S.certs=[
+  {id:'R-302', by:'김하늘', team:'플랫폼운영팀', kind:'재직증명서', lang:'영문', purpose:'비자 신청', recv:'원본 (직인)', copies:2, t:'11/26 09:15', seen:null, status:'요청', nudge:0},
+  {id:'R-301', by:'정우진', team:'서비스기획팀', kind:'경력증명서', lang:'국문', purpose:'대출 서류', recv:'PDF (메일)', copies:1, t:'11/24 10:20', seen:'11/24 11:02', status:'발급', issued:'11/25 09:40', readAt:null, nudge:0},
+  {id:'R-300', by:'박서연', team:'재무회계팀', kind:'재직증명서', lang:'국문', purpose:'관공서 제출', recv:'원본 (직인)', copies:1, t:'11/20 14:05', seen:'11/20 14:30', status:'발급', issued:'11/21 10:00', readAt:'11/21 10:12', nudge:0}
+]);
+let certSeq = 303;
+function certStatus(c){
+  if(c.status==='요청') return `<span class="st ${c.seen?'warn':'new'}">${c.seen?'확인 · 발급 준비':'접수'}</span>`;
+  return c.readAt?`<span class="st done">수령 확인</span>`:`<span class="st warn">발급 · 미확인</span>`;
+}
+function certCard(c){
+  const mine=c.by===ME.name;
+  return `<div class="cert" data-a="${c.status==='요청'?'apply':c.readAt?'done':'alert'}"><div class="ch"><span class="id">${c.id}</span>${certStatus(c)}<b>${c.kind} · ${c.lang} · ${c.copies}부</b></div>
+    <div class="sub">${esc(c.purpose)} · ${c.recv} · 요청 ${c.t}</div>
+    <div class="tkseen">${c.status==='요청'?seenTxt(c):`발급 ${c.issued} · ${c.readAt?`✓ 수령 확인 ${c.readAt}`:'아직 확인 안 함'}`}${c.nudge?` · 리마인드 ${c.nudge}회`:''}</div>
+    ${mine&&c.status==='요청'?`<div class="btns"><button type="button" class="chip sm" data-cnudge="${c.id}">리마인드 보내기</button></div>`:''}
+    ${mine&&c.status==='발급'&&!c.readAt?`<div class="btns"><button type="button" class="btn sm" data-cread="${c.id}">${c.recv.startsWith('PDF')?'메일로 받았어요':'인사총무팀에서 받았어요'} · 확인</button></div>`:''}</div>`;
+}
+function wireCert(root){
+  root.querySelectorAll('[data-cnudge]').forEach(x=>x.onclick=()=>{ const c=certs().find(y=>y.id===x.dataset.cnudge);
+    if(c.nudgeAt && Date.now()-c.nudgeAt<60000){ toast('방금 리마인드 보냄 — 1분 뒤 다시 가능'); return; }
+    c.nudge=(c.nudge||0)+1; c.nudgeAt=Date.now(); x.textContent=`리마인드 보냄 · ${c.nudge}회`; hrNotify('리마인드', `증명서 ${c.id} ${c.kind} — 리마인드 ${c.nudge}회`, 'cert'); });
+  root.querySelectorAll('[data-cread]').forEach(x=>x.onclick=()=>{ const c=certs().find(y=>y.id===x.dataset.cread); c.readAt=stamp(); renderAdmin();
+    const card=x.closest('.cert'), tmp=document.createElement('div'); tmp.innerHTML=certCard(c); const nc=tmp.firstElementChild; card.replaceWith(nc); celebrate(nc, `${c.kind} 수령 확인`); });
+}
+function flowMyCerts(){
+  const L=certs().filter(c=>c.by===ME.name);
+  const b=bot(`<div class="k">MY CERTIFICATES</div><div class="h">내 증명서 요청 · ${L.length}건</div>
+    ${L.length?L.map(certCard).join(''):'<div class="sub">요청 내역 없음</div>'}
+    <div class="sub" style="margin-top:8px">발급되면 이 채팅방으로 알림 · 받은 뒤 <b>확인</b>을 누르면 인사총무팀에 읽음 표시</div>`, {wide:true});
+  wireCert(b);
+}
+flowCert = function(){
+  const mine=certs().filter(c=>c.by===ME.name && !(c.status==='발급'&&c.readAt));
+  const b=bot(`<div class="k">CERTIFICATE</div><div class="h">증명서 발급</div>
+    <div class="cert-2"><div><b>바로 발급 · 네이버웍스</b><div class="sub">국문 재직 · 경력 · 원천징수영수증 PDF — 즉시</div><div class="btns"><button type="button" class="btn sm" data-w>네이버웍스 증명서 발급</button></div></div>
+    <div><b>인사총무팀 요청</b><div class="sub">직인 원본 · 영문 · 특수 양식 — 1–2 영업일</div>
+      <form data-cf class="cform">
+        <label>종류<select name="kind">${CERT_KINDS.map(k=>`<option>${k}</option>`).join('')}</select></label>
+        <label>언어<select name="lang"><option>국문</option><option>영문</option></select></label>
+        <label>수령<select name="recv"><option>PDF (메일)</option><option>원본 (직인)</option></select></label>
+        <label>부수<select name="copies"><option>1</option><option>2</option><option>3</option></select></label>
+        <label class="w">용도<input name="purpose" maxlength="30" placeholder="예) 비자 신청 · 대출 서류"></label>
+        <button class="btn sm" type="submit">요청 보내기</button></form></div></div>
+    ${mine.length?`<div class="lbl">진행 중인 내 요청</div>${mine.map(certCard).join('')}`:''}`, {wide:true});
+  b.querySelector('[data-w]').onclick=()=>WORKS_SOON('증명서 발급');
+  wireCert(b);
+  const f=b.querySelector('[data-cf]'); f.onsubmit=e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(f));
+    if(!d.purpose.trim()){ f.elements.purpose.focus(); toast('용도를 적어 주세요'); return; }
+    const c={id:'R-'+(certSeq++), by:ME.name, team:ME.team, kind:d.kind, lang:d.lang, purpose:d.purpose.trim(), recv:d.recv, copies:+d.copies, t:stamp(), seen:null, status:'요청', nudge:0};
+    certs().unshift(c); f.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
+    hrNotify('증명서', `${c.kind}(${c.lang}) ${c.recv} ${c.copies}부 · ${c.purpose}`, 'cert');
+    say('증명서 요청', ()=>{ const r=bot(`<div class="h">${mk('ok','✓')} 요청 접수 · ${c.id}</div><div class="sub">담당 오세훈 (내선 1403) · 열람 · 발급 시 이 채팅방 알림</div>${certCard(c)}`, {wide:true}); wireCert(r); }); };
+};
+function adminCert(){
+  const L=certs(), req=L.filter(c=>c.status==='요청'), unread=L.filter(c=>c.status==='발급'&&!c.readAt);
+  return `<div class="stats"><div class="stat hl"><small>발급 요청</small><b>${req.length}<span>건</span></b><div class="cap">미열람 ${req.filter(c=>!c.seen).length}건</div></div>
+      <div class="stat"><small>발급 · 직원 미확인</small><b>${unread.length}<span>건</span></b><div class="cap">읽음 확인 대기</div></div>
+      <div class="stat"><small>수령 확인</small><b>${L.filter(c=>c.readAt).length}<span>건</span></b><div class="cap">이번 달</div></div></div>
+    <h3>증명서 요청 · 읽음 확인</h3><p class="hint">직인 원본 · 영문 · 특수 양식 — 발급 완료 처리 시 직원 채팅방 알림 · 직원이 확인하면 읽음 표시</p>
+    ${L.map(c=>`<div class="tk"><div><span class="id">${c.id}</span>${certStatus(c)}${c.by===ME.name?'<span class="tagm">DEMO USER</span>':''}
+      <p class="desc">${c.kind} · ${c.lang} · ${c.copies}부 · ${c.recv}</p><div class="meta">${esc(c.by)} (${esc(c.team)}) · ${c.t} · 용도 ${esc(c.purpose)}</div></div><div></div>
+      <div class="meta">${c.status==='요청'?(c.seen?`열람 ${c.seen}`:'미열람'):`발급 ${c.issued} · ${c.readAt?`<b style="color:var(--a-done-i)">✓ 직원 읽음 ${c.readAt}</b>`:'<b style="color:var(--a-alert-i)">직원 안 읽음</b>'}`}${c.nudge?` · <b style="color:var(--a-alert-i)">리마인드 ${c.nudge}회</b>`:''}</div>
+      <div class="act">${c.status==='요청'?`<button class="btn sm" data-cissue="${c.id}">발급 완료 · 직원 알림</button>`:!c.readAt?`<button class="btn sm line" data-cping="${c.id}">확인 요청 다시 보내기</button>`:''}</div></div>`).join('')}`;
+}
+
+/* ---------- 업무 담당 DB — 관리자 지정 · 봇 답변에 바로 반영 ---------- */
+const WHOS = () => S.who || (S.who=WHO.map(w=>({...w, k:[...w.k], sub:'', backup:'', upd:'초기 등록'})));
+whoMatch = function(q){ const s=q.toLowerCase().replace(/\s/g,''); return WHOS().map(w=>({w, sc:w.k.reduce((a,k)=>a+(k&&s.includes(k.toLowerCase().replace(/\s/g,''))?k.length:0),0)})).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc).map(x=>x.w); };
+const DIR_OPTS = (cur, none) => `${none?`<option value="" ${!cur?'selected':''}>없음</option>`:''}${DIR.map(d=>`<option value="${d.n}" ${d.n===cur?'selected':''}>${d.n} · ${d.t}</option>`).join('')}`;
+function adminDuty(){
+  const q=(S.dutyQ||'').trim(), L=WHOS().map((w,i)=>({w,i})).filter(({w})=>!q||[w.task,w.sub,w.n,w.backup,...w.k].join(' ').includes(q));
+  return `<h3 style="margin-top:0">업무 담당 DB</h3><p class="hint">“○○ 누구한테 물어봐요?” 답변 기준 — 바꾸면 봇 답변에 바로 반영 · 웍스 프로필 담당 업무와 주 1회 대조</p>
+    <div class="dutybar"><input data-dutyq placeholder="업무 · 담당자 · 키워드 검색" value="${esc(q)}"><span class="sub">${L.length} / ${WHOS().length}개</span></div>
+    <div class="tablewrap"><table class="duty"><thead><tr><th>업무</th><th>세부 업무</th><th>키워드 <span class="sub">쉼표 구분</span></th><th>담당</th><th>부재 시</th><th>수정</th><th></th></tr></thead><tbody>
+    ${L.map(({w,i})=>`<tr><td><input data-dt="${i}" data-f="task" value="${esc(w.task)}" aria-label="업무"></td><td><input data-dt="${i}" data-f="sub" value="${esc(w.sub)}" placeholder="＋ 세부 업무" aria-label="세부 업무"></td><td><input data-dt="${i}" data-f="k" value="${esc(w.k.join(', '))}" aria-label="키워드"></td>
+      <td><select data-dt="${i}" data-f="n" aria-label="담당">${DIR_OPTS(w.n)}</select></td><td><select data-dt="${i}" data-f="backup" aria-label="부재 시 담당">${DIR_OPTS(w.backup,true)}</select></td><td class="sub nowrap">${w.upd}</td><td><button class="btn sm line" data-ddel="${i}">삭제</button></td></tr>`).join('')}
+    </tbody></table></div>
+    <form class="dutyadd" data-dadd><input name="task" placeholder="새 업무 (예: 사내 동호회 지원)" required><input name="k" placeholder="키워드 (예: 동호회, 소모임)"><select name="n">${DIR_OPTS('정다은')}</select><button class="btn sm" type="submit">추가</button></form>`;
+}
+function wireDuty(body){
+  const q=body.querySelector('[data-dutyq]'); if(q) q.oninput=()=>{ S.dutyQ=q.value; clearTimeout(window._dq); window._dq=setTimeout(()=>{ renderAdmin(); const n=document.querySelector('[data-dutyq]'); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } }, 300); };
+  body.querySelectorAll('[data-dt]').forEach(x=>x.onchange=()=>{ const w=WHOS()[+x.dataset.dt], f=x.dataset.f;
+    if(f==='k') w.k=x.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean); else w[f]=x.value;
+    w.upd=`${stamp()} · ${SESSION?SESSION.name:'관리자'}`; toast('저장 · 봇 답변에 바로 반영'); renderAdmin(); });
+  body.querySelectorAll('[data-ddel]').forEach(x=>x.onclick=()=>{ const w=WHOS()[+x.dataset.ddel]; WHOS().splice(+x.dataset.ddel,1); toast(`「${w.task}」 삭제`); renderAdmin(); });
+  const f=body.querySelector('[data-dadd]'); if(f) f.onsubmit=e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(f)); if(!d.task.trim()) return;
+    WHOS().unshift({task:d.task.trim(), k:(d.k||d.task).split(/[,，]/).map(s=>s.trim()).filter(Boolean), n:d.n, sub:'', backup:'', upd:`${stamp()} · 신규`}); S.dutyQ=''; toast('업무 추가 · 봇 답변에 바로 반영'); renderAdmin(); };
+}
+const _whoCard = whoCard;
+whoCard = function(w){ let h=_whoCard(w); const extra=[w.sub?esc(w.sub):'', w.backup?`부재 시 ${esc(w.backup)}${dirOf(w.backup)?' · 내선 '+dirOf(w.backup).ext:''}`:''].filter(Boolean).join(' · ');
+  if(extra) h=h.replace('<div class="sub">내선', `<div class="sub">${extra}</div><div class="sub">내선`); return h; };
+
+/* ---------- 웍스 캘린더 동기화 (가상) ---------- */
+const worksSync = () => S.wsync || (S.wsync={at:'11/26 08:55', auto:true});
+function syncBand(){ const w=worksSync(); return `<div class="wsync"><span class="wdot on"></span><div><b>네이버웍스 캘린더 연동</b><span class="sub">봇에서 추가 · 수정 → 웍스에 바로 반영 · 웍스에서 바꾼 일정 → 5분마다 가져오기 · 마지막 ${w.at}</span></div><button type="button" class="chip sm" data-wsnow>지금 동기화</button></div>`; }
+function wireSync(root){ const x=root.querySelector('[data-wsnow]'); if(x) x.onclick=()=>{ x.disabled=true; x.textContent='동기화 중…'; setTimeout(()=>{ worksSync().at=stamp(); const band=x.closest('.wsync'), tmp=document.createElement('div'); tmp.innerHTML=syncBand(); band.replaceWith(tmp.firstElementChild); wireSync(root); renderMyPane(); toast('웍스 캘린더와 동기화 완료 · 변경 0건 (데모)'); }, 900); }; }
+function addMyEvent(d, t, s, share){ const L=LF(); (L.myEvents[ME.name]=L.myEvents[ME.name]||[]).push({d, t, s, share:share!==false, works:stamp()}); worksSync().at=stamp(); }
+const _flowCal = flowCal;
+flowCal = function(){ _flowCal(); const b=msgs.lastElementChild; const h=b&&b.querySelector('.calbar'); if(h){ h.insertAdjacentHTML('beforebegin', syncBand()); wireSync(b); }
+  const f=b&&b.querySelector('[data-cl]'); if(f){ f.insertAdjacentHTML('afterend', `<form class="link caladd" data-ca><input name="d" type="date" min="${ymd(dayAdd(0))}" required aria-label="날짜"><input name="t" placeholder="내 일정 추가 — 예) 병원 · 외근" required maxlength="30" aria-label="일정"><button class="btn sm" type="submit">추가 · 웍스 반영</button></form>`);
+    const ca=b.querySelector('[data-ca]'); ca.onsubmit=e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(ca)); addMyEvent(d.d, d.t.trim(), '내가 추가 · 웍스 캘린더 반영', true); toast(`${md(d.d)} 「${d.t.trim()}」 추가 · 네이버웍스 캘린더 반영 (데모)`); say('일정 추가', flowCal); }; } };
+
+/* ---------- 연차 — 선제 제안 + 말하면 처리까지 ---------- */
+const WD = ['일','월','화','수','목','금','토'];
+function parseKDate(t){
+  const base=dayAdd(0); let m;
+  if(/모레/.test(t)) return ymd(dayAdd(2));
+  if(/내일/.test(t)) return ymd(dayAdd(1));
+  if(/오늘/.test(t)) return ymd(base);
+  if((m=t.match(/(\d{1,2})\s?[\/.월]\s?(\d{1,2})\s?일?/))){ const y=base.getFullYear(); let d=new Date(y, +m[1]-1, +m[2]); if(d<base) d=new Date(y+1, +m[1]-1, +m[2]); return ymd(d); }
+  if((m=t.match(/(다음\s?주|담주|이번\s?주|금주)?\s?([월화수목금])요일/))){ const wd=WD.indexOf(m[2]); const mon=new Date(base); mon.setDate(base.getDate()-((base.getDay()+6)%7));
+    const d=new Date(mon); d.setDate(mon.getDate()+(wd-1)+(/다음|담/.test(m[1]||'')?7:0)); if(!m[1] && d<base) d.setDate(d.getDate()+7); return ymd(d); }
+  return null;
+}
+const leadOf = p => { const d=dirOf(p.name); if(!d) return '팀장'; const L=DIR.filter(x=>x.t===d.t&&x.s>0).sort((a,b)=>a.s-b.s)[0]; return L&&L.n!==p.name?L.n:'이상민'; };
+function leaveSuggest(){
+  const yr=dayAdd(0).getFullYear(), c=[];
+  for(let d=dayAdd(1); d.getFullYear()===yr; d=new Date(d.getTime()+86400000)){ if(!isWork(d)) continue;
+    let a=new Date(d), z=new Date(d); do a=new Date(a.getTime()-86400000); while(!isWork(a)); do z=new Date(z.getTime()+86400000); while(!isWork(z));
+    const len=Math.round((z-a)/86400000)-1; if(len>=4) c.push({d:ymd(d), from:ymd(new Date(a.getTime()+86400000)), to:ymd(new Date(z.getTime()-86400000)), len}); }
+  return c.sort((x,y)=>y.len-x.len||x.d.localeCompare(y.d))[0]||null;
+}
+function miniCal(from, to, pick){
+  const s=new Date(from+'T00:00:00'); s.setDate(s.getDate()-s.getDay()); const e=new Date(to+'T00:00:00'); e.setDate(e.getDate()+(6-e.getDay()));
+  let h='<div class="mcal">'+WD.map(w=>`<b>${w}</b>`).join('');
+  for(let d=new Date(s); d<=e; d=new Date(d.getTime()+86400000)){ const k=ymd(d), inR=k>=from&&k<=to; h+=`<span class="${k===pick?'pick':''} ${inR?'in':''} ${isWork(d)?'':'off'}">${d.getDate()}</span>`; }
+  return h+'</div>';
+}
+function leaveProposal(){
+  const en=entitlement(ME), rem=en.total-leaveOf(ME.name).used; if(en.first||rem<=0) return;
+  const sg=leaveSuggest(); if(!sg) return;
+  const b=bot(`<div class="k">먼저 알려 드려요 · 연차</div><div class="h">연차 ${rem}일이 12/31에 소멸 예정이에요</div>
+    <div class="band note">${mk('ok','🗓')}<div><b>연휴 만들기 제안</b> · ${wdL(sg.d)} 하루만 쓰면 <b>${md(sg.from)}–${md(sg.to)} ${sg.len}일 연휴</b></div></div>
+    ${miniCal(sg.from, sg.to, sg.d)}
+    <div class="sub">팀 일정 · ${wdL(sg.d)} 부재 0명 · 주요 회의 없음 (웍스 캘린더 기준 · 예시)</div>
+    <div class="btns"><button type="button" class="btn sm" data-lgo>바로 신청</button><button type="button" class="chip sm" data-lother>다른 날짜</button></div>`, {wide:true});
+  b.querySelector('[data-lgo]').onclick=()=>nav(`${wdL(sg.d)} 연차`, ()=>leaveForm(sg.d, '연차'));
+  b.querySelector('[data-lother]').onclick=()=>nav('다른 날짜', ()=>leaveForm('', '연차'));
+}
+function leaveForm(date, kind='연차'){
+  const en=entitlement(ME), L=leaveOf(ME.name), rem=en.total-L.used, lead=leadOf(ME);
+  const days=k=>k==='연차'?1:0.5;
+  const b=bot(`<div class="k">LEAVE REQUEST</div><div class="h">${date?'연차 신청서 · 작성 완료':'연차 신청서'}</div>
+    ${rem<1?`<div class="band warn">${mk('warn','!')}<div>잔여 연차 ${rem}일 — ${en.first?`입사 1년 미만은 매월 개근 시 1일 발생 · 다음 발생 ${mdLabel(en.next)}`:'올해 연차 모두 사용'}</div></div>`:date?'<div class="sub">결재자 · 잔여 연차까지 채웠어요 — 확인만 눌러 주세요</div>':''}
+    <form data-lf><dl class="kv lfk"><dt>종류</dt><dd><select name="kind" aria-label="종류">${['연차','오전 반차','오후 반차'].map(k=>`<option ${k===kind?'selected':''}>${k}</option>`).join('')}</select></dd>
+      <dt>날짜</dt><dd><input type="date" name="d" value="${date}" min="${ymd(dayAdd(0))}" required aria-label="날짜"> <span class="sub" data-wd>${date?wdL(date):''}</span></dd>
+      <dt>결재자</dt><dd>팀장 ${esc(lead)} <span class="sub">· 자동 지정</span></dd>
+      <dt>잔여</dt><dd data-rem>${rem}일 → <b>${rem-days(kind)}일</b></dd></dl>
+      <div data-lerr></div>
+      <div class="btns"><button class="btn sm" type="submit">결재 올리기</button><button type="button" class="chip sm" data-lrule>휴가규정</button></div></form>
+    <div class="sub" style="margin-top:6px">데모 — 실제 결재 · 근태 반영은 네이버웍스 근태 · 결재 API 연동 전제</div>`, {wide:true});
+  const f=b.querySelector('[data-lf]');
+  f.elements.kind.onchange=()=>{ b.querySelector('[data-rem]').innerHTML=`${rem}일 → <b>${rem-days(f.elements.kind.value)}일</b>`; };
+  f.elements.d.onchange=()=>{ b.querySelector('[data-wd]').textContent=f.elements.d.value?wdL(f.elements.d.value):''; };
+  b.querySelector('[data-lrule]').onclick=()=>openBoardW('휴가규정');
+  f.onsubmit=e=>{ e.preventDefault(); const k=f.elements.kind.value, d=f.elements.d.value, dd=new Date(d+'T00:00:00');
+    if(!isWork(dd)){ f.querySelector('[data-lerr]').innerHTML=`<div class="band danger">${mk('no','✕')}<div>${wdL(d)}은 휴일 — 근무일을 골라 주세요</div></div>`; return; }
+    if(rem-days(k)<0){ f.querySelector('[data-lerr]').innerHTML=`<div class="band danger">${mk('no','✕')}<div>잔여 연차 부족</div></div>`; return; }
+    f.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
+    me('결재 올리기'); botLater(()=>leaveTrack(k, d, days(k), lead)); };
+}
+function leaveTrack(kind, d, n, lead){
+  const st=[['신청서 작성', stamp()], ['결재 상신', stamp()], [`팀장 ${lead} 승인`, null], ['팀 캘린더 반영', null]];
+  const b=bot(`<div class="k">TRACKING</div><div class="h">${kind} · ${wdL(d)} — 진행 상황</div><ol class="trk" data-tr></ol><div data-tdone></div>`, {wide:true});
+  const draw=()=>{ const cur=st.findIndex(x=>!x[1]); b.querySelector('[data-tr]').innerHTML=st.map(([l,t],i)=>`<li class="${t?'ok':i===cur?'now':''}"><span></span><b>${l}</b><small>${t||(i===cur?'대기':'')}</small></li>`).join(''); };
+  draw();
+  setTimeout(()=>{ st[2][1]=stamp(); draw();
+    setTimeout(()=>{ st[3][1]=stamp(); draw(); const L=leaveOf(ME.name); L.used+=n; L.hist.push({label:md(d), kind, days:n, dates:[d]}); addMyEvent(d, kind, `승인 · 팀장 ${lead}`, true);
+      const dn=b.querySelector('[data-tdone]'); dn.innerHTML=`<div class="band ok">${mk('ok','✓')}<div><b>승인됐어요.</b> 팀 캘린더 · 네이버웍스 캘린더에 ${md(d)} ${kind} 등록했어요.</div></div>`;
+      celebrate(dn, `${kind} 신청`); }, 1300); }, 2600);
+}
+
+/* ---------- 입사자 소개 · 버디 연결 (TMI 3문항) ---------- */
+const INTRO_Q = [
+  {q:'주말에 주로?', a:[['⛰','등산'],['☕','카페 투어'],['🏃','러닝'],['🛋','집콕']]},
+  {q:'최애 야식?', a:[['🍢','떡볶이'],['🍗','치킨'],['🍜','라면'],['🍕','피자']]},
+  {q:'아침형 vs 저녁형', a:[['☀','아침형'],['🌙','저녁형']]}
+];
+const TMI_OF = n => { let h=7; for(const c of n) h=(h*31+c.charCodeAt(0))%99991; return INTRO_Q.map((Q,i)=>Q.a[Math.floor(h/Math.pow(5,i))%Q.a.length][1]); };
+const introOf = () => (S.intro=S.intro||{});
+function introDue(p){ const lp=S.onb.find(x=>x.name===p.name&&x.ph==='in'); return !!lp && dayN(p.start)<=45 && !introOf()[p.name]; }
+function flowIntro(){
+  const ans=[null,null,null];
+  const b=bot(`<div class="k">MEET THE TEAM · TMI 봇</div><div class="h">팀에 나 소개하기 — 질문 3개면 끝</div>
+    <div class="sub">자기소개 글 대신 TMI 질문 3개 · 답하면 소개 카드를 만들어 ${esc(ME.team)} 채널에 올려 드려요</div>
+    ${INTRO_Q.map((Q,i)=>`<div class="lbl">${Q.q}</div><div class="sf-seg iq" data-iq="${i}">${Q.a.map(([e,l])=>`<button type="button" data-v="${l}">${e} ${l}</button>`).join('')}</div>`).join('')}
+    <div class="btns"><button type="button" class="btn sm" data-imk disabled>소개 카드 만들기</button></div>`, {wide:true});
+  b.querySelectorAll('[data-iq]').forEach(g=>g.querySelectorAll('button').forEach(x=>x.onclick=()=>{ ans[+g.dataset.iq]=x.dataset.v; g.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x)); b.querySelector('[data-imk]').disabled=ans.some(a=>!a); }));
+  b.querySelector('[data-imk]').onclick=()=>{ b.querySelectorAll('button').forEach(x=>x.disabled=true); me('소개 카드 만들기'); botLater(()=>introCard(ans)); };
+}
+function introMatches(ans){
+  const o=(dirOf(ME.name)||{}).o, pool=DIR.filter(d=>d.n!==ME.name&&d.s>0&&d.o===o);
+  return pool.map(d=>{ const t=TMI_OF(d.n); return {d, common:ans.filter((a,i)=>t[i]===a)}; }).filter(x=>x.common.length).sort((a,b)=>b.common.length-a.common.length||(b.d.t===ME.team)-(a.d.t===ME.team));
+}
+function introCard(ans){
+  const em=ans.map((a,i)=>INTRO_Q[i].a.find(x=>x[1]===a)[0]), M=introMatches(ans), top=M.slice(0,3), buddy=M[0];
+  const card=`<div class="icard"><div class="ich">새 동료 <b>${ME.name}</b> 님이 합류했어요</div><div class="sub">${md(ME.start)} 입사 · ${esc(ME.team)} · TMI 봇이 소개합니다</div>
+    <div class="itags">${ans.map((a,i)=>`<span>${em[i]} ${i===0?'주말엔 '+a:i===1?a+'파':a}</span>`).join('')}</div>
+    ${top.length?`<div class="sub">공통 취향 동료 · ${top.map(x=>`${x.d.n} (${x.common.join(' · ')})`).join(' · ')}</div>`:''}
+    <div class="irx"><span>👋 환영해요</span><span>${em[1]} 저도 ${ans[1]}파</span></div></div>`;
+  const b=bot(`<div class="k">PREVIEW</div><div class="h">소개 카드 미리보기</div><div class="sub">${esc(ME.team)} 채널에 올릴게요 · 내용은 언제든 수정 가능</div>${card}
+    <div class="btns"><button type="button" class="btn sm" data-ipost>팀 채널에 올리기</button><button type="button" class="chip sm" data-iedit>수정</button></div>`, {wide:true});
+  b.querySelector('[data-iedit]').onclick=()=>nav('소개 다시 쓰기', flowIntro);
+  b.querySelector('[data-ipost]').onclick=()=>{ b.querySelectorAll('button').forEach(x=>x.disabled=true); introOf()[ME.name]={ans, t:stamp()};
+    const lunch=bizDaysAhead(3)[1];
+    if(buddy) addMyEvent(lunch, `첫 주 버디 점심 · ${buddy.d.n}`, `12:00 · 공통 취향 ${buddy.common.length}개 · TMI 봇 자동 등록`, true);
+    hrNotify('소개', `${ME.team} 채널에 자기소개 게시${buddy?` · 버디 ${buddy.d.n}`:''}`, 'onb');
+    me('팀 채널에 올리기');
+    botLater(()=>{ const r=bot(`<div class="h">${mk('ok','✓')} ${esc(ME.team)} 채널에 소개를 올렸어요</div>
+      ${buddy?`<div class="band note">${mk('ok','🤝')}<div><b>첫 주 버디 · ${buddy.d.n}</b> (${esc(buddy.d.t)}, 공통 취향 ${buddy.common.length}개 — ${buddy.common.join(' · ')})<br>${wdL(lunch)} 12:00 점심 일정 자동 등록 · 웍스 캘린더 반영</div></div>`:''}
+      <div class="sub">다음 단계 · 입사 30일 체크인 설문 ${md(addMonths(ME.start,1))} 알림</div>`, {wide:true}); celebrate(r, '팀에 나 소개하기', true); }); };
+}
+
+/* ---------- 관리자 리포트 — 문의 리포트 · 취향 데이터 행사 기획 ---------- */
+const RQ_TOP = [['주차 등록 방법',42],['연차 잔여 조회',31],['재직증명서 발급',24],['경조사 휴가 일수',17],['법인카드 한도',12]];
+const EVENTS = {
+  '12월 송년회':{kind:'선호 메뉴', bars:[['고기 · 한식',41],['중식',22],['이탈리안',19],['일식',18]], time:[['점심',54],['저녁',46]], rec:'점심 시간 고깃집 + 순한 메뉴 포함', why:'고기·한식 1위, 점심 선호 과반, “매운 음식 비선호” 18%'},
+  '워크숍 장소':{kind:'선호 활동', bars:[['자연 · 산책',38],['체험 · 공방',27],['스포츠',21],['맛집 투어',14]], time:[['당일',61],['1박',39]], rec:'근교 수목원 당일 워크숍 + 공방 체험', why:'자연·산책 1위, 당일 선호 61%, #러닝 · #등산 태그 다수'},
+  '복지 굿즈':{kind:'선호 품목', bars:[['텀블러 · 머그',36],['보조배터리',25],['담요 · 쿠션',22],['문구',17]], time:[['실용',72],['기념',28]], rec:'로고 각인 텀블러 + 보조배터리 중 선택형', why:'#커피 태그 1위, 실용 선호 72%'},
+  '탕비실 간식':{kind:'선호 간식', bars:[['견과 · 그래놀라',33],['과자',29],['음료 · 차',24],['초콜릿',14]], time:[['건강',58],['달콤',42]], rec:'견과 · 그래놀라 비중 확대, 차 종류 추가', why:'건강 간식 선호 58%, #요가 · #러닝 태그 증가'}
+};
+function adminInsight(){
+  const ev=S.evSel||'12월 송년회', E=EVENTS[ev], mx=RQ_TOP[0][1];
+  const live=S.regLog.length, fail=S.regLog.filter(r=>r.hit===null).length;
+  return `<div class="ins2">
+    <div class="insc"><h3 style="margin-top:0">문의 리포트 · 11월</h3><p class="hint">많이 물은 규정 Top 5 (예시 수치) · 반복 질문 = 규정 불명확 신호</p>
+      ${RQ_TOP.map(([l,v])=>`<div class="bar2"><span>${l}</span><i><em style="width:${v/mx*100}%"></em></i><b>${v}</b></div>`).join('')}
+      <div class="sub" style="margin-top:6px">이번 데모 세션 · 문의 ${live}건 · 담당자 전달 ${fail}건 (${live?Math.round(fail/live*100):0}%)</div>
+      <div class="band warn" style="margin-top:12px">${mk('warn','!')}<div><b>규정 보완 신호</b> · “주차 등록” 문의 42건 중 다수가 등록 위치 질문 — 현행 규정은 지원 금액만 기재, 등록 절차 · 위치 없음</div></div>
+      <div class="btns"><button class="btn sm" data-insai="reg">규정 개정안 초안 만들기</button></div>
+      ${S.insReg?aiBox('reg', S.insReg):''}</div>
+    <div class="insc"><h3 style="margin-top:0">취향 데이터로 행사 기획</h3><p class="hint">월요일 TMI 누적 답변 재집계 · 별도 설문 없이 근거 제시</p>
+      <div class="sf-seg evseg">${Object.keys(EVENTS).map(k=>`<button type="button" data-ev="${k}" class="${k===ev?'on':''}">${k}</button>`).join('')}</div>
+      <div class="lbl">${E.kind} · 예시 수치</div>${E.bars.map(([l,v])=>`<div class="bar2"><span>${l}</span><i><em style="width:${v}%"></em></i><b>${v}%</b></div>`).join('')}
+      <div class="split">${E.time.map(([l,v])=>`<span style="flex:${v}">${l} ${v}%</span>`).join('')}</div>
+      <div class="band ok" style="margin-top:12px">${mk('ok','✓')}<div><b>추천안 · ${E.rec}</b><br><span class="sub">근거 · ${E.why}</span></div></div>
+      <div class="btns"><button class="btn sm" data-insai="ev">공지 초안 만들기</button></div>
+      ${S.insEv&&S.insEv.ev===ev?aiBox('ev', S.insEv):''}</div></div>`;
+}
+const aiBox = (k, o) => `<div class="aipost"><div class="aph"><b>${o.busy?'작성 중…':o.src}</b><span class="sp"></span>${o.busy?'':`<button class="btn sm line" data-inscp="${k}">복사</button>${k==='ev'?'<button class="btn sm line" data-insnt>공지로 등록</button>':''}<button class="btn sm line" data-insai="${k}">다시 쓰기</button>`}</div><textarea data-instx="${k}" rows="9" ${o.busy?'readonly':''}>${esc(o.text||'')}</textarea></div>`;
+function wireInsight(body){
+  body.querySelectorAll('[data-ev]').forEach(x=>x.onclick=()=>{ S.evSel=x.dataset.ev; renderAdmin(); });
+  body.querySelectorAll('[data-inscp]').forEach(x=>x.onclick=()=>copyText(body.querySelector(`[data-instx="${x.dataset.inscp}"]`).value));
+  const nt=body.querySelector('[data-insnt]'); if(nt) nt.onclick=()=>{ const tx=body.querySelector('[data-instx="ev"]').value.trim(); const [first,...rest]=tx.split('\n');
+    S.notices.unshift({id:'N-'+(S.noticeSeq++), scope:'all', board:'공지사항', imp:false, title:first.replace(/^\[[^\]]*\]\s*/,'').slice(0,40), body:rest.join(' ').replace(/\s+/g,' ').trim().slice(0,240), t:ymd(dayAdd(0)), notify:true, reads:0});
+    toast('공지사항에 등록 · 직원 알림 발송 (데모)'); S.tab='notice'; renderAdmin(); };
+  body.querySelectorAll('[data-insai]').forEach(x=>x.onclick=async()=>{ const k=x.dataset.insai, ev=S.evSel||'12월 송년회', E=EVENTS[ev];
+    const o={busy:true, text:'', src:'', ev}; if(k==='reg') S.insReg=o; else S.insEv=o; renderAdmin();
+    const upd=t=>{ o.text=t; const ta=document.querySelector(`[data-instx="${k}"]`); if(ta){ ta.value=t; ta.scrollTop=ta.scrollHeight; } };
+    const r = k==='reg'
+      ? await aiDraft(`당신은 더블미디어 인사총무팀입니다. "차량관리규정"의 주차 지원 조항 개정안 초안을 한국어로 쓰세요. 배경: 헬프데스크 11월 "주차 등록" 문의 42건, 대부분 등록 위치·절차 질문. 현행 조항은 지원 금액만 있고 등록 절차·위치가 없음. 형식: 제목 1줄, "현행 → 개정안" 대비 2–3항목, 신설 조항(등록 절차: 신청 경로·필요 서류·처리 기한·문의처는 "인사총무팀"), 시행일 "공지일로부터". 사실에 없는 금액·장소 이름은 지어내지 말고 [ ]로 비워 두세요. 본문만 출력.`,
+          `[개정안 초안] 차량관리규정 — 주차 지원 조항\n\n■ 현행 → 개정안\n· 지원 금액만 기재 → 지원 금액 + 등록 절차 · 등록 위치 명시\n· 문의처 없음 → 문의처 인사총무팀 명시\n\n■ 신설 · 주차 등록 절차\n1. 신청 — 헬프데스크 › 주차 등록 신청 (차량번호 · 차종 · 근무지)\n2. 서류 — 자동차등록증 사본, [필요 시 추가 서류]\n3. 처리 — 접수 후 [ ]영업일 이내 등록 · 결과 채팅 알림\n4. 위치 — 본사 [ ] · 지사 지하1층 [ ]\n\n■ 시행 — 공지일로부터\n— 인사총무팀`, upd)
+      : await aiDraft(`당신은 더블미디어 인사총무팀입니다. 사내 공지 초안을 한국어로 쓰세요. 행사: ${ev}. 추천안: ${E.rec}. 근거: ${E.why}. 형식: 첫 줄 [안내] 말머리 제목, 본문 3–4문장(친근하고 간결), "· 일시: [ ]", "· 장소: [ ]", "· 내용: ..." 항목, 마지막 줄 "— 인사총무팀". 날짜·장소 이름은 지어내지 말고 [ ]로 비워 두세요. 본문만 출력.`,
+          `[안내] ${ev} — ${E.rec}\n\n월요일 TMI에 모인 여러분의 취향을 반영해 ${ev}을(를) 준비했어요.\n${E.why.replace(/,/g,' ·')} — 그래서 “${E.rec}”(으)로 정했습니다.\n편하게 참여해 주세요!\n\n· 일시: [ ]\n· 장소: [ ]\n· 내용: ${E.rec}\n\n— 인사총무팀`, upd);
+    o.busy=false; o.text=r.text; o.src=r.src; renderAdmin(); });
+}
+
+/* ---------- 관리자 탭 추가 · 메신저 알림 띠 ---------- */
+TABS.push({id:'cert', l:'증명서'}, {id:'duty', l:'업무 담당 DB'}, {id:'ins', l:'리포트 · 기획'});
+const _badge = badge;
+badge = function(id){ if(id==='cert') return certs().filter(c=>c.status==='요청').length; if(id==='duty'||id==='ins') return 0; return _badge(id); };
+const _renderAdmin = renderAdmin;
+renderAdmin = function(){
+  const extra={cert:adminCert, duty:adminDuty, ins:adminInsight};
+  if(extra[S.tab]){
+    const body=$('#abody'), sc=body.scrollTop; renderTabs(); body.innerHTML=extra[S.tab](); body.scrollTop=sc;
+    if(S.tab==='cert'){ body.querySelectorAll('[data-cissue]').forEach(x=>x.onclick=()=>{ const c=certs().find(y=>y.id===x.dataset.cissue); c.status='발급'; c.issued=stamp(); c.seen=c.seen||stamp(); toast(`${c.id} 발급 완료 · ${c.by} 님 채팅방 알림`); renderAdmin(); if(c.by===ME.name) botLater(()=>{ const r=bot(`<div class="k">CERTIFICATE · ${c.id}</div><div class="h">${mk('ok','✓')} ${c.kind} 발급 완료</div>${certCard(c)}`, {wide:true}); wireCert(r); }, 600); });
+      body.querySelectorAll('[data-cping]').forEach(x=>x.onclick=()=>{ toast('직원에게 수령 확인 요청 다시 보냄'); x.disabled=true; });
+      if(document.body.dataset.role==='admin'){ const now=stamp(); certs().forEach(c=>{ if(c.status==='요청'&&!c.seen) c.seenPending=c.seenPending||setTimeout(()=>{ c.seen=now; c.seenPending=null; }, 1200); }); } }
+    if(S.tab==='duty') wireDuty(body);
+    if(S.tab==='ins') wireInsight(body);
+  } else { _renderAdmin();
+    /* 게시 희망 경조사 — 관리자 화면을 열면 게시글 초안 자동 작성 */
+    if(S.tab==='life' && document.body.dataset.role==='admin') LF().condo.forEach(c=>{ if(c.post&&!c.posted&&c.aiText==null&&!c.aiBusy&&!c.aiAuto){ c.aiAuto=true; const btn=$('#abody').querySelector(`[data-cai="${c.id}"]`); if(btn) setTimeout(()=>btn.click(), 300); } }); }
+  const body=$('#abody'); body.insertAdjacentHTML('afterbegin', hrStrip()); wireHrStrip(body);
+  renderMyPane();
+};
+
+/* ---------- 리마인더 추가: 증명서 발급 · 입사자 소개 ---------- */
+Object.assign(REM_ACT, {certdone:'done', intro:'apply'});
+const _reminders = reminders;
+reminders = function(p){
+  const out=_reminders(p);
+  certs().filter(c=>c.by===p.name&&c.status==='발급'&&!c.readAt).forEach(c=>out.unshift({k:'certdone', t:`증명서 발급 완료 · ${c.kind}`, s:`${c.id} · ${c.recv} · 받으면 확인`, n:null, act:['확인', ()=>flowMyCerts()]}));
+  if(introDue(p)) out.push({k:'intro', t:'팀에 나 소개하기', s:'TMI 질문 3개 → 소개 카드 → 팀 채널 · 첫 주 버디 연결', n:null, act:['소개 카드 만들기', ()=>flowIntro()]});
+  return out;
+};
+TILE_ACT.leave='apply';
+TILES.push({id:'intro', l:'팀에 나 소개하기', g:'회사 생활', ic:'smile', f:()=>flowIntro(), st:()=>introDue(ME)?{t:'입사자', al:true}:(introOf()[ME.name]?{t:'게시 완료'}:null)});
+TILE_ACT.intro='apply';
+TILES.splice(TILES.findIndex(t=>t.id==='cert')+1, 0, {id:'mycert', l:'내 증명서 요청', g:'신청 · 제출', ic:'file-check', f:()=>flowMyCerts(), st:()=>{ const L=certs().filter(c=>c.by===ME.name&&!c.readAt); return L.length?{t:L.some(c=>c.status==='발급')?'발급 · 확인':'진행 '+L.length, al:L.some(c=>c.status==='발급')}:null; }});
+TILE_ACT.mycert='view';
+
+/* ---------- 첫 화면: 공지는 한 줄로만 · 연차 선제 제안 ---------- */
+const _welcome = welcome;
+welcome = function(){
+  const N=myNotices(ME).filter(x=>!noticeRead(ME.name,x.id)), keep=S.notices;
+  S.notices=S.notices.map(x=>({...x, imp:false}));       // 첫 화면 알림 목록에서 공지 제외 — 한 줄 링크로만
+  try{ _welcome(); } finally { S.notices=keep; }
+  const b=msgs.lastElementChild, sub=b&&b.querySelector('.sub');
+  if(sub && N.length){ sub.insertAdjacentHTML('beforeend', ` · <button type="button" class="ntlink" data-ntl>📢 새 공지 ${N.length}건</button>`); sub.querySelector('[data-ntl]').onclick=()=>nav('공지사항', ()=>flowNotice()); }
+  const en=entitlement(ME), rem=en.total-leaveOf(ME.name).used;
+  if(!en.first && rem>0 && ddays(`${dayAdd(0).getFullYear()}-12-31`)<=45 && !(S.leaveProp=S.leaveProp||{})[ME.name]){ const n0=msgs.children.length; setTimeout(()=>{ if(msgs.children.length!==n0) return; S.leaveProp[ME.name]=true; botLater(leaveProposal, 300); }, 900); }
+};
+
+/* ---------- 할 일 완료 시 팡파레 연결 ---------- */
+const _wireRem = wireRem;
+wireRem = function(b, list){ _wireRem(b, list); b.querySelectorAll('[data-ra]').forEach(x=>{ const r=list[+x.dataset.ra]; if(r&&r.k==='tkdone'){ const o=x.onclick; x.onclick=()=>{ celebrate(x, `${r.t.replace('처리 완료 · ','')} 처리 확인`); o(); }; } }); };
+
+/* ---------- 내 현황 패널 (넓은 화면 · 직원) ---------- */
+function myRequests(){
+  const out=[];
+  S.tickets.filter(t=>t.by===ME.name&&!t.ack).forEach(t=>out.push({ic:'🛠', t:`${t.type} · ${t.floor}`, st:t.rej?'반려':STEPS[t.status], a:t.rej?'urg':t.status===3?'done':'apply', seen:t.seen||null, go:()=>flowMyTickets()}));
+  certs().filter(c=>c.by===ME.name&&!c.readAt).forEach(c=>out.push({ic:'📄', t:`${c.kind} (${c.lang})`, st:c.status==='발급'?'발급 · 확인':'요청', a:c.status==='발급'?'done':'apply', seen:c.status==='요청'?(c.seen||null):'-', go:()=>flowMyCerts()}));
+  S.appr.filter(a=>a.by===ME.name&&a.status==='대기').forEach(a=>out.push({ic:a.type==='커피챗'?'☕':'📋', t:`${a.type} · ${a.title.slice(0,16)}`, st:'대기', a:'apply', seen:a.seen||null, go:()=>a.type==='커피챗'?flowCoffee():flowDday()}));
+  LF().condo.filter(c=>c.by===ME.name&&c.step<3).forEach(c=>out.push({ic:'🕊', t:`경조 · ${c.l}`, st:CONDO_STEPS[c.step], a:'apply', seen:'-', go:()=>flowCondo()}));
+  return out;
+}
+function renderMyPane(){
+  const P=$('#mypane'); if(!P || !SESSION || typeof ME==='undefined' || !ME) return;
+  const rs=reminders(ME).filter(r=>r.k!=='notice'), todo=rs.filter(r=>['apply','alert','urg','done'].includes(remAct(r)));
+  const today=ymd(dayAdd(0)), lim=ymd(dayAdd(14));
+  const ev=calItems(ME).filter(e=>e.d>=today&&e.d<=lim).slice(0,6), rq=myRequests(), N=myNotices(ME).filter(x=>!noticeRead(ME.name,x.id));
+  P.innerHTML=`<div class="mph"><div class="eyebrow"><span class="bar"></span><span class="sec"><b>02</b> 내 현황</span></div><h2>${ME.name} 님 · ${md(today)}(${WD[dayAdd(0).getDay()]})</h2></div>
+    <div class="mpb">
+      <section><div class="mps"><b>오늘 할 일</b><span class="cnt">${todo.length}</span></div>
+        ${todo.length?`<ul class="mpl">${todo.slice(0,6).map((r,i)=>`<li data-a="${remAct(r)}"><button type="button" data-mt="${i}"><span class="ab">${ACT_L[remAct(r)]}</span><b>${esc(r.t)}</b>${r.n!=null&&r.n>-900?`<em>${ddl(r.n)}</em>`:''}</button></li>`).join('')}</ul>${todo.length>6?`<div class="mpmore">외 ${todo.length-6}건</div>`:''}`:'<div class="mpe">🎉 오늘 할 일 끝!</div>'}</section>
+      <section><div class="mps"><b>내 요청 진행</b><span class="cnt">${rq.length}</span></div>
+        ${rq.length?`<ul class="mpl">${rq.map((r,i)=>`<li data-a="${r.a}"><button type="button" data-mr="${i}"><span class="ic">${r.ic}</span><b>${esc(r.t)}</b><em>${r.st}</em></button>${r.seen==='-'?'':`<small>${r.seen?'✓ 담당자 열람 '+r.seen:'담당자 미열람'}</small>`}</li>`).join('')}</ul>`:'<div class="mpe">진행 중인 요청 없음</div>'}</section>
+      <section><div class="mps"><b>2주 일정</b><span class="sp"></span><button type="button" class="lnkb" data-mcal>전체 →</button></div>
+        ${ev.length?`<ul class="mpc">${ev.map(e=>`<li><span class="d"><b>${md(e.d)}</b>${WD[new Date(e.d+'T00:00:00').getDay()]}</span><span class="t">${esc(e.t)}</span>${ddChip(ddays(e.d))}</li>`).join('')}</ul>`:'<div class="mpe">2주 안 일정 없음</div>'}
+        <div class="mpsync"><span class="wdot on"></span>네이버웍스 캘린더 동기화 · ${worksSync().at}</div></section>
+      ${N.length?`<section class="mpn"><button type="button" data-mnt>📢 새 공지 ${N.length}건 · <span>${esc(N[0].title)}</span></button></section>`:''}
+    </div>`;
+  P.querySelectorAll('[data-mt]').forEach(x=>x.onclick=()=>{ const r=todo[+x.dataset.mt]; if(r.act) nav(r.act[0], r.act[1]); else nav('내 D-day', flowDday); });
+  P.querySelectorAll('[data-mr]').forEach(x=>x.onclick=()=>{ const r=rq[+x.dataset.mr]; nav(r.t, r.go); });
+  P.querySelector('[data-mcal]').onclick=()=>nav('회사 · 내 일정', flowCal);
+  const mn=P.querySelector('[data-mnt]'); if(mn) mn.onclick=()=>nav('공지사항', ()=>flowNotice());
+}
+(function(){ const pane=document.createElement('aside'); pane.className='pane mypane'; pane.id='mypane'; pane.setAttribute('aria-label','내 현황');
+  $('.chatpane').after(pane);
+  let t=0; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(renderMyPane, 150); }).observe($('#msgs'), {childList:true});
+})();
+
+/* ---------- 신청 · 리마인드 · 커피챗 → 인사총무팀 메신저 알림 연결 ---------- */
+const _newAppr = newAppr;
+newAppr = function(type, title, detail, extra){ const a=_newAppr(type, title, detail, extra); hrNotify(type==='공가 증빙'?'공가':type==='경조품 배송'?'경조품':type, title, 'life'); return a; };
+
 authGate();
 
 
@@ -2706,10 +3199,22 @@ const MASCOT_MONDAY_ONLY = true;   // 데모 미리보기: 주소 끝에 #monday
   if(!MASCOT_MONDAY_ONLY || new Date().getDay()===1 || /monday/.test(location.hash)) btn.hidden=false;
   const cmp=$('#composer'), pane=cmp.closest('.chatpane'), syncH=()=>pane.style.setProperty('--cmp-h', cmp.offsetHeight+'px');
   if(window.ResizeObserver) new ResizeObserver(syncH).observe(cmp); syncH();
-  const src=()=>{ const t=document.getElementById('tmi-src');   // 단일 HTML 번들: 내장 소스 사용
+  /* 퀵메뉴 위치 시안 두 가지 — 오른쪽(tmi.html) · 왼쪽(tmi-left.html) */
+  let LAYOUT=(()=>{ try{ return localStorage.getItem('hd_tmi_layout')||'right'; }catch(e){ return 'right'; } })();
+  const src=k=>{ const t=document.getElementById(k==='left'?'tmi-src-left':'tmi-src');   // 단일 HTML 번들: 내장 소스 사용
     if(t) return URL.createObjectURL(new Blob([t.textContent.replace(/<\\\/script/g,'</script')],{type:'text/html'}))+'#helpdesk';
-    return 'tmi.html#helpdesk'; };
-  window.openTmi=()=>{ if(!fr.src) fr.src=src(); openModal(ov); };
+    return (k==='left'?'tmi-left.html':'tmi.html')+'#helpdesk'; };
+  const segSync=()=>ov.querySelectorAll('[data-tl]').forEach(b=>b.classList.toggle('on', b.dataset.tl===LAYOUT));
+  /* 헬프데스크 로그인 정보·글꼴을 TMI에 넘겨 주기 */
+  fr.addEventListener('load',()=>{ try{
+    const w=fr.contentWindow; if(!w) return;
+    w.postMessage({type:'hd-user', name:SESSION?SESSION.name:'나', team:(typeof ME!=='undefined'&&ME)?ME.team:'', role:SESSION?SESSION.role:'emp'}, '*');
+    const ff=[...document.styleSheets].flatMap(sh=>{ try{ return [...sh.cssRules]; }catch(e){ return []; } }).find(r=>r.type===5||/^@font-face/.test(r.cssText));
+    if(ff) w.postMessage({type:'hd-font', css:ff.cssText+' body,button,input,select,textarea{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif}'}, '*');
+  }catch(e){} });
+  const load=()=>{ fr.dataset.k=LAYOUT; fr.dataset.u=SESSION?SESSION.id:''; fr.src=src(LAYOUT); };
+  window.openTmi=()=>{ if(!fr.src || fr.dataset.k!==LAYOUT || fr.dataset.u!==(SESSION?SESSION.id:'')) load(); segSync(); openModal(ov); };
+  ov.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{ if(LAYOUT===b.dataset.tl) return; LAYOUT=b.dataset.tl; try{ localStorage.setItem('hd_tmi_layout',LAYOUT); }catch(e){} segSync(); load(); });
   btn.onclick=()=>openTmi();
   $('#tmix').onclick=()=>closeModal(ov);
   ov.addEventListener('click',e=>{ if(e.target===ov) closeModal(ov); });
