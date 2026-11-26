@@ -766,6 +766,31 @@ th[aria-sort="ascending"]::after{content:"▲";opacity:.9}th[aria-sort="descendi
 .bdg{position:static;box-shadow:none;margin-left:2px;height:17px;line-height:17px;min-width:17px;font-size:10px}
 .tab.on .bdg{background:#fff;color:var(--red)}
 .persona .pk{max-width:190px;font-size:12px;padding:4px 10px;min-height:0;border-radius:999px;background:var(--bg-soft)}
+/* ===== 시안 A · 왼쪽 색 띠 없애고 상태 점 ===== */
+.tk.r-본사,.tk.r-지사,.tk.nadm.r-본사,.tk.nadm.r-지사,.tk.nadm.r-전체{border-left:1px solid var(--line)}
+.band.note,.band.danger,.band.ok,.band.warn{border-left-width:1px}
+.cal.co,.cal.me{border-left:1px solid var(--line)}.obit{border-left-width:1px}
+.rem,.aipost,.evr,.hrfeed.on,.hrf-l li.un,.cert,.mpl li,.dtodo li,.lcq tr.late td:first-child{box-shadow:none}
+.dk{box-shadow:none}.dk:hover{box-shadow:0 8px 20px rgba(22,27,34,.08)}
+.rem .rt b::before,.cert .ch b::before,.mpl button b::before,.dtodo button b::before,.dk small::before,.evr>b::before,.tk .desc::before,.hrf-l li.un b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a-c,var(--ink-3));margin-right:8px;vertical-align:1px;flex:none}
+.tk .desc::before{background:var(--ink-3)}
+.tk:has(.st.new) .desc::before,.tk:has(.st.active) .desc::before{background:var(--a-apply)}
+.tk:has(.st.warn) .desc::before{background:var(--a-alert)}
+.tk:has(.st.done) .desc::before{background:var(--a-done)}
+.tk:has(.pri.urg) .desc::before{background:var(--a-urg)}
+.hrf-l li.un b::before{background:var(--a-alert)}
+.hrfeed.on{border-color:var(--amber-line)}
+/* ===== 시안 3 · 옆으로 밀기 ===== */
+.abody{overflow-x:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .row.push{animation:pushIn .28s cubic-bezier(.3,.7,.2,1) both}
+  .row.pushb{animation:pushInB .28s cubic-bezier(.3,.7,.2,1) both}
+  @keyframes pushIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+  @keyframes pushInB{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+}
+.msgs{overflow-x:hidden}
+.tk .st{margin-right:6px}
+.mpl .ab,.dtodo .ab{display:none}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -3300,7 +3325,7 @@ newAppr = function(type, title, detail, extra){ const a=_newAppr(type, title, de
    11/26 · UI 2차 — 원형 진행 · 피커 · 자주 쓰는 메뉴 설정 · 관리자 탭바(배지·플로팅)
    · 관리자 대시보드 · 필터 · 정렬 · 전체 메뉴 페이드업 · 생일 팝업 · 공유 요소 전환
    ===================================================================== */
-const VT = () => !!document.startViewTransition && !RM.matches;
+const VT = () => false;   // 공유 요소 전환 대신 옆으로 밀기(시안 3)
 
 /* ---------- 원형 진행 ---------- */
 function ring(pct, size=40, label){
@@ -3424,7 +3449,7 @@ TABS.unshift({id:'dash', l:'대시보드'});
 renderTabs = function(){
   $('#tabs').innerHTML=TABS.map(t=>{ const n=badge(t.id); return `<button class="tab ${S.tab===t.id?'on':''}" data-t="${t.id}" ${S.tab===t.id?'aria-current="page"':''}>${ico(TAB_IC[t.id]||'layout-grid',16)}<span>${t.l}</span>${n?`<em class="bdg" aria-label="새 항목 ${n}건">${n>99?'99+':n}</em>`:''}</button>`; }).join('');
   $('#tabs').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ if(S.tab===b.dataset.t) return; const go=()=>{ S.tab=b.dataset.t; if(S.tab==='book') S.books.forEach(x=>x.fresh=false); renderAdmin(); $('#abody').scrollTop=0; };
-    if(VT()){ document.startViewTransition(go); } else fadeThrough($('#abody'), go); b.scrollIntoView({block:'nearest', inline:'nearest'}); });
+    if(VT()){ document.startViewTransition(go); } else fadeThrough($('#abody'), go, TABS.findIndex(x=>x.id===b.dataset.t) < TABS.findIndex(x=>x.id===S.tab) ? -1 : 1); b.scrollIntoView({block:'nearest', inline:'nearest'}); });
 };
 (function(){ const ab=$('#abody'), pane=ab.closest('.adminpane'); let raf=0;
   ab.addEventListener('scroll',()=>{ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; pane.classList.toggle('scrolled', ab.scrollTop>24); }); }, {passive:true}); })();
@@ -3503,7 +3528,7 @@ const _renderAdmin2 = renderAdmin;
 renderAdmin = function(){
   if(S.tab==='dash'){ const body=$('#abody'), sc=body.scrollTop; renderTabs(); body.innerHTML=adminDash(); body.scrollTop=sc;
     body.insertAdjacentHTML('afterbegin', hrStrip()); wireHrStrip(body);
-    body.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{ const go=()=>{ S.tab=x.dataset.go; renderAdmin(); $('#abody').scrollTop=0; }; VT()?document.startViewTransition(go):go(); });
+    body.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{ const go=()=>{ S.tab=x.dataset.go; renderAdmin(); $('#abody').scrollTop=0; }; fadeThrough($('#abody'), go, 1); });
     renderMyPane(); return; }
   _renderAdmin2();
   const body=$('#abody'); if(S.tab!=='duty' && S.tab!=='ins') listTools(body);
@@ -3512,6 +3537,20 @@ const _startSession = startSession;
 startSession = function(acc){ _startSession(acc); if(acc.role==='admin'){ S.tab='dash'; renderAdmin(); } };
 const _reset = $('#reset').onclick;
 $('#reset').onclick = function(){ _reset(); S.tab='dash'; renderAdmin(); };
+
+
+/* =====================================================================
+   시안 결정 · 카드 A(상태 점) · 전환 3(옆으로 밀기)
+   ===================================================================== */
+fadeThrough = function(el, update, dir=1){
+  if(RM.matches||!el||!el.animate){ update(); return; }
+  const out=el.animate([{transform:'none',opacity:1},{transform:`translateX(${-28*dir}px)`,opacity:0}],{duration:110,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+  out.onfinish=()=>{ update(); out.cancel(); el.animate([{transform:`translateX(${40*dir}px)`,opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.3,.7,.2,1)'}); };
+};
+let PUSH={until:0, dir:1};
+const _nav3 = nav; nav = function(label, fn){ PUSH={until:Date.now()+1600, dir:1}; _nav3(label, fn); };
+const _goBack3 = goBack; goBack = function(){ PUSH={until:Date.now()+1600, dir:-1}; _goBack3(); }; $('#backBtn').onclick=goBack;
+new MutationObserver(ms=>{ if(Date.now()>PUSH.until) return; ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1&&n.classList.contains('row')&&n.classList.contains('bot')){ n.classList.add(PUSH.dir>0?'push':'pushb'); if(!n.querySelector('.typing')) PUSH.until=0; } })); }).observe(msgs,{childList:true});
 
 authGate();
 
