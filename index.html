@@ -826,6 +826,38 @@ body{font-variant-numeric:tabular-nums}
 .login input.bad:focus{box-shadow:0 0 0 3px var(--red-tint)}
 .ferr{font-size:12px;font-weight:600;color:var(--red);min-height:0;padding-left:2px}.ferr:empty{display:none}
 .ferr-line{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)}.ferr-line:empty{display:none}.ferr-line svg{color:var(--red);flex:none}
+/* ===== 12/1 · 알림창 시안 2(얇은 테두리) ===== */
+.band,.band.note,.band.ok,.band.warn,.band.danger{background:var(--bg);border:1px solid var(--line);color:var(--ink);align-items:center}
+.band .mk{background:none;width:18px;height:18px;font-size:11px;border:1.5px solid currentColor}
+.band .mk.ok{color:var(--blue)}.band .mk.warn{color:var(--amber)}.band .mk.no{color:var(--red)}
+.band.danger{border-color:var(--red-line)}
+.hrfeed.on,.mpn button,.wsync,.bd-gift{background:var(--bg);border-color:var(--line)}
+.mpn button{color:var(--ink)}
+/* ===== 12/1 · 첫 화면 시안 B + C 숫자 카드 ===== */
+.bub:has(.hw){padding:0;overflow:hidden;background:var(--bg-soft)}
+.hw-hd{background:var(--blue-deep);color:#fff;padding:18px 20px 40px}
+.hw-hd .k{color:rgba(255,255,255,.75)}
+.hw-t{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:4px 0 4px}
+.hw-s{font-size:13px;color:rgba(255,255,255,.85)}
+.hw-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:-26px 14px 0;position:relative}
+@media (max-width:640px){.hw-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hw-n{display:grid;gap:2px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;min-width:0}
+.hw-n:hover{border-color:var(--blue-line)}
+.hw-n small{font-size:12px;color:var(--ink-3);font-weight:700}
+.hw-n b{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}.hw-n b span{font-size:13px;color:var(--ink-3);margin-left:2px;font-weight:700}
+.hw-n em{font-style:normal;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hw-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 14px 0}
+.hw-card:last-child{margin-bottom:14px}
+.hw-ch{display:flex;align-items:center;gap:8px;margin-bottom:10px}.hw-ch b{font-size:15px;font-weight:800}.hw-ch .sp{flex:1}.hw-ch .sub{font-size:12px}
+.hw-card .lbl:first-child{margin-top:0}
+.hw-card .rems{margin:0}
+@media (max-width:640px){
+  .row:has(.hw) .av{display:none}.bub:has(.hw){max-width:100%}
+  .hw-hd{padding:16px 16px 36px}.hw-t{font-size:20px}
+  .hw-nums{margin:-24px 10px 0}.hw-card{margin:8px 10px 0;padding:12px}.hw-card:last-child{margin-bottom:10px}
+  .hw-n{padding:10px 12px}.hw-n b{font-size:26px}
+  .hw .rem{flex-wrap:wrap;gap:8px}.hw .rem .rt{flex:1 1 100%;min-width:0}.hw .rem>.btn{margin-left:auto}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -2004,13 +2036,23 @@ function reminders(p){
 const remRow = (r,i) => `<li class="rem" data-a="${remAct(r)}"><div class="rt">${r.tag?`<span class="dd hot">${r.tag}</span>`:r.n!=null&&r.n>-900?ddChip(r.n):'<span class="dd">할 일</span>'}<div><b>${r.t}<span class="ab">${r.k==="tkrej"?"반려":remAct(r)==="urg"&&r.n!=null&&r.n<0?"지연":ACT_L[remAct(r)]}</span></b><span class="sub">${esc(r.s)}</span></div></div>${r.act?`<button type="button" class="btn sm soft" data-ra="${i}">${r.act[0]}</button>`:''}</li>`;
 function wireRem(b, list){ b.querySelectorAll('[data-ra]').forEach(x=>x.onclick=()=>{ const r=list[+x.dataset.ra]; nav(r.act[0], r.act[1]); }); }
 function welcome(){
-  const rs=reminders(ME), top=rs.slice(0,3), todo=rs.filter(r=>['apply','alert','urg'].includes(remAct(r))).length;
-  const b=bot(`<div class="k">WELCOME</div><div class="h" style="font-size:18px">${ME.name} 님, 안녕하세요</div>
-    <div class="sub">${ME.team} · 입사 ${dayN(ME.start)}일차${todo?` · 오늘 처리할 일 <b style="color:var(--ink)">${todo}건</b>`:''}</div>
-    ${top.length?`<div class="lbl">오늘의 알림 <span class="cnt">${rs.length}</span></div><ul class="rems">${top.map(remRow).join('')}</ul>${rs.length>3?`<button type="button" class="chip sm" data-all style="margin-top:10px">알림 ${rs.length}건 전체 보기</button>`:''}`:''}
-    <div class="lbl">자주 쓰는 메뉴</div><div class="tiles">${frequentTiles().map(tileHtml).join('')}</div>
-    <div class="allwrap"><button type="button" class="allmenu" data-allmenu aria-expanded="false">${ico('layout-grid',18)}<span>전체 메뉴 · ${TILES.length}개</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="allx" data-allx hidden></div></div>
-    <div class="alegend">${Object.entries(ACT_L).map(([k,l])=>`<span class="ab" data-a="${k}">${l}</span>`).join('')}</div>`, {wide:true});
+  /* 첫 화면 — 홈 카드(파란 머리 + 카드) · 숫자 위젯 */
+  const rs=reminders(ME).filter(r=>r.k!=='notice'), top=rs.slice(0,3), todo=rs.filter(r=>['apply','alert','urg'].includes(remAct(r))).length;
+  let rq=[]; try{ rq=myRequests(); }catch(e){}   // 로드 직후 첫 그리기 — 뒤쪽 데이터 준비 전
+  const en=entitlement(ME), rem=en.total-leaveOf(ME.name).used, N=myNotices(ME).filter(x=>!noticeRead(ME.name,x.id));
+  const num=(k,l,v,u,cap)=>`<button type="button" class="hw-n" data-hn="${k}"><small>${l}</small><b>${v}<span>${u}</span></b><em>${cap}</em></button>`;
+  const ASK=['연차 며칠 남았어?','34층 전등 고장','재직증명서 발급','법인카드 누구한테 물어봐요?'];
+  const b=bot(`<div class="hw">
+    <div class="hw-hd"><div class="k">HR HELPDESK</div><div class="hw-t">안녕하세요, ${ME.name} 님</div><div class="hw-s">${ME.team} · 입사 ${dayN(ME.start)}일차 · 인사총무팀 평일 09–18시 · 보통 몇 분 안에 답변</div></div>
+    <div class="hw-nums">${num('leave','남은 연차',rem,'일',en.first?'매월 1일 발생':'12/31 소멸')}${num('todo','오늘 할 일',todo,'건',rs.length?`알림 ${rs.length}건`:'모두 완료')}${num('req','진행 중 요청',rq.length,'건',rq.some(r=>!r.seen)?'담당자 미열람 포함':'처리 진행')}${num('notice','새 공지',N.length,'건',N[0]?N[0].title:'새 공지 없음')}</div>
+    ${top.length?`<div class="hw-card"><div class="hw-ch"><b>오늘 할 일</b><span class="cnt">${rs.length}</span><span class="sp"></span>${rs.length>3?`<button type="button" class="lnkb" data-all>전체 ${rs.length}건 →</button>`:''}</div><ul class="rems">${top.map(remRow).join('')}</ul></div>`:''}
+    <div class="hw-card"><div class="lbl">자주 쓰는 메뉴</div><div class="tiles">${frequentTiles().map(tileHtml).join('')}</div>
+    <div class="allwrap"><button type="button" class="allmenu" data-allmenu aria-expanded="false">${ico('layout-grid',18)}<span>전체 메뉴 · ${TILES.length}개</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="allx" data-allx hidden></div></div></div>
+    <div class="hw-card hw-ask"><div class="hw-ch"><b>새 대화 시작</b><span class="sub">아래 입력창에 무엇이든 · 예시</span></div><div class="btns">${ASK.map((q,i)=>`<button type="button" class="chip sm" data-ask="${i}">${q}</button>`).join('')}</div></div>
+  </div>`, {wide:true});
+  b.querySelectorAll('[data-ask]').forEach(x=>x.onclick=()=>{ const q=ASK[+x.dataset.ask]; $('#inp').value=q; $('#inp').form?$('#inp').form.requestSubmit():null; });
+  const go={leave:()=>nav('휴가 조회 · 신청', flowLeave), todo:()=>nav('내 D-day', flowDday), req:()=>nav('내 요청', ()=>{ const r=myRequests()[0]; r?r.go():flowMyTickets(); }), notice:()=>nav('공지사항', ()=>flowNotice())};
+  b.querySelectorAll('[data-hn]').forEach(x=>x.onclick=go[x.dataset.hn]);
   wireRem(b, top);
   const al=b.querySelector('[data-all]'); if(al) al.onclick=()=>nav('내 D-day', flowDday);
   wireTiles(b);
@@ -3310,7 +3352,6 @@ welcome = function(){
   S.notices=S.notices.map(x=>({...x, imp:false}));       // 첫 화면 알림 목록에서 공지 제외 — 한 줄 링크로만
   try{ _welcome(); } finally { S.notices=keep; }
   const b=msgs.lastElementChild, sub=b&&b.querySelector('.sub');
-  if(sub && N.length){ sub.insertAdjacentHTML('beforeend', ` · <button type="button" class="ntlink" data-ntl>새 공지 ${N.length}건</button>`); sub.querySelector('[data-ntl]').onclick=()=>nav('공지사항', ()=>flowNotice()); }
   const en=entitlement(ME), rem=en.total-leaveOf(ME.name).used;
   if(!en.first && rem>0 && ddays(`${dayAdd(0).getFullYear()}-12-31`)<=45 && !(S.leaveProp=S.leaveProp||{})[ME.name]){ const n0=msgs.children.length; setTimeout(()=>{ if(msgs.children.length!==n0) return; S.leaveProp[ME.name]=true; botLater(leaveProposal, 300); }, 900); }
 };
