@@ -902,6 +902,9 @@ body{font-variant-numeric:tabular-nums}
 .mpl li{border-color:transparent;background:var(--gray-bg)}.mpl button:hover{background:var(--chip-bg)}
 .mpn button{background:var(--gray-bg);border-color:transparent}
 .mpe{border:0;background:var(--gray-bg)}
+.ring b{white-space:nowrap;display:inline-flex;align-items:baseline}
+.ring b small{font-size:9px;font-weight:700;margin-left:1px}
+.dlc .ring b{font-size:12px!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -3456,11 +3459,11 @@ const VT = () => false;   // 공유 요소 전환 대신 옆으로 밀기(시안
 /* ---------- 원형 진행 ---------- */
 function ring(pct, size=40, label){
   const p=Math.max(0,Math.min(100,Math.round(pct))), r=(size-6)/2, c=2*Math.PI*r, col=p>=100?'var(--a-done)':p>=50?'var(--blue)':'var(--a-alert)';
-  return `<span class="ring" style="width:${size}px;height:${size}px" role="img" aria-label="${label||p+'%'}"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--bar-track)" stroke-width="5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 ${size/2} ${size/2})" class="ring-arc" style="--c:${c}"/></svg><b style="font-size:${size>=56?14:12}px">${label??(size>=48?p+'%':p)}</b></span>`;
+  return `<span class="ring" style="width:${size}px;height:${size}px" role="img" aria-label="${label||p+'%'}"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--bar-track)" stroke-width="5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 ${size/2} ${size/2})" class="ring-arc" style="--c:${c}"/></svg><b style="font-size:${size>=56?15:12}px">${label??`${p}<small>%</small>`}</b></span>`;
 }
-lcProg = (p, scope='emp') => { const L=lcItems(p,scope), n=L.filter(it=>p.done[it.id]).length; return `<div class="prog ringp">${ring(L.length?n/L.length*100:0, 40)}<span><b>${n}</b> / ${L.length} 완료</span></div>`; };
+lcProg = (p, scope='emp') => { const L=lcItems(p,scope), n=L.filter(it=>p.done[it.id]).length; return `<div class="prog ringp">${ring(L.length?n/L.length*100:0, 48)}<span><b>${n}</b> / ${L.length} 완료</span></div>`; };
 const _flowLeave2 = flowLeave;
-flowLeave = function(){ _flowLeave2(); const b=msgs.lastElementChild, pg=b&&b.querySelector('.prog'); if(pg){ const en=entitlement(ME), L=leaveOf(ME.name); pg.outerHTML=`<div class="prog ringp">${ring(en.total?L.used/en.total*100:0, 44)}<span><b>${L.used}</b> / ${en.total}일 사용 · 잔여 <b>${en.total-L.used}일</b></span></div>`; } };
+flowLeave = function(){ _flowLeave2(); const b=msgs.lastElementChild, pg=b&&b.querySelector('.prog'); if(pg){ const en=entitlement(ME), L=leaveOf(ME.name); pg.outerHTML=`<div class="prog ringp">${ring(en.total?L.used/en.total*100:0, 48)}<span><b>${L.used}</b> / ${en.total}일 사용 · 잔여 <b>${en.total-L.used}일</b></span></div>`; } };
 
 /* ---------- 모든 드롭다운 → 피커 ---------- */
 let PK=null;
@@ -3610,7 +3613,7 @@ function adminDash(){
           <div>${ring(ns?Math.min(100,ns.reads/staffN*100):0,64)}<span>최근 공지 읽음</span></div>
           <div>${ring(books.length?ok/books.length*100:0,64)}<span>도서 승인율</span></div></div></section>
       <section class="dcard"><div class="dh"><b>입퇴사 체크리스트</b><span class="sp"></span><button type="button" class="lnkb" data-go="onb">전체 →</button></div>
-        <ul class="dlc">${S.onb.slice(0,6).map(p=>`<li>${ring(lcPct(p),40)}<div><b>${esc(p.name)}</b><small>${p.ph==='in'?'입사':'퇴사'} · ${esc(p.team)}</small></div></li>`).join('')}</ul></section>
+        <ul class="dlc">${S.onb.slice(0,6).map(p=>`<li>${ring(lcPct(p),48)}<div><b>${esc(p.name)}</b><small>${p.ph==='in'?'입사':'퇴사'} · ${esc(p.team)}</small></div></li>`).join('')}</ul></section>
       <section class="dcard"><div class="dh"><b>이번 주 접수</b><span class="sub">요일별 · 예시</span></div>
         <div class="dbars">${['월','화','수','목','금'].map((d,i)=>{ const v=[6,9,4,7,3][i]+(i===((dayAdd(0).getDay()+6)%7)?hrFeed().filter(x=>/\d/.test(x.t)).length%4:0); return `<div><i style="height:${Math.round(v/14*80)}px"></i><b>${v}</b><span>${d}</span></div>`; }).join('')}</div>
         <div class="sub" style="margin-top:8px">평균 첫 열람 38분 · 평균 처리 1.4일 (예시)</div></section>
