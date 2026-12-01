@@ -915,14 +915,18 @@ body[data-hdr="A"] .hdpanda{background:none;border:0;padding:0;gap:8px}
 body[data-hdr="A"] .hdpanda>span:not(.hp-tip){display:none}
 body[data-hdr="A"] .hdpanda img{order:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--blue-line);background:var(--blue-tint);object-position:50% 12%}
 body[data-hdr="A"] .hp-tip{display:block;order:1;font-size:12px;font-weight:700;color:var(--blue-ink);background:#fff;border:1px solid var(--blue-line);border-radius:12px 12px 4px 12px;padding:5px 10px;white-space:nowrap}
-/* B · 헤더 아래로 빼꼼 */
-body[data-hdr="B"] .chatpane{overflow:visible}
-body[data-hdr="B"] .chathead{position:relative;z-index:4;background:var(--bg);border-radius:var(--r-card) var(--r-card) 0 0}
-body[data-hdr="B"] .hdpanda{position:absolute;right:18px;bottom:-30px;background:none;border:0;padding:0;width:52px;height:72px}
+/* B · 헤더 선 뒤에 서서 빼꼼 — 원본 그림 아래쪽(흐려지는 다리)은 헤더 선 아래로 숨김 */
+body[data-hdr="B"] .chathead{position:relative}
+body[data-hdr="B"] .chathead .row1{padding-right:150px}
+body[data-hdr="B"] .hdpanda{position:absolute;right:20px;bottom:-1px;width:58px;height:62px;overflow:hidden;background:none;border:0;border-radius:0;padding:0;display:block;transition:height .25s var(--ease)}
 body[data-hdr="B"] .hdpanda>span:not(.hp-tip){display:none}
-body[data-hdr="B"] .hdpanda img{width:52px;height:72px;border:0;border-radius:0;background:none;object-fit:contain}
-body[data-hdr="B"] .hdpanda:hover{transform:translateY(-3px)}
-body[data-hdr="B"] .hp-tip{display:block;position:absolute;right:58px;bottom:16px;font-size:12px;font-weight:700;color:var(--blue-ink);background:#fff;border:1px solid var(--blue-line);border-radius:12px 12px 4px 12px;padding:4px 9px;white-space:nowrap}
+body[data-hdr="B"] .hdpanda img{position:absolute;left:0;top:0;width:58px;height:81px;border:0;border-radius:0;background:none;object-fit:contain;object-position:top;transition:transform .25s var(--ease)}
+body[data-hdr="B"] .hdpanda:hover img{transform:translateY(-4px)}
+body[data-hdr="B"] .hdpanda:hover{height:66px}
+body[data-hdr="B"] .hdpanda .hp-tip{position:fixed}
+body[data-hdr="B"] .hp-bub{position:absolute;right:84px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--blue-ink);background:#fff;border:1px solid var(--blue-line);border-radius:12px 12px 4px 12px;padding:5px 10px;white-space:nowrap;cursor:pointer}
+body:not([data-hdr="B"]) .hp-bub{display:none}
+body[data-hdr="B"] .hdpanda .hp-dot{top:6px;right:4px}
 /* D · 판대리가 봇 얼굴 */
 body[data-hdr="D"] .botav{width:44px;height:44px;background:var(--blue-tint);overflow:hidden;padding:0}
 body[data-hdr="D"] .botav .hd-t,body[data-hdr="D"] .hd-n{display:none}
@@ -943,7 +947,9 @@ body[data-hdr="F"] .hdpanda img{width:40px;height:56px;border:0;border-radius:0;
 body[data-hdr="F"] .hdpanda span{order:-1;text-align:right}
 @media (prefers-reduced-motion:no-preference){body[data-hdr="F"] .hdpanda img,body[data-hdr="B"] .hdpanda img{animation:hpw 2.6s ease-in-out infinite;transform-origin:50% 90%}@keyframes hpw{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}}
 .hdpanda .hp-tip{display:none!important}
-body[data-hdr="A"] .hdpanda .hp-tip,body[data-hdr="B"] .hdpanda .hp-tip{display:block!important}
+body[data-hdr="A"] .hdpanda .hp-tip{display:block!important}
+@media (max-width:640px){body[data-hdr="B"] .hp-bub{display:none}body[data-hdr="B"] .chathead .row1{padding-right:70px}}
+body[data-role="admin"][data-hdr="B"] .hp-bub{display:none}body[data-role="admin"][data-hdr="B"] .chathead .row1{padding-right:78px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -979,6 +985,7 @@ body[data-hdr="A"] .hdpanda .hp-tip,body[data-hdr="B"] .hdpanda .hp-tip{display:
         <div><b><span class="hd-n">헬프데스크봇</span><span class="hd-n2">판대리 <em>헬프데스크</em></span></b><small><span class="dot"></span>인사총무팀 · 평일 09–18시</small></div>
         <label class="persona"><span>직원 화면 시뮬레이션</span><select id="persona" aria-label="데모 사용자 전환"></select></label>
         <button type="button" class="hdpanda" id="hdPanda" title="판대리 · 구성원 TMI" aria-label="판대리 — 구성원 TMI 열기"><img src="mascot.webp" alt="" width="34" height="47"><span><b>판대리</b><small>구성원 TMI</small></span><i class="hp-dot" hidden></i><span class="hp-tip">같이 놀래?</span></button>
+        <span class="hp-bub" id="hpBub" aria-hidden="true">같이 놀래?</span>
       </div>
     </div>
     <div class="msgs" id="msgs" aria-live="polite"></div>
@@ -3723,7 +3730,7 @@ new MutationObserver(ms=>{ if(Date.now()>PUSH.until) return; ms.forEach(m=>m.add
 
 /* 상단 시안 고르기 — #hdr=A 또는 localStorage */
 (function(){ let v=''; const m=location.hash.match(/hdr=([A-F])/); try{ v=m?m[1]:(localStorage.getItem('hd_hdr')||''); if(m) localStorage.setItem('hd_hdr', m[1]); }catch(e){ v=m?m[1]:''; }
-  if(v) document.body.dataset.hdr=v; })();
+  document.body.dataset.hdr=v||'B'; })();   // 기본 상단: B(판대리 빼꼼)
 
 authGate();
 
@@ -3756,7 +3763,7 @@ const MASCOT_MONDAY_ONLY = true;   // 데모 미리보기: 주소 끝에 #monday
   window.openTmi=()=>{ if(!fr.src || fr.dataset.k!==LAYOUT || fr.dataset.u!==(SESSION?SESSION.id:'')) load(); segSync(); openModal(ov); };
   ov.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{ if(LAYOUT===b.dataset.tl) return; LAYOUT=b.dataset.tl; try{ localStorage.setItem('hd_tmi_layout',LAYOUT); }catch(e){} segSync(); load(); });
   btn.onclick=()=>openTmi();
-  const hp=$('#hdPanda'); hp.onclick=()=>openTmi(); if(new Date().getDay()===1||/monday/.test(location.hash)){ hp.querySelector('.hp-dot').hidden=false; hp.title='판대리 · 오늘 월요일 TMI 질문 도착'; }
+  const hp=$('#hdPanda'); hp.onclick=()=>openTmi(); $('#hpBub').onclick=()=>openTmi(); if(new Date().getDay()===1||/monday/.test(location.hash)){ hp.querySelector('.hp-dot').hidden=false; hp.title='판대리 · 오늘 월요일 TMI 질문 도착'; }
   $('#tmix').onclick=()=>closeModal(ov);
   ov.addEventListener('click',e=>{ if(e.target===ov) closeModal(ov); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !ov.hidden){ e.stopImmediatePropagation(); closeModal(ov); } }, true);
