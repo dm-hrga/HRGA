@@ -905,6 +905,45 @@ body{font-variant-numeric:tabular-nums}
 .ring b{white-space:nowrap;display:inline-flex;align-items:baseline}
 .ring b small{font-size:9px;font-weight:700;margin-left:1px}
 .dlc .ring b{font-size:12px!important}
+/* ===== 상단 시안 (body[data-hdr]) — 공통: 머리말 줄 없애고 한 줄 ===== */
+.botav .hd-p,.hd-n2,.hp-tip{display:none}
+body[data-hdr] .chathead{padding:10px 16px}
+body[data-hdr] .chathead .eyebrow{display:none}
+body[data-hdr] .chathead .row1{margin-top:0}
+/* A · 얼굴 + 말풍선 */
+body[data-hdr="A"] .hdpanda{background:none;border:0;padding:0;gap:8px}
+body[data-hdr="A"] .hdpanda>span:not(.hp-tip){display:none}
+body[data-hdr="A"] .hdpanda img{order:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--blue-line);background:var(--blue-tint);object-position:50% 12%}
+body[data-hdr="A"] .hp-tip{display:block;order:1;font-size:12px;font-weight:700;color:var(--blue-ink);background:#fff;border:1px solid var(--blue-line);border-radius:12px 12px 4px 12px;padding:5px 10px;white-space:nowrap}
+/* B · 헤더 아래로 빼꼼 */
+body[data-hdr="B"] .chatpane{overflow:visible}
+body[data-hdr="B"] .chathead{position:relative;z-index:4;background:var(--bg);border-radius:var(--r-card) var(--r-card) 0 0}
+body[data-hdr="B"] .hdpanda{position:absolute;right:18px;bottom:-30px;background:none;border:0;padding:0;width:52px;height:72px}
+body[data-hdr="B"] .hdpanda>span:not(.hp-tip){display:none}
+body[data-hdr="B"] .hdpanda img{width:52px;height:72px;border:0;border-radius:0;background:none;object-fit:contain}
+body[data-hdr="B"] .hdpanda:hover{transform:translateY(-3px)}
+body[data-hdr="B"] .hp-tip{display:block;position:absolute;right:58px;bottom:16px;font-size:12px;font-weight:700;color:var(--blue-ink);background:#fff;border:1px solid var(--blue-line);border-radius:12px 12px 4px 12px;padding:4px 9px;white-space:nowrap}
+/* D · 판대리가 봇 얼굴 */
+body[data-hdr="D"] .botav{width:44px;height:44px;background:var(--blue-tint);overflow:hidden;padding:0}
+body[data-hdr="D"] .botav .hd-t,body[data-hdr="D"] .hd-n{display:none}
+body[data-hdr="D"] .botav .hd-p{display:block;width:44px;height:60px;object-fit:cover;object-position:50% 10%;margin-top:2px}
+body[data-hdr="D"] .hd-n2{display:inline}.hd-n2 em{font-style:normal;font-size:12px;color:var(--ink-3);font-weight:600;margin-left:4px}
+body[data-hdr="D"] .hdpanda{padding:0 12px;height:32px;gap:4px}
+body[data-hdr="D"] .hdpanda img{display:none}body[data-hdr="D"] .hdpanda small{display:none}
+body[data-hdr="D"] .hdpanda b::before{content:"구성원 ";font-weight:600}
+body[data-hdr="D"] .hdpanda b{font-size:12px}
+body[data-hdr="D"] .hdpanda span b{font-size:0}body[data-hdr="D"] .hdpanda span b::before{font-size:12px;content:"구성원 TMI"}
+/* E · 납작한 알약 */
+body[data-hdr="E"] .hdpanda{padding:2px 12px 2px 2px;height:34px}
+body[data-hdr="E"] .hdpanda img{width:30px;height:30px}
+body[data-hdr="E"] .hdpanda small{display:none}
+/* F · 전신 + 손 흔들기 */
+body[data-hdr="F"] .hdpanda{background:none;border:0;padding:0;height:56px;gap:6px}
+body[data-hdr="F"] .hdpanda img{width:40px;height:56px;border:0;border-radius:0;background:none;object-fit:contain}
+body[data-hdr="F"] .hdpanda span{order:-1;text-align:right}
+@media (prefers-reduced-motion:no-preference){body[data-hdr="F"] .hdpanda img,body[data-hdr="B"] .hdpanda img{animation:hpw 2.6s ease-in-out infinite;transform-origin:50% 90%}@keyframes hpw{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}}
+.hdpanda .hp-tip{display:none!important}
+body[data-hdr="A"] .hdpanda .hp-tip,body[data-hdr="B"] .hdpanda .hp-tip{display:block!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -936,10 +975,10 @@ body{font-variant-numeric:tabular-nums}
       <div class="row1">
         <button type="button" class="ibtn" id="backBtn" aria-label="뒤로 가기" title="뒤로 가기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button type="button" class="ibtn" id="homeBtn" aria-label="처음 화면" title="처음 화면"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></button>
-        <div class="botav">HD</div>
-        <div><b>헬프데스크봇</b><small><span class="dot"></span>인사총무팀 · 평일 09–18시</small></div>
+        <div class="botav"><span class="hd-t">HD</span><img class="hd-p" src="mascot.webp" alt="" width="40" height="56"></div>
+        <div><b><span class="hd-n">헬프데스크봇</span><span class="hd-n2">판대리 <em>헬프데스크</em></span></b><small><span class="dot"></span>인사총무팀 · 평일 09–18시</small></div>
         <label class="persona"><span>직원 화면 시뮬레이션</span><select id="persona" aria-label="데모 사용자 전환"></select></label>
-        <button type="button" class="hdpanda" id="hdPanda" title="판대리 · 구성원 TMI" aria-label="판대리 — 구성원 TMI 열기"><img src="mascot.webp" alt="" width="34" height="47"><span><b>판대리</b><small>구성원 TMI</small></span><i class="hp-dot" hidden></i></button>
+        <button type="button" class="hdpanda" id="hdPanda" title="판대리 · 구성원 TMI" aria-label="판대리 — 구성원 TMI 열기"><img src="mascot.webp" alt="" width="34" height="47"><span><b>판대리</b><small>구성원 TMI</small></span><i class="hp-dot" hidden></i><span class="hp-tip">같이 놀래?</span></button>
       </div>
     </div>
     <div class="msgs" id="msgs" aria-live="polite"></div>
@@ -3680,6 +3719,11 @@ let PUSH={until:0, dir:1};
 const _nav3 = nav; nav = function(label, fn){ PUSH={until:Date.now()+1600, dir:1}; _nav3(label, fn); };
 const _goBack3 = goBack; goBack = function(){ PUSH={until:Date.now()+1600, dir:-1}; _goBack3(); }; $('#backBtn').onclick=goBack;
 new MutationObserver(ms=>{ if(Date.now()>PUSH.until) return; ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1&&n.classList.contains('row')&&n.classList.contains('bot')){ n.classList.add(PUSH.dir>0?'push':'pushb'); if(!n.querySelector('.typing')) PUSH.until=0; } })); }).observe(msgs,{childList:true});
+
+
+/* 상단 시안 고르기 — #hdr=A 또는 localStorage */
+(function(){ let v=''; const m=location.hash.match(/hdr=([A-F])/); try{ v=m?m[1]:(localStorage.getItem('hd_hdr')||''); if(m) localStorage.setItem('hd_hdr', m[1]); }catch(e){ v=m?m[1]:''; }
+  if(v) document.body.dataset.hdr=v; })();
 
 authGate();
 
