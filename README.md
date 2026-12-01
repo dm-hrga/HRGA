@@ -11,8 +11,7 @@
 - `index.html` — 화면 · 데이터 · 로직 전체 (Vanilla JS, 단일 파일)
 - `PretendardVariable.woff2` — Pretendard 가변 폰트 (SIL OFL)
 - `logo-dark.png` — 더블미디어 로고
-- `tmi.html` — 월요일 TMI 봇 (퀵메뉴 오른쪽 시안)
-- `tmi-left.html` — 월요일 TMI 봇 (퀵메뉴 왼쪽 시안) · 헬프데스크 TMI 창 오른쪽 위에서 전환
+- `tmi.html` — 월요일 TMI 봇 v34 (플레이그라운드 디자인 · 퀵메뉴 왼쪽)
 - `mascot.webp` — 월요일 판다
 
 ## 주요 기능

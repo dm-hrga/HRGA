@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>월요일 TMI 봇 · 시연</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--sub:#667085;--line:#e4e7ee;--main:#4f6bed;--main-t:#fff;--soft:#eef1ff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -754,7 +755,223 @@ button.warnb:hover{border-color:#D6474E;color:#D6474E}
   .qm-grp{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,64px);padding:4px;margin-bottom:6px}
   .qm-lab{grid-column:1/-1;text-align:left;margin:1px 4px 3px}
 }
+/* v32 · 신입 환영 */
+.nb2-talk{display:none!important}
+@media (min-width:761px){
+  #newbox .nb2{grid-template-rows:auto auto}
+  #newbox .nb2>.nb2-head{grid-row:1/3;align-self:center}
+}
+#newbox>p .lnk{margin-left:6px}
+/* 입사자 화면 미리보기 */
+#nbov{position:fixed;inset:0;z-index:55;background:rgba(22,27,34,.42);display:none;align-items:center;justify-content:center;padding:16px}
+#nbov.show{display:flex}
+.nbs-p{background:var(--card);border-radius:18px;width:100%;max-width:880px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(22,27,34,.25)}
+.nbs-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.nbs-top>div{flex:1;min-width:0}
+.nbs-top b{display:block;font-size:15px}
+.nbs-g{display:grid;grid-template-columns:270px 1fr;min-height:0;flex:1}
+.nbs-tl{padding:16px 18px;border-right:1px solid var(--line);background:var(--bg);overflow:auto}
+.nbs-tl ol{list-style:none;margin:0;padding:0;position:relative}
+.nbs-tl li{display:flex;gap:10px;padding:0 0 14px;position:relative}
+.nbs-tl li:not(:last-child)::after{content:"";position:absolute;left:11px;top:24px;bottom:2px;width:2px;background:var(--line)}
+.nbs-tl li.done:not(:last-child)::after{background:var(--blue-line)}
+.nbs-tl .dot{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;background:#fff;border:1.5px solid var(--line);color:var(--ink-3);position:relative;z-index:1}
+.nbs-tl li.done .dot{background:var(--blue-tint);border-color:var(--blue-line);color:var(--blue-deep)}
+.nbs-tl li.now .dot{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px var(--blue-tint)}
+.nbs-tl li b{display:block;font-size:13px;color:var(--ink-2)}
+.nbs-tl li.now b{color:var(--ink)}
+.nbs-tl li small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.nbs-note{font-size:12px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;line-height:1.55}
+.nbs-phone{display:flex;flex-direction:column;min-height:0;background:#fff}
+.nbs-ph{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.nbs-ph b{display:block;font-size:13.5px}
+.nbs-ph small{font-size:11px;color:var(--ink-3)}
+.nbs-pav,.nbs-av{width:30px;height:30px;border-radius:50%;background:var(--blue-tint);border:1px solid var(--blue-line);color:var(--blue-deep);display:grid;place-items:center;font-family:var(--mono);font-size:8.5px;font-weight:700;flex:none}
+.nbs-av{width:26px;height:26px;font-size:8px}
+.nbs-chat{flex:1;min-height:300px;max-height:52vh;overflow-y:auto;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.nbs-sys{align-self:center;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.nbs-r{display:flex;gap:7px;align-items:flex-start;max-width:88%}
+.nbs-r.me{align-self:flex-end;justify-content:flex-end}
+.nbs-b{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:13.5px;line-height:1.55;color:var(--ink);animation:pop .2s var(--ease)}
+.nbs-b.warn{background:#FFFBF2;border-color:#EFD9AC}
+.nbs-r.me .nbs-b{background:var(--blue-deep);color:#fff;border-color:var(--blue-deep);border-radius:14px 4px 14px 14px}
+.nbs-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.nbs-btns button{padding:7px 14px;font-size:13px}
+.nbs-card{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.nbs-ch{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.nbs-ch span:first-child{font-size:20px}
+.nbs-cf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.nbs-cf div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-width:0}
+.nbs-cf small{display:block;font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nbs-cf b{font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbs-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px 0;background:#fff}
+.nbs-chips button{padding:5px 11px;font-size:12.5px}
+.nbs-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.nbs-chips+.nbs-in{border-top:0}
+.nbs-in input{flex:1;margin:0;border-radius:999px;padding:9px 14px}
+.nbs-in.off{justify-content:center;font-size:12px;color:var(--ink-3)}
+@media (max-width:760px){
+  #nbov{padding:0;align-items:stretch}
+  .nbs-p{max-height:none;border-radius:0}
+  .nbs-g{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .nbs-tl{border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  .nbs-tl .ah,.nbs-note{display:none}
+  .nbs-tl ol{display:flex;gap:4px;overflow-x:auto}
+  .nbs-tl li{flex:1 0 auto;padding:0;flex-direction:column;align-items:center;gap:3px;text-align:center}
+  .nbs-tl li::after{display:none}
+  .nbs-tl li small{display:none}
+  .nbs-tl li b{font-size:10.5px;white-space:nowrap}
+  .nbs-chat{max-height:none}
+}
+.nbs-tl li.skip b{color:var(--ink-3);text-decoration:line-through}
+.wks{font-size:12.5px;color:var(--ink-2);background:var(--blue-tint);border:1px solid var(--blue-line);border-radius:10px;padding:9px 12px;margin-bottom:8px;line-height:1.55}.wks .sub{margin-top:2px}
+.nbs-note+.nbs-note{margin-top:8px}
+/* v34 · 현황: 이번 주 놀이 가로 3칸 */
+#t-dash .side{grid-template-columns:repeat(4,minmax(0,1fr))}
+#t-dash .sw-play{grid-column:1/-1;order:9}
+@media (max-width:860px){#t-dash .side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sw-play .sw-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw-play .sw-g button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px}
+.sw-play .pe{font-size:26px;flex:none}
+.sw-play .pt{flex:1;min-width:0}
+.sw-play .pt small{font-size:12px;color:var(--ink-3);font-weight:700}
+.sw-play .pt b{font-size:22px;display:block;line-height:1.2}
+.sw-play .pt b span{font-size:12px}
+.sw-play .pg{font-size:12px;font-weight:700;color:var(--blue-deep);white-space:nowrap}
+@media (max-width:640px){.sw-play .sw-g{grid-template-columns:1fr}}
+/* v34 · 퀵메뉴 왼쪽 배치 */
+.qm{right:auto;left:16px}
+@media (min-width:761px) and (min-height:561px){#app{padding-right:14px;padding-left:112px}}
+@media (min-width:1300px) and (min-height:561px){#app{padding-right:112px}}
+#tabs button.on::before{left:-3px}
+@media (max-width:760px),(max-height:560px){
+  .qm{left:14px;right:auto;transform-origin:bottom left}
+  .qm-fab{left:14px;right:auto}
+}
 
+/* =====================================================================
+   DoubleMedia AI 플레이그라운드 디자인 시스템 — 월요일 TMI (v34 기반)
+   글꼴 Pretendard 하나 · 강조색 파랑 하나 · 색은 아래 변수로만
+   ===================================================================== */
+:root,:root[data-theme]{
+  --accent:#0096ff;--accent-strong:#0072c6;--accent-text:#0072c6;--accent-soft:#eaf6ff;--accent-line:#bfe3ff;
+  --ink:#161b22;--ink-2:#4c5563;--muted:#7a8492;--line:#e6e9ee;--canvas:#f6f8fa;--white:#ffffff;--mint:#1fae7c;--coral:#ef5b6a;
+  --coral-soft:color-mix(in srgb,var(--coral) 10%,var(--white));--coral-line:color-mix(in srgb,var(--coral) 35%,var(--white));
+  --mint-soft:color-mix(in srgb,var(--mint) 12%,var(--white));
+  --field:#dcdce1;
+  /* 기존 이름 → 새 변수 */
+  --blue:var(--accent);--blue-deep:var(--accent-strong);--blue-ink:var(--accent-text);--blue-tint:var(--accent-soft);--blue-line:var(--accent-line);
+  --ink-3:var(--muted);--bg:var(--canvas);--card:var(--white);--text:var(--ink);--sub:var(--muted);--main:var(--accent);--main-t:var(--white);--soft:var(--accent-soft);
+  --chip-bg:var(--canvas);--track:var(--line);
+  --font:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--mono:var(--font);
+  --shadow:0 1px 2px rgba(22,27,34,.04);
+}
+html,body,button,input,select,textarea{font-family:var(--font)}
+body{background:var(--canvas);color:var(--ink);font-size:16px;line-height:1.6;letter-spacing:0}
+.mono,.mav,.mt,.h2-date,.qm-hd,.qm-top,.nb2-new,.nb2-d,.ang-l,.tl .mono,.nbs-sys,.nbs-pav,.nbs-av{font-family:var(--font);letter-spacing:0}
+/* 페이지 */
+#app{max-width:960px!important;margin:0 auto!important;padding:24px 24px 48px!important}
+@media (min-width:761px) and (min-height:561px){#app{padding-left:24px!important;padding-right:24px!important}}
+@media (max-width:640px){#app{padding:16px 16px 88px!important}}
+.hero2,.hero2.q-off,.lay,#app>section{max-width:none!important}
+/* 퀵메뉴 — 페이지 왼쪽 바깥 (v34 배치 유지) */
+@media (min-width:1220px) and (min-height:561px){.qm{left:calc(50% - 480px - 108px)!important}}
+@media (min-width:761px) and (max-width:1219px) and (min-height:561px){#app{padding-left:112px!important}}
+.qm{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.qm-hd{color:var(--accent-text);font-size:12px;font-weight:800;letter-spacing:.02em}
+.qm-hd::before{background:var(--accent)}
+.qm-grp[data-g]{background:var(--canvas)}
+#tabs button{color:var(--ink-2);font-size:12px;font-weight:700}
+#tabs button.on{background:var(--white);color:var(--accent-text);box-shadow:0 0 0 1px var(--accent-line)}
+#tabs button.on svg{color:var(--accent)}
+#tabs button.on::before{background:var(--accent)}
+.qm-fab{background:var(--accent);height:40px;border-radius:10px}
+/* 카드 */
+.card,.h2-main,.hb,.nb2,.sw,.thx-card,.thx-form,.rp,.mc,.p,#grid,.tw,.pd-p,.nbs-p,.at,.insc{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.card,#app>section.card,.mainc>section.card{padding:20px!important;margin-bottom:16px!important}
+.sw{padding:16px 20px}.nb2{padding:20px}
+#app>section>h2:first-child::before,.mainc>section>h2:first-child::before,.mainc>section>.card:first-child>h2:first-child::before{background:var(--accent);width:32px;height:3px;border-radius:2px}
+/* 글자 */
+h1,.h2-title{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+.hb .h2-title{font-size:22px}
+h2{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.4;color:var(--ink);margin:0 0 8px}
+.sub,.hb .h2-title em,.sw-h,.lbl,.ah{color:var(--muted)}
+.sub{font-size:14px;line-height:1.6}
+.lbl,.ah,.sw-h{font-size:13px;font-weight:700}
+.h2-date{color:var(--accent-text);font-size:13px;font-weight:700}
+.h2-date::before,.eb i{background:var(--accent)}
+/* 버튼 */
+button{height:40px;min-height:40px;border-radius:10px;font-size:14px;font-weight:700;padding:0 16px;background:var(--accent);color:var(--white);border:0;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,color .15s}
+button:hover{background:var(--accent-strong)}
+button.ghost,.pd-x,.te-add,.tf-it,.rb,.seg button,.thx-mode button{background:var(--white);color:var(--ink);border:1px solid var(--line)}
+button.ghost:hover,.pd-x:hover{background:var(--white);border-color:var(--accent);color:var(--accent-text)}
+button:disabled{background:var(--canvas);color:var(--muted);border:1px solid var(--line);cursor:default}
+button.xs,.msg .row button,.msg button,.nbs-btns button,.nbs-chips button,#hgo,#out.sm,.thead button{height:32px;min-height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+button.lnk{height:auto;min-height:0;padding:0;background:none;color:var(--accent-text);border:0;font-size:13px}
+button.lnk:hover{background:none;text-decoration:underline}
+button.warnb{color:var(--coral)}button.warnb:hover{border-color:var(--coral);color:var(--coral)}
+#tabs button,.te-t,.te-x,.pr,.tq,.sw-row,.ai,.anav button,.atabs button,.bg-c,.sw-g button,.tf-it,.thx-mode button,.seg button,.rb{height:auto;min-height:0}
+.tf-it{padding:14px 16px;border-radius:10px;justify-content:space-between}
+.tf-it:hover:not(:disabled){background:var(--accent-soft);border-color:var(--accent-line)}
+.tf-it.lie{background:var(--coral-soft);border-color:var(--coral-line)}.tf-it.lie em{color:var(--coral)}
+.tf-it.ok{background:var(--accent-soft);border-color:var(--accent-line)}.tf-it.ok em{color:var(--accent-text)}
+.seg{background:var(--canvas);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:8px;padding:8px 12px;font-size:13px;color:var(--ink-2);background:transparent}
+.seg button.on{background:var(--white);color:var(--accent-text);box-shadow:0 0 0 1px var(--accent-line)}
+.rb{border-radius:999px;padding:6px 12px;font-size:14px}.rb.on{background:var(--accent);border-color:var(--accent);color:var(--white)}
+/* 입력칸 */
+input,select,textarea{border:1px solid var(--field);border-radius:10px;padding:10px 12px;background:var(--white);color:var(--ink);font-size:15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--white)}
+.row input,#t-chat>.row input,.nbs-in input{border-radius:10px;padding:10px 12px}
+/* 채팅 */
+.chat{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:16px;gap:12px}
+.msg{font-size:15px;line-height:1.6}
+.msg.bot{background:var(--white);border:1px solid var(--line);border-radius:4px 14px 14px 14px}
+.msg.me{background:var(--accent-strong);color:var(--white);border-radius:14px 4px 14px 14px}
+.mav,.nbs-pav,.nbs-av{background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-text);font-weight:800}
+.mt{color:var(--muted);font-size:12px}
+.mr-warn .msg.bot,.nbs-b.warn{background:var(--coral-soft);border-color:var(--coral-line)}
+/* 상태 배지 — 옅은 바탕 + 진한 글자 */
+.tag,.chip2,.as,.af,.badge,.nb2-new,.nb2-d,.stag,.thx-it .tg,.cnt{border-radius:999px;font-weight:700;font-size:12px;padding:2px 10px;border:0}
+.tag,.chip2,.as.ok,.nb2-d,.thx-it .tg.b{background:var(--accent-soft);color:var(--accent-text)}
+.as,.stag,.thx-it .tg{background:var(--canvas);color:var(--ink-2)}
+.as.no,.af.hi{background:var(--coral-soft);color:var(--coral)}
+.as.warn,.af.mid{background:var(--accent-soft);color:var(--accent-text)}
+.nb2-new,.cnt{background:var(--accent);color:var(--white)}
+.quota{background:var(--canvas);border:1px solid var(--line);border-radius:10px;font-size:13px}.quota b{color:var(--accent-text)}
+.quota.no,.repbox{background:var(--coral-soft);border-color:var(--coral-line);color:var(--ink)}
+.notif,.wks,.nxq,.thx-card.done,.nbs-note{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:10px;color:var(--ink-2)}
+.notif{border-left-width:1px}
+.thx-card.must{background:var(--coral-soft);border-color:var(--coral-line);box-shadow:none}
+.mbar i,.bg-c.on,.fake{background:var(--accent)}
+.sw-big,.bg-big,.at.hl b,.sw-g b,.sw-row .dd{color:var(--accent-text)}
+.sw-s .ok{background:var(--mint)}.sw-s .wait{background:var(--coral)}
+.tl.acc .tst{color:var(--mint)}.tl.dec .tst,.tl.blk .tst,.atb td.bad,.qq em.bad,.err{color:var(--coral)}
+.tl.try .tst{color:var(--accent-text)}
+.ar.lv-hi td:first-child{box-shadow:inset 3px 0 0 var(--coral)}.ar.lv-mid td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.rp.new{border-color:var(--coral-line);box-shadow:none}
+#tabs button[data-dot]::after{background:var(--coral)}
+.sw-g small .due{color:var(--coral)}
+#toast{background:var(--ink);color:var(--white);border-radius:10px;font-size:14px;font-weight:600}
+.pr.me,#tagbar .tq.on,.anav button.on{background:var(--accent-soft);color:var(--accent-text)}
+#tagbar .tq.on{background:var(--accent);color:var(--white)}
+.anav button.on .cnt{background:var(--white);color:var(--accent-text)}
+.pr-l2{color:var(--accent-text)}
+.bg-c{background:var(--canvas);border-radius:14px}.bg-c.win{box-shadow:inset 0 0 0 3px var(--accent-line)}
+.kws span,.te,#tagbar .tq{background:var(--canvas);border:1px solid var(--line);border-radius:999px}
+.nbs-tl li.now .dot{background:var(--accent);border-color:var(--accent)}.nbs-tl li.done .dot{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-text)}
+.nbs-r.me .nbs-b{background:var(--accent-strong);border-color:var(--accent-strong)}
+/* 아바타 — 이모지 대신 이름 첫 글자 */
+.av1{display:inline-grid;place-items:center;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);font-weight:800;font-style:normal;line-height:1}
+.pr-e .av1{width:28px;height:28px;font-size:13px}.em .av1,.mc-l .em .av1{width:40px;height:40px;font-size:16px}
+.nb2-av .av1,.wl-a .av1{width:100%;height:100%;font-size:inherit}
+.nb2-av{font-size:20px!important;background:var(--accent-soft)!important;color:var(--accent-text)}
+/* 여백 · 간격 8 단위 */
+.lay{gap:16px!important}.side{gap:12px!important}#newbox,.mcg,.thx-tl{gap:16px!important}
+.pd-a,.thx-it{padding:12px 0}
+@media (max-width:760px),(max-height:560px){.qm{left:16px!important;right:auto}.qm-fab{left:16px;right:auto}}
+
+.sw-row .e .av1{width:26px;height:26px;font-size:12px}.sw-row .e{font-size:12px}
 </style>
 </head>
 <body>
@@ -1763,10 +1980,10 @@ function renderSide(){
     + (inc.length ? inc.slice(0, 3).map(function(x){ return '<div class="sw-row" data-go="mate" data-sub="in"><span class="e">' + emOf(x.from) + '</span><b>' + esc(x.from) + '</b><span class="sub">' + esc(x.msg) + '</span></div>'; }).join('') : '<div class="sub">새 신청이 없어요</div>')
     + '<div class="sw-s sub">이번 주 남은 신청 ' + Math.max(0, MATE_POL.cap - (MY.wk || 0)) + ' / ' + MATE_POL.cap + '회</div></div>';
   h += '<div class="sw"><div class="sw-h">새로 온 동료<span class="sp"></span><button class="lnk" data-go="new">보기 →</button></div>' + nb.map(function(N){ return '<div class="sw-row" data-go="new"><span class="e">' + N.e + '</span><b>' + N.n + '</b><span class="sub">' + N.t + '</span><span class="dd">D-' + (30 - N.d) + '</span></div>'; }).join('') + '</div>';
-  h += '<div class="sw"><div class="sw-h">이번 주 놀이</div><div class="sw-g">'
-    + '<button data-go="quiz"><small>누구 TMI</small><b>' + qzScore + '<span>/' + qzN + '</span></b></button>'
-    + '<button data-go="tf"><small>진실 or 거짓</small><b>' + TF.n + '<span>/3판</span></b></button>'
-    + '<button data-go="thx"><small>땡큐 바통</small><b>' + (23 + THX.sent.length) + '<span>번째</span></b></button></div></div>';
+  h += '<div class="sw sw-play"><div class="sw-h">이번 주 놀이</div><div class="sw-g">'
+    + '<button data-go="quiz"><span class="pe">🕵️</span><span class="pt"><small>누구의 TMI?</small><b>' + qzScore + '<span>/ ' + qzN + ' 맞힘</span></b></span><span class="pg">하러 가기 →</span></button>'
+    + '<button data-go="tf"><span class="pe">🎭</span><span class="pt"><small>진실 or 거짓</small><b>' + TF.n + '<span>/ 3판</span></b></span><span class="pg">하러 가기 →</span></button>'
+    + '<button data-go="thx"><span class="pe">💐</span><span class="pt"><small>땡큐 바통</small><b>' + (23 + THX.sent.length) + '<span>번째 이어지는 중</span></b></span><span class="pg">' + (THX.baton === 'held' ? '바통 넘기기 →' : '보러 가기 →') + '</span></button></div></div>';
   h += '<div class="sw"><div class="sw-h">우리 회사 인기 취향</div><div>' + top.map(function(t){ return '<span class="tq stag" data-tagq="' + esc(t) + '">#' + esc(t) + ' <small>' + c[t] + '</small></span>'; }).join('') + '</div></div>';
   s.innerHTML = h;
 }
@@ -2024,7 +2241,7 @@ var _rs24 = renderSide;
 renderSide = function(){
   _rs24();
   var b = document.querySelector('#tabs button[data-t="thx"]'); if(b){ if(THX.baton === 'held') b.setAttribute('data-dot', '1'); else b.removeAttribute('data-dot'); }
-  var g = document.querySelector('#side [data-go="thx"] small'); if(g && THX.baton === 'held') g.innerHTML = '바통 넘기기 <em class="due">필수</em>';
+  var g = document.querySelector('#side [data-go="thx"] small'); if(g && THX.baton === 'held') g.innerHTML = '땡큐 바통 <em class="due">필수</em>';
 };
 renderSide();
 // ===================== v26 · 봇 대화: 성의 없는 답(ㅇㅇ, ㄱㄱ, ㅋㅋ 등) 걸러내기 =====================
@@ -2144,10 +2361,10 @@ var CREP = [
 var FLT = {jamo:41, symbol:9, repeat:6, non:23, short:12, rude:4, evade:17};
 var FLT_SAMPLE = [];
 var PDATA = [
-  {n:STAFF[27].n, kind:'퇴사 예정', date:'12/31', st:'wait'},
-  {n:STAFF[64].n, kind:'휴직', date:'2027/1/4 ~ 3/31', st:'wait'},
-  {n:STAFF[18].n, kind:'답변 삭제 요청', date:'12/2 요청', st:'wait', note:'지난 답변 중 ‘출근길 루틴’ 삭제 희망'},
-  {n:STAFF[93].n, kind:'퇴사', date:'11/30', st:'done', res:'비공개 처리 · 12/30 삭제 예정'}
+  {n:STAFF[27].n, kind:'퇴사 예정', date:'11/30', st:'wait'},
+  {n:STAFF[64].n, kind:'휴직', date:'12/1 ~ 2027/2/28', st:'wait'},
+  {n:STAFF[18].n, kind:'답변 삭제 요청', date:'11/25 요청', st:'wait', note:'지난 답변 중 ‘출근길 루틴’ 삭제 희망'},
+  {n:STAFF[93].n, kind:'퇴사', date:'10/31', st:'done', res:'비공개 처리 · 11/30 삭제 예정'}
 ];
 var RET = 30;
 var NB_Q = ['주말엔 주로 뭐 하세요?', '제일 좋아하는 음식은?', '요즘 빠져 있는 건?'], NB_DAYS = 30;
@@ -2272,10 +2489,10 @@ function renderNew28(k){
   else if(k === 'nb'){
     h += '<div class="acols"><div><div class="ah">게시 중인 신입 카드</div>' + NBIES.slice().sort(function(a, b){ return a.d - b.d; }).map(function(N){
       var left = NB_DAYS - N.d;
-      return '<div class="qi"><span class="nb2-av sm">' + N.e + '</span><div class="qq"><b>' + N.n + ' <span class="sub">' + N.t + ' · 입사 ' + N.d + '일 차</span></b><span class="sub">' + (N.pub ? (left > 0 ? left + '일 뒤 내려가요' : '게시 기간 종료') : '본인 요청으로 비공개') + '</span></div><button class="ghost xs" data-nb28="' + esc(N.n) + '">' + (N.pub ? '비공개로' : '다시 게시') + '</button></div>';
-    }).join('') + '<div class="ah" style="margin-top:14px">새 입사자 등록</div><div class="nbf"><input id="nbn" maxlength="10" placeholder="이름"><select id="nbt">' + ['기획팀','디자인팀','개발팀','영업팀','인사팀','재무팀','마케팅팀','운영팀'].map(function(t){ return '<option>' + t + '</option>'; }).join('') + '</select><button data-nbadd="1">등록하고 환영 질문 보내기</button></div></div>'
-      + '<div><div class="ah">환영 질문 3개 <span class="sub">입사 첫날 오전에 자동 발송</span></div>' + NB_Q.map(function(q, i){ return '<input class="nbq" data-nbq="' + i + '" maxlength="40" value="' + esc(q) + '">'; }).join('') + '<button class="xs" data-nbqs="1" style="margin-top:6px">질문 저장</button>'
-      + '<div class="ah" style="margin-top:14px">게시 기간</div><dl class="pol"><dt>신입 카드</dt><dd>입사 후 <select data-p28="nbdays">' + [14,30,60].map(function(v){ return '<option value="' + v + '"' + (NB_DAYS === v ? ' selected' : '') + '>' + v + '일</option>'; }).join('') + '</select> 동안 게시</dd><dt>공개 여부</dt><dd>입사자가 첫 답변 때 ‘비공개’를 고를 수 있어요</dd></dl></div></div>';
+      return '<div class="qi"><span class="nb2-av sm">' + N.e + '</span><div class="qq"><b>' + N.n + ' <span class="sub">' + N.t + ' · 입사 ' + N.d + '일 차</span></b><span class="sub">' + (N.wait ? '📨 환영 질문 보냄 · 답변 기다리는 중' : N.noans ? '답변 없이 게시 · 답하면 자동으로 채워져요' : (left > 0 ? left + '일 뒤 내려가요' : '게시 기간 종료')) + '</span></div>' + (N.wait ? '<button class="xs" data-nbsim="' + esc(N.n) + '">📱 입사자 화면 보기</button>' : '') + '</div>';
+    }).join('') + '<div class="ah" style="margin-top:14px">새 입사자 · 웍스 계정 연동</div><div class="wks">🔗 <b>웍스에 새 계정이 생기면 자동으로 입사자로 등록</b>되고, 첫 출근일 ' + SEND_AT + '에 환영 질문이 가요. 따로 입력할 필요 없어요.<div class="sub">외주·테스트·공용 계정은 제외돼요.</div></div><div class="nbf"><input id="nbn" maxlength="10" placeholder="이름"><select id="nbt">' + ['기획팀','디자인팀','개발팀','영업팀','인사팀','재무팀','마케팅팀','운영팀'].map(function(t){ return '<option>' + t + '</option>'; }).join('') + '</select><button class="ghost" data-nbadd="1">웍스 계정 생성 (시연)</button></div></div>'
+      + '<div><div class="ah" style="display:flex;align-items:center;gap:6px">환영 질문 3개 <span class="sub">첫 출근일 ' + SEND_AT + ' 메신저로 자동 발송 · 고치고 ‘질문 저장’</span><button class="lnk" data-nbsim="" style="margin-left:auto">📱 입사자 화면 미리보기 →</button></div>' + NB_Q.map(function(q, i){ return '<input class="nbq" data-nbq="' + i + '" maxlength="40" value="' + esc(q) + '">'; }).join('') + '<button class="xs" data-nbqs="1" style="margin-top:6px">질문 저장</button>'
+      + '<div class="ah" style="margin-top:14px">게시 기간</div><dl class="pol"><dt>신입 카드</dt><dd>입사 후 <select data-p28="nbdays">' + [14,30,60].map(function(v){ return '<option value="' + v + '"' + (NB_DAYS === v ? ' selected' : '') + '>' + v + '일</option>'; }).join('') + '</select> 동안 게시</dd><dt>게시</dt><dd>모든 입사자 필수 · 비공개 선택 없음</dd></dl></div></div>';
   }
   else if(k === 'bt'){
     var run = 23 + THX.sent.length, mx = Math.max.apply(null, BATON.hist.concat([run]));
@@ -2335,9 +2552,12 @@ $('admbox').onclick = function(e){
   else if(d.nb28){ var N = NBIES.filter(function(x){ return x.n === d.nb28; })[0]; N.pub = !N.pub; alog('신입 카드 ' + (N.pub ? '게시' : '비공개') + ' · ' + N.n); }
   else if(d.nbadd){
     var nn = $('nbn').value.trim(); if(!nn){ toast('이름을 적어 주세요'); return; }
-    NBIES.push({n:nn, t:$('nbt').value, e:'🐣', d:0, tag:'커피', pub:true, rc:[0,0,0,0,0], facts:[['🎈','주말','답변 기다리는 중'],['🍽️','최애 음식','답변 기다리는 중'],['🎲','요즘 빠진 것','답변 기다리는 중']], wall:[]});
-    alog('새 입사자 등록 · ' + nn); toast('🌸 ' + nn + '님께 환영 질문 3개를 보냈어요');
+    if(NBIES.some(function(x){ return x.n === nn; })){ toast('이미 등록된 이름이에요'); return; }
+    NBIES.push({n:nn, t:$('nbt').value, e:'🐣', d:0, tag:'', pub:false, wait:true, rc:[0,0,0,0,0], facts:[], wall:[]});
+    alog('웍스 계정 생성 → 입사자 자동 등록 · ' + nn); toast('🔗 웍스 계정 생성 감지 · ' + nn + '님께 첫 출근일 환영 질문이 가요');
+    renderAdmin(); openNbSim(nn); return;
   }
+  else if(d.nbsim !== undefined){ openNbSim(d.nbsim || null); return; }
   else if(d.nbqs){ Array.prototype.forEach.call(document.querySelectorAll('[data-nbq]'), function(x){ if(x.value.trim()) NB_Q[+x.dataset.nbq] = x.value.trim(); }); alog('환영 질문 수정'); toast('환영 질문을 저장했어요'); }
   else if(d.bt){
     if(d.bt === 'remind'){ toast('🔔 ' + USER.n + '님께 바통 재알림을 보냈어요'); alog('바통 재알림 · ' + USER.n); }
@@ -2421,6 +2641,126 @@ var _ar31 = applyRole;
 applyRole = function(){ _ar31(); var g = document.querySelector('.qm-grp[data-g="adm"]'); if(g) g.style.display = USER.role === 'admin' ? '' : 'none'; };
 applyRole();
 
+// ===================== v32 · 신입 환영: 입사자가 받는 환영 질문 흐름 체험 =====================
+var NB_QL = [['🎈','주말'],['🍽️','최애 음식'],['🎲','요즘 빠진 것']];
+var NB_QDEF = ['주말엔 주로 뭐 하세요?', '제일 좋아하는 음식은?', '요즘 빠져 있는 건?'];
+var NB_CHIPS = [['카페 투어 다녀요','집에서 푹 쉬어요','가까운 산에 가요'],['떡볶이','초밥','김치찌개'],['보드게임','러닝','뜨개질']];
+var NBS_ = null;   // 시뮬레이션 상태
+var NBSIM_STEPS = [
+  ['웍스에 계정 생성', '계정이 생기면 자동으로 입사자 등록'],
+  ['첫 출근일 메신저 알림', '월요일 TMI 봇 1:1 대화로 도착'],
+  ['환영 질문 3개에 답하기', '한 줄씩 · 성의 없는 답은 다시 요청'],
+  ['신입 카드 게시 · 동료 알림', '모든 입사자 필수 · 동료들이 환영 반응을 남겨요']
+];
+var nbOv = document.createElement('div'); nbOv.id = 'nbov'; document.body.appendChild(nbOv);
+function openNbSim(name){
+  var N = name ? NBIES.filter(function(x){ return x.n === name; })[0] : null;
+  NBS_ = {N:N, n:N ? N.n : '새봄', t:N ? N.t : '개발팀', step:2, ans:[], pub:null, later:false, msgs:[], demo:!N, bad:0};
+  var now = new Date(), hh = SEND_AT;
+  NBS_.msgs.push({sys:'입사 첫날 · ' + (now.getMonth() + 1) + '/' + now.getDate() + ' ' + hh});
+  NBS_.msgs.push({b:'🌸 ' + NBS_.n + '님, 더블미디어에 오신 걸 환영해요!\n저는 동료들을 이어 주는 ‘월요일 TMI’ 봇이에요.\n\n동료들이 ' + NBS_.n + '님을 알 수 있게 가벼운 질문 3개만 드릴게요. 1분이면 끝나요 ☺️', act:'start'});
+  nbOv.className = 'show'; renderNbSim();
+}
+function closeNbSim(){ nbOv.className = ''; NBS_ = null; }
+function nbBot(t, extra){ var m = {b:t}; if(extra) for(var k in extra) m[k] = extra[k]; NBS_.msgs.push(m); }
+function nbAsk(i){ nbBot('Q' + (i + 1) + '. ' + NB_Q[i], {q:i}); NBS_.step = 3; NBS_.qi = i; NBS_.noans = false; }
+function nbCardFacts(){ return NBS_.ans.map(function(a, i){ var lab = NB_Q[i] === NB_QDEF[i] ? NB_QL[i][1] : NB_Q[i].replace(/[?？]$/, '').slice(0, 9); return [NB_QL[i][0], lab, a]; }); }
+function renderNbSim(){
+  var S = NBS_; if(!S) return;
+  var cur = S.step;
+  var tl = NBSIM_STEPS.map(function(st, i){ var k = i + 1, c = k < cur ? 'done' : k === cur ? 'now' : ''; return '<li class="' + c + '"><span class="dot">' + (k < cur ? '✓' : k) + '</span><div><b>' + st[0] + '</b><small>' + st[1] + '</small></div></li>'; }).join('');
+  var notes = '<div class="nbs-note"><b>답을 안 하면?</b> 다음 날 오전에 한 번 더 알려요. 그래도 답이 없으면 <b>이름·팀만으로 카드가 올라가고</b>, 나중에 답하면 자동으로 채워져요.</div>' + (USER.role === 'admin' ? '<div class="nbs-note"><b>질문 바꾸기</b> · 관리자 › 신입 환영 › ‘환영 질문 3개’에서 고칠 수 있어요. <button class="lnk" data-ns="editq">바로 가기 →</button></div>' : '');
+  var chat = S.msgs.map(function(m, idx){
+    if(m.sys) return '<div class="nbs-sys">' + esc(m.sys) + '</div>';
+    if(m.me) return '<div class="nbs-r me"><div class="nbs-b">' + esc(m.me) + '</div></div>';
+    var h = '<div class="nbs-r"><span class="nbs-av">TMI</span><div class="nbs-b' + (m.warn ? ' warn' : '') + '">' + esc(m.b).replace(/\n/g, '<br>');
+    var last = idx === S.msgs.length - 1;
+    if(m.act === 'start' && last) h += '<div class="nbs-btns"><button data-ns="start">시작하기</button><button class="ghost" data-ns="later">나중에 할게요</button></div>';
+    if(m.act === 'retry' && last) h += '<div class="nbs-btns"><button data-ns="start">지금 답하기</button><button class="ghost" data-ns="noans">(시연) 끝까지 답하지 않으면</button></div>';
+    if(m.card) h += '<div class="nbs-card"><div class="nbs-ch"><span>🐣</span><b>' + esc(S.n) + '</b><span class="sub">' + esc(S.t) + ' · NEW</span></div><div class="nbs-cf">' + nbCardFacts().map(function(f){ return '<div><small>' + f[0] + ' ' + esc(f[1]) + '</small><b>' + esc(f[2]) + '</b></div>'; }).join('') + '</div></div>';
+    if(m.go && last) h += '<div class="nbs-btns"><button data-ns="go">신입 환영에서 보기 →</button><button class="ghost" data-ns="again">처음부터 다시</button></div>';
+    return h + '</div></div>';
+  }).join('');
+  var asking = S.step === 3 && S.qi !== undefined && S.ans.length === S.qi;
+  var chips = asking && NB_Q[S.qi] === NB_QDEF[S.qi] ? '<div class="nbs-chips">' + NB_CHIPS[S.qi].map(function(c){ return '<button class="ghost" data-nchip="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' : '';
+  var input = asking ? chips + '<div class="nbs-in"><input id="nbsin" maxlength="40" placeholder="한 줄로 답해 주세요" autocomplete="off"><button data-ns="send">보내기</button></div>' : '<div class="nbs-in off">' + (S.step >= 5 ? '대화가 끝났어요' : '위 버튼을 눌러 진행해 주세요') + '</div>';
+  nbOv.innerHTML = '<div class="nbs-p"><div class="nbs-top"><div><b>입사자 화면 미리보기</b><span class="sub">' + (S.demo ? '예시 입사자 ‘' + esc(S.n) + '’로 체험해요' : esc(S.n) + '님(' + esc(S.t) + ')이 받게 될 화면이에요') + ' · 직접 입사자가 되어 답해 보세요</span></div><button class="ghost xs" data-ns="close">닫기</button></div>'
+    + '<div class="nbs-g"><div class="nbs-tl"><div class="ah">이렇게 진행돼요</div><ol>' + tl + '</ol>' + notes + '</div>'
+    + '<div class="nbs-phone"><div class="nbs-ph"><span class="nbs-pav">TMI</span><div><b>월요일 TMI 봇</b><small>사내 메신저 · 1:1 대화</small></div></div><div class="nbs-chat" id="nbschat">' + chat + '</div>' + input + '</div></div></div>';
+  var c = $('nbschat'); c.scrollTop = c.scrollHeight;
+  var i = $('nbsin'); if(i){ i.focus(); i.onkeydown = function(e){ if(e.key === 'Enter' && !e.isComposing) nbSend(); }; }
+}
+function nbSend(v){
+  var S = NBS_, inp = $('nbsin'); v = (v !== undefined ? v : (inp ? inp.value : '')).trim(); if(!v) return;
+  S.msgs.push({me:v});
+  var why = lowEffort(v);
+  if(why){ S.bad++; nbBot((why === 'rude' ? '모두가 함께 보는 소개라 이런 표현은 받을 수 없어요 🙏' : '조금만 더 알려 주세요! 동료들이 말 걸 거리가 되도록 한 줄이면 좋아요 🙂') + '\n' + NB_Q[S.qi], {warn:true}); renderNbSim(); return; }
+  S.ans.push(v);
+  if(S.ans.length < 3){ nbBot(['좋아요! 👍', '오, 기억해 둘게요 😋', '멋져요!'][S.ans.length - 1]); nbAsk(S.ans.length); }
+  else { S.pub = true; nbBot('답변 고마워요! 🙌 이렇게 소개될 거예요.\n' + NB_DAYS + '일 동안 ‘신입 환영’에 게시되고, 동료들의 환영 반응이 오면 알려 드릴게요.', {card:true, go:true}); nbCommit(); S.step = 5; }
+  renderNbSim();
+}
+nbOv.onclick = function(e){
+  if(e.target === nbOv){ closeNbSim(); return; }
+  var t = e.target.closest('button'); if(!t || !NBS_) return; var d = t.dataset, S = NBS_;
+  if(d.nchip){ nbSend(d.nchip); return; }
+  if(d.ns === 'close'){ closeNbSim(); return; }
+  if(d.ns === 'start'){ S.msgs.push({me:'시작하기'}); S.later = false; nbAsk(0); }
+  else if(d.ns === 'later'){ S.msgs.push({me:'나중에 할게요'}); S.later = true; nbBot('괜찮아요! 바쁜 첫날이죠 😊\n내일 오전에 한 번만 다시 알려 드릴게요.'); S.msgs.push({sys:'다음 날 · 10:00 다시 알림'}); nbBot('🌸 ' + S.n + '님, 첫날은 잘 보내셨어요?\n어제 못 한 환영 질문 3개, 지금 1분만 내 주실래요?\n(답이 없으면 오늘 오후에 이름·팀만으로 신입 카드가 올라가요.)', {act:'retry'}); }
+  else if(d.ns === 'noans'){ S.msgs.push({sys:'다음 날 · 오후'}); S.noans = true; S.pub = true; nbBot('동료들에게 ' + S.n + '님 합류 소식을 이름·팀으로 먼저 알렸어요 🌸\n질문은 언제든 이 대화에서 답할 수 있고, 답하면 카드에 자동으로 채워져요.', {go:true, act:'late'}); nbCommit(); S.step = 4; }
+  else if(d.ns === 'editq'){ closeNbSim(); tab('admin'); ADM.sub = 'nb'; renderAdmin(); setTimeout(function(){ var q = document.querySelector('[data-nbq]'); if(q){ q.scrollIntoView({block:'center', behavior:'smooth'}); q.focus(); } }, 50); return; }
+  else if(d.ns === 'send'){ nbSend(); return; }
+  else if(d.ns === 'go'){ closeNbSim(); render(); tab('new'); return; }
+  else if(d.ns === 'again'){ var nm = S.demo ? null : S.n;  if(S.N){ S.N.wait = true; S.N.pub = false; S.N.noans = false; } openNbSim(nm); return; }
+  renderNbSim();
+};
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && nbOv.className === 'show') closeNbSim(); });
+function nbCommit(){
+  var S = NBS_, facts = nbCardFacts(), N = S.N;
+  if(!N){ // 미리보기용 예시 입사자: 기존 카드에 덮어쓰지 않고 체험용으로만 추가
+    N = NBIES.filter(function(x){ return x.n === S.n + '(체험)'; })[0];
+    if(!N){ N = {n:S.n + '(체험)', t:S.t, e:'🐣', d:0, rc:[0,0,0,0,0], wall:[]}; NBIES.push(N); }
+  }
+  N.facts = S.noans ? [['🌱','소개','곧 채워질 예정이에요']] : facts; N.noans = !!S.noans; N.wait = false; N.pub = true; N.d = 0; N.e = '🐣';
+  var tags = summarize(S.ans.join(' ')).tags; N.tag = tags[0] || '';
+  if(typeof alog === 'function') alog('신입 카드 게시 · ' + N.n + (S.noans ? ' (답변 없이)' : ''));
+  toast('🌸 ' + N.n + '님 카드가 신입 환영에 올라갔어요 · 동료들에게 알림이 가요');
+  renderSide(); if($('t-admin').style.display === 'block') renderAdmin();
+}
+// 직원 화면 신입 환영: ‘말 걸 거리’ 빼고, 입사자 화면 미리보기 링크 추가
+var _rn32 = renderNew;
+renderNew = function(seen){
+  _rn32(seen);
+  var box = $('newbox'), p = box.querySelector('p.sub');
+  if(p && !box.querySelector('[data-nbprev]')) p.insertAdjacentHTML('beforeend', ' <button class="lnk" data-nbprev="1">📱 입사자에게는 이렇게 질문이 가요 →</button>');
+};
+$('newbox').addEventListener('click', function(e){ if(e.target.closest('[data-nbprev]')){ e.stopPropagation(); openNbSim(null); } }, true);
+renderNew(seenNow());
+
+</script>
+<script>
+// 플레이그라운드 디자인 — 이모지 대신 글자 기호 · 이름 첫 글자 아바타
+(function(){
+  var EMO = /(?:[☀-➿⬀-⯿]|[\uD83C-\uDBFF][\uDC00-\uDFFF])[️‍]*(?:[\uD83C-\uDBFF][\uDC00-\uDFFF][️]?)*/g;
+  var KEEP = '.rb,.rx,.fl,.msg.me,.nbs-r.me,input,textarea,.pk-keep';
+  function av(n){ return '<i class="av1" aria-hidden="true">' + String(n||'?').charAt(0) + '</i>'; }
+  STAFF.forEach(function(p){ p.e = av(p.n); });
+  NBIES.forEach(function(p){ p.e = av(p.n); });
+  if(typeof THX_RECV !== 'undefined') THX_RECV.e = av(THX_RECV.from);
+  var _em = emOf; emOf = function(n){ return av(n); };
+  function clean(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while((n = w.nextNode())) list.push(n);
+    list.forEach(function(t){ var p = t.parentElement; if(!p || p.closest(KEEP) || p.closest('script,style')) return;
+      if(EMO.test(t.nodeValue)){ EMO.lastIndex = 0; t.nodeValue = t.nodeValue.replace(EMO, '').replace(/^\s+(?=\S)/, function(m){ return t.previousSibling ? m : ''; }).replace(/\s{2,}/g, ' '); }
+      EMO.lastIndex = 0; });
+  }
+  var busy = false;
+  var mo = new MutationObserver(function(){ if(busy) return; busy = true; requestAnimationFrame(function(){ mo.disconnect(); clean(document.body); mo.observe(document.body, {childList:true, subtree:true, characterData:true}); busy = false; }); });
+  clean(document.body); mo.observe(document.body, {childList:true, subtree:true, characterData:true});
+  var _rpg = render; render = function(){ if(me) me.e = av(me.n); _rpg(); };
+  render(); if(typeof renderSide === 'function') renderSide();
+})();
 </script>
 </body>
 </html>

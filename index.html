@@ -431,7 +431,7 @@ body[data-role="admin"] .chathead .botav{display:none}
 .mascot:hover .m-bub,.mascot:focus-visible .m-bub{opacity:1;transform:none}
 @media (hover:none){.m-bub{opacity:1;transform:none}}
 .tmi-in{display:flex;flex-direction:column;height:min(920px,100%);width:min(1320px,100%);padding:14px 16px}
-.tmiseg{display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;margin-right:8px;font-size:13px}
+.tmiseg{display:none!important;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;margin-right:8px;font-size:13px}
 .tmiseg span{color:var(--ink-3);font-weight:700;padding:0 8px 0 10px}
 .tmiseg button{background:none;border:0;border-radius:999px;padding:5px 12px;font-weight:700;color:var(--ink-2);cursor:pointer;font:inherit}
 .tmiseg button.on{background:var(--ink);color:#fff}
@@ -3696,7 +3696,7 @@ const MASCOT_MONDAY_ONLY = true;   // 데모 미리보기: 주소 끝에 #monday
   const cmp=$('#composer'), pane=cmp.closest('.chatpane'), syncH=()=>pane.style.setProperty('--cmp-h', cmp.offsetHeight+'px');
   if(window.ResizeObserver) new ResizeObserver(syncH).observe(cmp); syncH();
   /* 퀵메뉴 위치 시안 두 가지 — 오른쪽(tmi.html) · 왼쪽(tmi-left.html) */
-  let LAYOUT=(()=>{ try{ return localStorage.getItem('hd_tmi_layout')||'right'; }catch(e){ return 'right'; } })();
+  let LAYOUT='right';   // TMI v34 — 퀵메뉴 위치 확정(왼쪽 플로팅), 시안 전환 없음
   const src=k=>{ const t=document.getElementById(k==='left'?'tmi-src-left':'tmi-src');   // 단일 HTML 번들: 내장 소스 사용
     if(t) return URL.createObjectURL(new Blob([t.textContent.replace(/<\\\/script/g,'</script')],{type:'text/html'}))+'#helpdesk';
     return (k==='left'?'tmi-left.html':'tmi.html')+'#helpdesk'; };
