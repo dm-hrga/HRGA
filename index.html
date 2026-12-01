@@ -822,6 +822,10 @@ body{font-variant-numeric:tabular-nums}
 .mph h2{font-size:18px}
 .dh b,.mps b,.insc h3,.abody h3{font-size:15px;font-weight:800}
 .lbl{font-size:12px;font-weight:700;color:var(--ink-3)}
+.login input.bad{border-color:var(--red);background:#fff}
+.login input.bad:focus{box-shadow:0 0 0 3px var(--red-tint)}
+.ferr{font-size:12px;font-weight:600;color:var(--red);min-height:0;padding-left:2px}.ferr:empty{display:none}
+.ferr-line{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)}.ferr-line:empty{display:none}.ferr-line svg{color:var(--red);flex:none}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -2918,10 +2922,10 @@ function renderLogin(prefill=''){
   $('#gateBody').innerHTML=`
     <div class="verified">${mk('ok','✓')}<span></span></div>
     <form class="login" id="loginF" autocomplete="off">
-      <label>아이디<input name="id" id="lgId" placeholder="예) haneul.kim" autocapitalize="off" spellcheck="false"></label>
-      <label>비밀번호<input name="pw" id="lgPw" type="password" placeholder="비밀번호"></label>
+      <label>아이디<input name="id" id="lgId" placeholder="예) haneul.kim" autocapitalize="off" spellcheck="false" aria-describedby="lgIdE"><span class="ferr" id="lgIdE" aria-live="polite"></span></label>
+      <label>비밀번호<input name="pw" id="lgPw" type="password" placeholder="비밀번호" aria-describedby="lgPwE"><span class="ferr" id="lgPwE" aria-live="polite"></span></label>
       <div class="row2"><label><input type="checkbox" id="lgKeep" checked>이 탭에서 로그인 유지</label><span>비밀번호 분실 — 인사총무팀</span></div>
-      <div class="err" id="lgErr"></div>
+      <div class="ferr-line" id="lgErr" aria-live="polite"></div>
       <button class="btn" type="submit">로그인</button>
     </form>
     <details class="acc"><summary>데모 계정 ${ACCOUNTS.length}개 · 클릭 시 자동 입력</summary>
@@ -2931,14 +2935,17 @@ function renderLogin(prefill=''){
   $('#gateBody').querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ const a=ACCOUNTS.find(x=>x.id===b.dataset.acc); $('#lgId').value=a.id; $('#lgPw').value=a.pw; $('#lgPw').focus(); });
   if(prefill) $('#lgId').value=prefill;
   ($('#lgId').value?$('#lgPw'):$('#lgId')).focus();
+  ['lgId','lgPw'].forEach(k=>$('#'+k).addEventListener('input',e=>{ e.target.classList.remove('bad'); e.target.setAttribute('aria-invalid','false'); $('#'+k+'E').textContent=''; }));
   $('#loginF').onsubmit=e=>{
     e.preventDefault();
     const err=$('#lgErr'), id=$('#lgId').value.trim().toLowerCase(), pw=$('#lgPw').value;
-    const fail=m=>{ err.innerHTML=`<div class="band danger">${mk('no','✕')}<div>${m}</div></div>`; };
+    const setF=(inp,msg)=>{ inp.classList.toggle('bad',!!msg); inp.setAttribute('aria-invalid',msg?'true':'false'); $('#'+inp.getAttribute('aria-describedby')).textContent=msg||''; };
+    setF($('#lgId'),''); setF($('#lgPw'),''); err.innerHTML='';
+    const fail=m=>{ err.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>${m}</span>`; };
     if(Date.now()<LOCK_UNTIL) return fail(`로그인 5회 실패 — ${Math.ceil((LOCK_UNTIL-Date.now())/1000)}초 후 재시도`);
-    if(!id||!pw) return fail('아이디 · 비밀번호 입력');
+    if(!id||!pw){ if(!id) setF($('#lgId'),'아이디 입력 필요'); if(!pw) setF($('#lgPw'),'비밀번호 입력 필요'); (!id?$('#lgId'):$('#lgPw')).focus(); return; }
     const acc=ACCOUNTS.find(x=>x.id===id && x.pw===pw);
-    if(!acc){ FAILS++; $('#lgPw').value=''; if(FAILS>=5){ LOCK_UNTIL=Date.now()+30000; FAILS=0; return fail('로그인 5회 실패 — 30초 잠금'); } return fail(`아이디 또는 비밀번호 불일치 · ${FAILS}/5`); }
+    if(!acc){ FAILS++; $('#lgPw').value=''; setF($('#lgPw'),' '); $('#lgPw').focus(); if(FAILS>=5){ LOCK_UNTIL=Date.now()+30000; FAILS=0; return fail('로그인 5회 실패 — 30초 잠금'); } return fail(`아이디 또는 비밀번호 불일치 · ${FAILS}/5`); }
     FAILS=0;
     if($('#lgKeep').checked){ try{ sessionStorage.setItem('hd_session', acc.id); }catch(e){} }
     startSession(acc);
