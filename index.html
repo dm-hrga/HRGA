@@ -13,7 +13,7 @@
   --amber:#DB922C; --amber-tint:#FBF2E1; --amber-line:#EFD9AC; --red:#D6474E; --red-tint:#FBEAEA; --red-line:#F0CACC;
   --bar-before:#C2CAD4; --bar-track:#EEF1F5; --chip-bg:#E7EBF0;
   --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,"Pretendard",monospace;
   --r-sm:8px; --r-band:14px; --r-card:16px; --ease:cubic-bezier(.2,.7,.3,1);
 }
 *{box-sizing:border-box}
@@ -950,6 +950,7 @@ body[data-hdr="F"] .hdpanda span{order:-1;text-align:right}
 body[data-hdr="A"] .hdpanda .hp-tip{display:block!important}
 @media (max-width:640px){body[data-hdr="B"] .hp-bub{display:none}body[data-hdr="B"] .chathead .row1{padding-right:70px}}
 body[data-role="admin"][data-hdr="B"] .hp-bub{display:none}body[data-role="admin"][data-hdr="B"] .chathead .row1{padding-right:78px}
+.k .ko{font-family:var(--font);letter-spacing:0;font-size:12px;font-weight:700}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -1513,7 +1514,7 @@ function flowBook(){
 /* 내 신청 — 마감(20일) 전까지 다른 책으로 변경 · 취소 */
 function myBook(b, c){
   const can=c.open;
-  const r=bot(`<div class="k">BOOK REQUEST · 내 신청</div><div class="h bhd">${c.label} · 신청 완료${can?`<span class="pill">마감 ${ddl(c.dday)}</span>`:'<span class="pill n">마감</span>'}</div>
+  const r=bot(`<div class="k">BOOK REQUEST · <span class="ko">내 신청</span></div><div class="h bhd">${c.label} · 신청 완료${can?`<span class="pill">마감 ${ddl(c.dday)}</span>`:'<span class="pill n">마감</span>'}</div>
     <dl class="book"><dt>도서명</dt><dd><b style="color:var(--ink)">${esc(b.title)}</b></dd>${b.author?`<dt>저자</dt><dd>${esc(b.author)}</dd>`:''}
       <dt>판매가</dt><dd>${b.sale?won(b.sale):'확인 대기'}</dd><dt>신청일시</dt><dd class="mono">${b.t}</dd><dt>상태</dt><dd>${b.status}${b.proxy?' · 인사총무팀 대리 신청':''}</dd></dl>
     ${can?`<div class="sub" style="margin-top:8px">${c.deadline} 마감 전까지 다른 책으로 변경 · 취소 가능</div>
@@ -1687,7 +1688,7 @@ function showChecklist(){
   const p=myLC(); if(!p){ flowOnboard(); return; }
   const E=lcItems(p,'emp');
   const grp=g=>{ const L=E.filter(it=>it.g===g); return L.length?`<div class="lcg">${g}</div><ul class="cl">${L.map(it=>`<li><label class="${p.done[it.id]?'done':''}"><input type="checkbox" data-i="${it.id}" ${p.done[it.id]?'checked':''}><div><span>${it.t}${it.tgt?'<span class="need">대상자</span>':''}</span><small>${it.how}</small><div class="lcrow">${lcDueTxt(it,p)}</div></div></label></li>`).join('')}</ul>`:''; };
-  const b=bot(`<div class="k">CHECKLIST · 직원 할 일</div><div class="h">${p.ph==='in'?'입사':'퇴사'} 체크리스트 · ${lcWhen(p)}</div><div class="sub">기한순 정렬 · 체크 즉시 인사총무팀 화면 반영</div>
+  const b=bot(`<div class="k">CHECKLIST · <span class="ko">직원 할 일</span></div><div class="h">${p.ph==='in'?'입사':'퇴사'} 체크리스트 · ${lcWhen(p)}</div><div class="sub">기한순 정렬 · 체크 즉시 인사총무팀 화면 반영</div>
     <div data-p>${lcProg(p)}</div>${grp('인사')}${grp('총무')}`, {wide:true});
   const upd=()=>{ b.querySelector('[data-p]').innerHTML=lcProg(S.onb.find(x=>x.name===p.name)); };
   checklistBubbles.push({b, upd, who:p.name});
@@ -2294,7 +2295,7 @@ function flowCoffee(){
   };
 }
 function myCoffee(a){
-  const b=bot(`<div class="k">COFFEE CHAT · 내 요청</div><div class="h">${wdL(a.date)} 커피챗 · 조율 중</div>
+  const b=bot(`<div class="k">COFFEE CHAT · <span class="ko">내 요청</span></div><div class="h">${wdL(a.date)} 커피챗 · 조율 중</div>
     <div class="sub">${seenTxt(a)}${a.nudge?` · 리마인드 ${a.nudge}회`:''} · 1인 1건 — 새 신청은 이 요청이 끝난 뒤</div>
     <div class="btns"><button type="button" class="btn sm" data-nd>리마인드 보내기</button><button type="button" class="btn sm line" data-cx>요청 취소</button></div>`, {wide:true});
   b.querySelector('[data-nd]').onclick=e=>{ a.nudge=(a.nudge||0)+1; e.target.textContent=`리마인드 보냄 · ${a.nudge}회`; hrNotify('리마인드', `커피챗 ${wdL(a.date)} — 리마인드 ${a.nudge}회`, 'life', true); toast('인사총무팀 메신저로 리마인드 발송'); };
@@ -2367,7 +2368,7 @@ function nextEval(name){ const L=evalOf(name); return L&&L.find(r=>!evDone(r)); 
 function flowEval(){
   const L=evalOf(ME.name);
   if(!L){ bot(`<div class="k">PROBATION REVIEW</div><div class="h">수습 평가 대상 아님</div><div class="sub">입사 1개월 · 2개월 차에 1 · 2차 평가 · ${ME.name} 님은 대상 기간이 지났거나 해당 없음</div>`); return; }
-  const b=bot(`<div class="k">PROBATION REVIEW · ${EVAL_URL} 연동</div><div class="h">수습 1 · 2차 평가</div>
+  const b=bot(`<div class="k">PROBATION REVIEW · ${EVAL_URL} <span class="ko">연동</span></div><div class="h">수습 1 · 2차 평가</div>
     <div class="sub">입사 ${evalStart(ME.name).replace(/-/g,'.')} 기준 · 1차 입사+1개월 · 2차 입사+2개월 · 본인 평가 → 조직장 평가</div>
     ${L.map(r=>{ const k=ddays(r.due); return `<div class="evr" data-a="${evDone(r)?'done':k<0?'urg':'alert'}"><div class="evn"><b>${r.n}차</b><span class="mono">${md(r.due)}</span></div>
       <div class="evs">${evChip('본인',r.self)}${evChip('조직장',r.lead)}</div><div>${evDone(r)?'<span class="ab" data-a="done">완료</span>':ddChip(k)}</div></div>`; }).join('')}
@@ -2401,7 +2402,7 @@ const CONDO = [
 const CONDO_STEPS=['접수','확인','지급 · 처리','완료'];
 const CONDO_CAT = [['경사', ['self_wed','child_wed','birth']], ['조사', ['parent','inlaw','child_d','grand','sibling']], ['기타', ['etc']]];
 function flowCondoGuide(){
-  const b=bot(`<div class="k">FAMILY EVENT · 기준</div><div class="h">경조금 · 경조휴가 기준</div><div class="sub">경조휴가 — 연차 차감 없음 · 휴가 신청은 네이버웍스</div>
+  const b=bot(`<div class="k">FAMILY EVENT · <span class="ko">기준</span></div><div class="h">경조금 · 경조휴가 기준</div><div class="sub">경조휴가 — 연차 차감 없음 · 휴가 신청은 네이버웍스</div>
     ${CONDO_CAT.map(([g,ids])=>`<div class="lcg">${g}</div><div class="tablewrap"><table><thead><tr><th>유형</th><th>휴가</th><th>경조금</th><th>제공</th></tr></thead><tbody>${ids.map(id=>{ const c=CONDO.find(x=>x.id===id);
       return `<tr><td><b>${c.l}</b></td><td class="mono">${c.days?c.days+'일':'—'}</td><td class="mono">${c.money?c.money+'만원':'—'}</td><td>${[c.wreath?'근조화환':'',c.fruit?'과일바구니':'',c.post].filter(Boolean).join(' · ')}</td></tr>`; }).join('')}</tbody></table></div>`).join('')}
     <div class="btns"><button type="button" class="btn sm" data-go>경조사 접수</button><button type="button" class="chip sm" data-rg>경조 관련 규정 · 네이버웍스</button></div>`, {wide:true});
@@ -2862,7 +2863,7 @@ function adminBook(){
   const sum=ok.reduce((a,b)=>a+(b.sale||0),0);
   const canDl=c.closed;
   return `<div class="camp">
-      <div><div class="k">BOOK REQUEST · 홀수달 정기</div><div class="h">${c.label}${c.pre?' · 다음 회차':''}</div>
+      <div><div class="k">BOOK REQUEST · <span class="ko">홀수달 정기</span></div><div class="h">${c.label}${c.pre?' · 다음 회차':''}</div>
         <label class="sw sm" style="margin:4px 0"><input type="checkbox" data-bkdemo ${S.bookDemo?'checked':''}><span></span>시연용 · 짝수달에도 이번 달 회차 열기</label><div class="sub">신청 기간 ${c.period} · ${c.closed?'<b style="color:var(--ink)">마감</b>':S.bookSent?'안내 발송 완료':'안내 미발송'}</div></div>
       <span class="sp"></span>
       ${c.open?`<div style="text-align:right;margin-right:8px"><div class="dday">D-${c.dday}</div><div class="sub">마감 ${c.deadline}</div></div>`:''}
@@ -3278,7 +3279,7 @@ function miniCal(from, to, pick){
 function leaveProposal(){
   const en=entitlement(ME), rem=en.total-leaveOf(ME.name).used; if(en.first||rem<=0) return;
   const sg=leaveSuggest(); if(!sg) return;
-  const b=bot(`<div class="k">PROACTIVE · 연차</div><div class="h">연차 ${rem}일 · 12/31 소멸 예정</div>
+  const b=bot(`<div class="k">PROACTIVE · <span class="ko">연차</span></div><div class="h">연차 ${rem}일 · 12/31 소멸 예정</div>
     <div class="band note">${mk('ok','✓')}<div><b>연휴 만들기 제안</b> · ${wdL(sg.d)} 하루만 쓰면 <b>${md(sg.from)}–${md(sg.to)} ${sg.len}일 연휴</b></div></div>
     ${miniCal(sg.from, sg.to, sg.d)}
     <div class="sub">팀 일정 · ${wdL(sg.d)} 부재 0명 · 주요 회의 없음 (웍스 캘린더 기준 · 예시)</div>
@@ -3330,7 +3331,7 @@ const introOf = () => (S.intro=S.intro||{});
 function introDue(p){ const lp=S.onb.find(x=>x.name===p.name&&x.ph==='in'); return !!lp && dayN(p.start)<=45 && !introOf()[p.name]; }
 function flowIntro(){
   const ans=[null,null,null];
-  const b=bot(`<div class="k">MEET THE TEAM · TMI 봇</div><div class="h">팀에 나 소개하기 — 질문 3개면 끝</div>
+  const b=bot(`<div class="k">MEET THE TEAM · TMI <span class="ko">봇</span></div><div class="h">팀에 나 소개하기 — 질문 3개면 끝</div>
     <div class="sub">자기소개 글 대신 TMI 질문 3개 · 답하면 소개 카드 자동 작성 → ${esc(ME.team)} 채널 게시</div>
     ${INTRO_Q.map((Q,i)=>`<div class="lbl">${Q.q}</div><div class="sf-seg iq" data-iq="${i}">${Q.a.map(([e,l])=>`<button type="button" data-v="${l}">${e} ${l}</button>`).join('')}</div>`).join('')}
     <div class="btns"><button type="button" class="btn sm" data-imk disabled>소개 카드 만들기</button></div>`, {wide:true});
