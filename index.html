@@ -3758,7 +3758,7 @@ const MASCOT_MONDAY_ONLY = true;   // 데모 미리보기: 주소 끝에 #monday
     const w=fr.contentWindow; if(!w) return;
     w.postMessage({type:'hd-user', name:SESSION?SESSION.name:'나', team:(typeof ME!=='undefined'&&ME)?ME.team:'', role:SESSION?SESSION.role:'emp'}, '*');
     const ff=[...document.styleSheets].flatMap(sh=>{ try{ return [...sh.cssRules]; }catch(e){ return []; } }).find(r=>r.type===5||/^@font-face/.test(r.cssText));
-    if(ff) w.postMessage({type:'hd-font', css:ff.cssText+' body,button,input,select,textarea{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif}'}, '*');
+    if(ff) w.postMessage({type:'hd-font', css:ff.cssText+' body,button,input,select,textarea{font-family:"Pretendard","Tossface",-apple-system,"Apple SD Gothic Neo",sans-serif}'}, '*');
   }catch(e){} });
   const load=()=>{ fr.dataset.k=LAYOUT; fr.dataset.u=SESSION?SESSION.id:''; fr.src=src(LAYOUT); };
   window.openTmi=()=>{ if(!fr.src || fr.dataset.k!==LAYOUT || fr.dataset.u!==(SESSION?SESSION.id:'')) load(); segSync(); openModal(ov); };
