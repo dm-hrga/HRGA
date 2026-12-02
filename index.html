@@ -951,6 +951,33 @@ body[data-hdr="A"] .hdpanda .hp-tip{display:block!important}
 @media (max-width:640px){body[data-hdr="B"] .hp-bub{display:none}body[data-hdr="B"] .chathead .row1{padding-right:70px}}
 body[data-role="admin"][data-hdr="B"] .hp-bub{display:none}body[data-role="admin"][data-hdr="B"] .chathead .row1{padding-right:78px}
 .k .ko{font-family:var(--font);letter-spacing:0;font-size:12px;font-weight:700}
+/* 12/2 · 사용성 검토 반영 */
+.cert-2{grid-template-columns:1fr 1.7fr}
+.cform{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.cform label.w,.cform button{grid-column:1/-1!important}
+.cform button{width:100%;white-space:nowrap;border-radius:999px;margin-top:2px;justify-content:center;text-align:center}
+.cmore{margin-top:12px}.cmore>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--blue-deep);padding:6px 0}
+.cmore>summary::-webkit-details-marker{display:none}.cmore>summary::after{content:"›";transition:transform .2s}.cmore[open]>summary::after{transform:rotate(90deg)}
+.lv-first{display:flex;flex-direction:column;gap:2px;margin:10px 0 6px;padding:14px 16px;border-radius:14px;background:var(--blue-tint)}
+.lv-first b{font-size:22px;font-weight:800;color:var(--blue-deep)}.lv-first span{font-size:13px;color:var(--ink-2)}
+.hw-alert{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:14px;text-align:left;cursor:pointer;color:var(--ink)}
+.hw-alert:hover{border-color:var(--blue-line);background:var(--blue-tint)}
+.hw-alert .mk{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:800}
+.hw-alert>span:nth-child(2){flex:1;min-width:0;color:var(--ink-2)}.hw-alert b{color:var(--ink)}
+.hw-alert em{flex:none;font-style:normal;font-size:13px;font-weight:700;color:var(--blue-deep)}
+@media (max-width:640px){.hw-alert{flex-wrap:wrap}.hw-alert>span:nth-child(2) b{display:block}.hw-alert em{margin-left:32px}}
+.chathead>.persona{display:none;align-items:center;gap:8px;margin:10px 0 0;text-align:left;max-width:calc(100% - 70px)}
+body[data-role="admin"] .chathead>.persona{display:flex}
+.chathead>.persona span{display:inline;white-space:nowrap;margin:0}
+.chathead>.persona .pk{margin:0;max-width:240px}
+.tabwrap{position:relative;max-width:100%}
+.tabwrap .tbn{position:absolute;top:50%;transform:translateY(-50%);margin-top:-6px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;line-height:1;display:none;place-items:center;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(22,27,34,.1)}
+.tabwrap .tbn.l{left:-4px}.tabwrap .tbn.r{right:-4px}
+.tabwrap.twl .tbn.l,.tabwrap.twr .tbn.r{display:grid}
+.tabwrap.twr .tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.tabwrap.twl .tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.tabwrap.twl.twr .tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+@media (max-width:640px){.chathead .hd-org{display:none}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -983,7 +1010,7 @@ body[data-role="admin"][data-hdr="B"] .hp-bub{display:none}body[data-role="admin
         <button type="button" class="ibtn" id="backBtn" aria-label="뒤로 가기" title="뒤로 가기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button type="button" class="ibtn" id="homeBtn" aria-label="처음 화면" title="처음 화면"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></button>
         <div class="botav"><span class="hd-t">HD</span><img class="hd-p" src="mascot.webp" alt="" width="40" height="56"></div>
-        <div><b><span class="hd-n">헬프데스크봇</span><span class="hd-n2">판대리 <em>헬프데스크</em></span></b><small><span class="dot"></span>인사총무팀 · 평일 09–18시</small></div>
+        <div><b><span class="hd-n">헬프데스크봇</span><span class="hd-n2">판대리 <em>헬프데스크</em></span></b><small><span class="dot"></span><span class="hd-org">인사총무팀 · </span>평일 09–18시</small></div>
         <label class="persona"><span>직원 화면 시뮬레이션</span><select id="persona" aria-label="데모 사용자 전환"></select></label>
         <button type="button" class="hdpanda" id="hdPanda" title="판대리 · 구성원 TMI" aria-label="판대리 — 구성원 TMI 열기"><img src="mascot.webp" alt="" width="34" height="47"><span><b>판대리</b><small>구성원 TMI</small></span><i class="hp-dot" hidden></i><span class="hp-tip">같이 놀래?</span></button>
         <span class="hp-bub" id="hpBub" aria-hidden="true">같이 놀래?</span>
@@ -1004,7 +1031,7 @@ body[data-role="admin"][data-hdr="B"] .hp-bub{display:none}body[data-role="admin
 
   <section class="pane adminpane">
     <div class="adminhead">
-      <div class="eyebrow"><span class="bar"></span><span class="sec"><b>02</b> 인사총무팀 콘솔</span></div>
+      <div class="eyebrow"><span class="bar"></span><span class="sec">인사총무팀 콘솔</span></div>
       <h2>헬프데스크 운영 현황</h2>
       <div class="tabs" id="tabs"></div>
     </div>
@@ -2080,7 +2107,7 @@ function flowLeave(){
 const mmdd = d => `${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const md = ds => { const d=new Date(ds+'T00:00:00'); return `${d.getMonth()+1}/${d.getDate()}`; };
 function ddays(ds){ return Math.round((new Date(ds+'T00:00:00') - dayAdd(0))/86400000); }
-const ddl = n => n>0?`D-${n}`:n===0?'D-DAY':`D+${-n}`;
+let ddl = n => n>0?`D-${n}`:n===0?'D-DAY':`D+${-n}`;
 const ddChip = n => `<span class="dd ${n<=3?'hot':''}">${ddl(n)}</span>`;
 function nextAnniv(mm){ const t=dayAdd(0); let d=new Date(`${t.getFullYear()}-${mm}T00:00:00`); if(d<t) d=new Date(`${t.getFullYear()+1}-${mm}T00:00:00`); return ymd(d); }
 function probEnd(start){ const d=new Date(start+'T00:00:00'); d.setMonth(d.getMonth()+3); d.setDate(d.getDate()-1); return ymd(d); }
@@ -2137,7 +2164,7 @@ function welcome(){
   const today=ymd(dayAdd(0)), wk=ymd(dayAdd(7)); let ev=[]; try{ ev=calItems(ME).filter(e=>e.d>=today&&e.d<=wk); }catch(e){}
   const num=(k,l,v,u,cap,hot)=>`<button type="button" class="hw-n" data-hn="${k}"><small>${l}</small><b class="${hot?'hot':''}">${v}<span>${u}</span></b><em>${cap}</em></button>`;
   const ASK=['연차 며칠 남았어?','34층 전등 고장','재직증명서 발급','법인카드 누구한테 물어봐요?'];
-  const due=r=>r.tag?r.tag:r.n!=null&&r.n>-900?(r.n<0?`지연 ${-r.n}일`:r.n===0?'오늘':`${r.n}일 남음`):'';
+  const due=r=>r.tag?r.tag:r.n!=null&&r.n>-900?(r.n<0?`${-r.n}일 지남`:r.n===0?'오늘':`${r.n}일 남음`):'';
   const b=bot(`<div class="hw">
     <div class="hw-hd"><div class="hw-d">${md(today)}(${'일월화수목금토'[dayAdd(0).getDay()]}) · ${ME.team} · 입사 ${dayN(ME.start)}일차</div><div class="hw-t">${ME.name} 님,<br>${todo?`오늘 할 일 <em>${todo}건</em>`:'오늘 할 일 없음'}</div></div>
     <div class="hw-nums">${num('leave','남은 연차',rem,'일',en.first?'매월 1일 발생':'12/31 소멸')}${num('req','진행 중 요청',rq.length,'건',rq.some(r=>!r.seen)?'담당자 미열람 포함':'처리 진행 중')}${num('notice','새 공지',N.length,'건',N[0]?N[0].title:'새 공지 없음')}${num('cal','이번 주 일정',ev.length,'개',ev[0]?`${md(ev[0].d)} ${ev[0].t}`:'일정 없음')}</div>
@@ -3471,7 +3498,7 @@ function renderMyPane(){
   const rs=reminders(ME).filter(r=>r.k!=='notice'), todo=rs.filter(r=>['apply','alert','urg','done'].includes(remAct(r)));
   const today=ymd(dayAdd(0)), lim=ymd(dayAdd(14));
   const ev=calItems(ME).filter(e=>e.d>=today&&e.d<=lim).slice(0,6), rq=myRequests(), N=myNotices(ME).filter(x=>!noticeRead(ME.name,x.id));
-  P.innerHTML=`<div class="mph"><div class="eyebrow"><span class="bar"></span><span class="sec"><b>02</b> 내 현황</span></div><h2>${ME.name} 님 · ${md(today)}(${WD[dayAdd(0).getDay()]})</h2></div>
+  P.innerHTML=`<div class="mph"><div class="eyebrow"><span class="bar"></span><span class="sec">내 현황</span></div><h2>${ME.name} 님 · ${md(today)}(${WD[dayAdd(0).getDay()]})</h2></div>
     <div class="mpb">
       <section><div class="mps"><b>오늘 할 일</b><span class="cnt">${todo.length}</span></div>
         ${todo.length?`<ul class="mpl">${todo.slice(0,6).map((r,i)=>`<li data-a="${remAct(r)}"><button type="button" data-mt="${i}"><span class="ab">${ACT_L[remAct(r)]}</span><b>${esc(r.t)}</b>${r.n!=null&&r.n>-900?`<em>${ddl(r.n)}</em>`:''}</button></li>`).join('')}</ul>${todo.length>6?`<div class="mpmore">외 ${todo.length-6}건</div>`:''}`:'<div class="mpe">오늘 할 일 없음 · 모두 완료</div>'}</section>
@@ -3732,6 +3759,98 @@ new MutationObserver(ms=>{ if(Date.now()>PUSH.until) return; ms.forEach(m=>m.add
 /* 상단 시안 고르기 — #hdr=A 또는 localStorage */
 (function(){ let v=''; const m=location.hash.match(/hdr=([A-F])/); try{ v=m?m[1]:(localStorage.getItem('hd_hdr')||''); if(m) localStorage.setItem('hd_hdr', m[1]); }catch(e){ v=m?m[1]:''; }
   document.body.dataset.hdr=v||'B'; })();   // 기본 상단: B(판대리 빼꼼)
+
+/* =====================================================================
+   12/2 · 사용성 검토 12건 반영
+   ===================================================================== */
+/* 10 · 기한 표기 — D+/D- 대신 남음·지남 */
+ddl = n => n>0?`${n}일 남음`:n===0?'오늘':`${-n}일 지남`;
+
+/* 3 · 피커가 옵션 교체 후 선택값을 늦게 따라가던 문제 (관리자 미리보기 계정 표시) */
+function pkSyncAll(){ document.querySelectorAll('select[data-pk]').forEach(s=>{ const b=s.nextElementSibling; if(b&&b.classList.contains('pk')){ const sp=b.querySelector('span'); if(sp&&sp.textContent!==pkLabel(s)) sp.textContent=pkLabel(s); } }); }
+const _renderPersona2 = renderPersona; renderPersona = function(){ _renderPersona2(); requestAnimationFrame(pkSyncAll); };
+new MutationObserver(()=>requestAnimationFrame(pkSyncAll)).observe($('#persona'), {childList:true});
+
+/* 4 · 관리자: 미리보기 계정 선택을 챗봇 머리 아래 별도 줄로 */
+(function(){ const p=$('.persona'), h=$('.chathead'); if(p&&h){ h.appendChild(p); p.querySelector('span').textContent='직원 화면 미리보기'; } })();
+
+/* 2 · 연차 0일 신입 — 그래프 대신 첫 연차 발생일 안내 */
+const _flowLeave3 = flowLeave;
+flowLeave = function(){
+  _flowLeave3();
+  const en=entitlement(ME), rem=en.total-leaveOf(ME.name).used; if(!(en.first && rem<=0)) return;
+  const b=msgs.lastElementChild; if(!b) return;
+  const h=b.querySelector('.h'); if(h) h.innerHTML=`${esc(ME.name)} 님 첫 연차 · <em>${mdLabel(en.next)}</em> 발생 예정`;
+  const pg=b.querySelector('.prog'); if(pg) pg.outerHTML=`<div class="lv-first"><b>${mdLabel(en.next)}</b><span>첫 연차 1일 발생 · 입사 1년 미만은 매월 개근 시 1일씩</span></div>`;
+  b.querySelectorAll('.ul li').forEach(li=>{ if(li.textContent.includes('입사 1년 미만')) li.remove(); });
+  const req=b.querySelector('[data-req]'); if(req){ const on=()=>(S.leaveAlarm||{})[ME.name];
+    const set=()=>{ req.textContent=on()?'발생 알림 신청 완료':'발생하면 알림 받기'; req.className=on()?'chip sm':'btn sm'; };
+    set(); req.onclick=()=>{ (S.leaveAlarm=S.leaveAlarm||{})[ME.name]=!on(); set(); toast(on()?`${mdLabel(en.next)} 연차 발생 시 이 채팅방 알림`:'연차 발생 알림 해제'); }; }
+};
+
+/* 5 · 첫 화면은 인사말부터 · 연차 제안은 첫 화면 안 알림 한 줄로 */
+let HOME_GO=null;
+const _welcome5 = welcome;
+welcome = function(){
+  _welcome5();
+  const w=[...msgs.querySelectorAll('.hw')].pop(); if(!w) return;
+  const row=w.closest('.row')||w;
+  const go=()=>{ msgs.scrollTop = Math.max(0, row.getBoundingClientRect().top - msgs.getBoundingClientRect().top + msgs.scrollTop - 8); };
+  HOME_GO=go; setTimeout(go, 60); setTimeout(go, 420);
+  const n0=msgs.children.length; setTimeout(()=>{ if(msgs.children.length===n0 && HOME_GO===go) go(); }, 1600);
+};
+const _leaveProposal5 = leaveProposal;
+leaveProposal = function(){
+  const en=entitlement(ME), rem=en.total-leaveOf(ME.name).used; if(en.first||rem<=0) return;
+  const sg=leaveSuggest(); if(!sg) return;
+  const w=[...msgs.querySelectorAll('.hw')].pop(), hd=w&&w.querySelector('.hw-hd');
+  if(!hd){ _leaveProposal5(); return; }
+  if(w.querySelector('.hw-alert')) return;
+  hd.insertAdjacentHTML('afterend', `<button type="button" class="hw-alert"><span class="mk">✓</span><span><b>연차 ${rem}일 · 12/31 소멸 예정</b> — ${wdL(sg.d)} 하루로 ${sg.len}일 연휴</span><em>제안 보기 ›</em></button>`);
+  w.querySelector('.hw-alert').onclick=()=>nav('연휴 만들기 제안', _leaveProposal5);
+  if(HOME_GO) requestAnimationFrame(HOME_GO);
+};
+
+/* 6 · PC 내 현황: 할 일은 첫 화면에만 (A안) */
+const _renderMyPane6 = renderMyPane;
+renderMyPane = function(){ _renderMyPane6(); const P=$('#mypane'); if(!P) return; const s=P.querySelector('[data-mt]'); if(s){ const sec=s.closest('section'); if(sec) sec.remove(); } };
+(function(){ const pane=$('#mypane'); if(!pane) return; let t=0; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(()=>{ const s=pane.querySelector('[data-mt]'); if(s) s.closest('section').remove(); }, 0); }).observe(pane, {childList:true}); })();
+
+/* 7 · 규정에 없는 질문 — 담당자 전달 전에 한 번 확인 · 비슷한 질문 추천 */
+const _flowRegAnswer7 = flowRegAnswer;
+flowRegAnswer = function(t){
+  if(scoreRegs(t).length){ _flowRegAnswer7(t); return; }
+  const bg=s=>{ const x=s.replace(/\s+/g,''), o=new Set(); for(let i=0;i<x.length-1;i++) o.add(x.slice(i,i+2)); return o; };
+  const q=bg(t), sim=FAQ_CHIPS.map(c=>({c, n:[...bg(c)].filter(g=>q.has(g)).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).map(x=>x.c).slice(0,4);
+  const list=sim.length?sim:FAQ_CHIPS.slice(0,4);
+  const b=bot(`<div class="band note">${mk('ok','?')}<div><b>등록 규정에서 답변 없음</b> — 인사총무팀 담당자에게 질문 전달 여부 확인<br><span class="sub">“${esc(t.length>40?t.slice(0,40)+'…':t)}”</span></div></div>
+    <div class="btns"><button type="button" class="btn sm" data-esc>담당자에게 보내기</button><button type="button" class="chip sm" data-retry>다시 입력</button></div>
+    <div class="sub" style="margin-top:10px">${sim.length?'비슷한 질문 · 바로 답변':'바로 답변 가능한 질문'}</div>${chips(list)}`);
+  wireChips(b, list, x=>handle(x));
+  const lock=()=>b.querySelectorAll('[data-esc],[data-retry]').forEach(x=>x.disabled=true);
+  b.querySelector('[data-esc]').onclick=()=>{ lock(); escalate(t); me('담당자에게 보내기'); botLater(()=>bot(`<div class="band ok">${mk('ok','✓')}<div><b>담당자에게 전달 완료</b><br><span class="sub">답변 도착 시 이 채팅방으로 알림</span></div></div>`)); };
+  b.querySelector('[data-retry]').onclick=()=>{ lock(); const i=$('#inp'); i.value=t; i.focus(); i.select(); };
+};
+
+/* 8 · 증명서 — 진행 중인 요청을 먼저, 새 요청은 접어 두기 */
+const _flowCert8 = flowCert;
+flowCert = function(){
+  _flowCert8();
+  const b=msgs.lastElementChild, c2=b&&b.querySelector('.cert-2'), lbl=b&&[...b.querySelectorAll('.lbl')].find(x=>x.textContent.includes('진행 중인 내 요청'));
+  if(!c2||!lbl) return;
+  const cards=[]; let n=lbl.nextElementSibling; while(n&&n.classList.contains('cert')){ cards.push(n); n=n.nextElementSibling; }
+  c2.before(lbl); cards.forEach(x=>c2.before(x));
+  const d=document.createElement('details'); d.className='cmore'; d.innerHTML='<summary>추가로 발급 요청하기</summary>'; c2.before(d); d.appendChild(c2);
+};
+
+/* 9 · 관리자 탭 — 넘치면 양쪽 흐림 + 화살표 */
+(function(){ const t=$('#tabs'); if(!t||t.parentElement.classList.contains('tabwrap')) return;
+  const w=document.createElement('div'); w.className='tabwrap'; t.before(w); w.appendChild(t);
+  w.insertAdjacentHTML('beforeend','<button type="button" class="tbn l" aria-label="이전 탭" tabindex="-1">‹</button><button type="button" class="tbn r" aria-label="다음 탭" tabindex="-1">›</button>');
+  const upd=()=>{ const max=t.scrollWidth-t.clientWidth; w.classList.toggle('twl', t.scrollLeft>4); w.classList.toggle('twr', t.scrollLeft<max-4); };
+  w.querySelector('.l').onclick=()=>t.scrollBy({left:-240, behavior:'smooth'}); w.querySelector('.r').onclick=()=>t.scrollBy({left:240, behavior:'smooth'});
+  t.addEventListener('scroll', upd, {passive:true}); addEventListener('resize', upd); new MutationObserver(()=>requestAnimationFrame(()=>{ const on=t.querySelector('.on'); if(on){ const r=on.offsetLeft+on.offsetWidth-t.clientWidth; if(on.offsetLeft<t.scrollLeft||r>t.scrollLeft) t.scrollLeft=Math.max(0, on.offsetLeft-40); } upd(); })).observe(t,{childList:true}); setTimeout(upd, 300);
+})();
 
 authGate();
 
