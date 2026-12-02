@@ -22,3 +22,8 @@
 
 - 데모 전용입니다. 데이터는 새로고침하면 초기화되는 메모리 상태예요.
 - 데모 로그인 계정 정보가 코드에 들어 있으므로 **저장소는 비공개(Private)로 유지**하세요. 실제 운영 시에는 사내 SSO로 교체해야 합니다.
+
+
+## 글꼴 · 이모지
+- 구성원 TMI(`tmi.html`)의 이모지는 토스페이스(Tossface)로 표시돼요. 화면에 쓰는 이모지만 골라 만든 글꼴을 파일 안에 넣었어요.
+- 토스페이스 © Viva Republica · 저작권 안내: https://toss.im/tossface/copyright · 라이선스 전문: `tossface-LICENSE.txt`
