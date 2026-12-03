@@ -3085,7 +3085,8 @@ renderPersona(); renderQuick(); welcome(); renderAdmin(); updBack();
 /* ---------- 인증 — ① claude.ai 계정 확인 → ② 헬프데스크 로그인 ---------- */
 let CLAUDE_VIEWER=null, FAILS=0, LOCK_UNTIL=0;
 async function getUserCap(){
-  for(let i=0;i<30 && !(window.claude && window.claude.use);i++) await new Promise(r=>setTimeout(r,100));
+  const tries=(window.top!==window)?30:3;
+  for(let i=0;i<tries && !(window.claude && window.claude.use);i++) await new Promise(r=>setTimeout(r,100));
   if(!(window.claude && window.claude.use)) return null;
   try{ return await Promise.race([window.claude.use('user'), new Promise(r=>setTimeout(()=>r(null),10000))]); }catch(e){ return null; }
 }
@@ -3096,7 +3097,7 @@ async function authGate(){
   $('#gateBody').innerHTML='<div class="gate-dots"><span></span><span></span><span></span></div>';
   const u=await getUserCap();
   let v=u ? await u.me() : null;
-  if(!(v && v.id) && location.protocol==='file:') v={id:'local', name:'로컬 파일 미리보기', avatarUrl:'', isOwner:true};
+  if(!(v && v.id) && (location.protocol==='file:' || !u)) v={id:'web', name:'웹 접속', avatarUrl:'', isOwner:true};
   if(!(v && v.id)){
     $('#gateT').textContent='인증된 사용자 전용';
     $('#gateP').textContent='claude.ai 로그인 · 공유받은 계정에서만 접근 가능';
